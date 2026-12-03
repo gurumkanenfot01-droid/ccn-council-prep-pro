@@ -13,6 +13,7 @@ import OSCEScreen from "./screens/OSCEScreen.jsx";
 import VivaScreen from "./screens/VivaScreen.jsx";
 import AboutScreen from "./screens/AboutScreen.jsx";
 import TopicsScreen from "./screens/TopicsScreen.jsx";
+import LearningScreen from "./screens/LearningScreen.jsx";
 import SubscribeScreen from "./screens/SubscribeScreen.jsx";
 import PaywallGate from "./screens/PaywallGate.jsx";
 import NewQuestionsScreen from "./screens/NewQuestionsScreen.jsx";
@@ -1621,6 +1622,7 @@ const NAV_MAIN = [
   { id: "home", label: "Home", icon: Home },
   { id: "setup", label: "Mock Exam", icon: ClipboardList },
   { id: "categories", label: "Categories", icon: Grid3x3 },
+  { id: "learning", label: "Learning", icon: GraduationCap },
   { id: "notes", label: "Study Notes", icon: BookOpen },
   { id: "performance", label: "Performance", icon: BarChart3 },
   { id: "papers", label: "Mock Papers", icon: Award },
@@ -2130,6 +2132,11 @@ export default function App() {
                   </PaywallGate>
                 )}
                 {view === "topics" && <TopicsScreen />}
+                {view === "learning" && (
+                  <PaywallGate title="Learning" description="Step-by-step lessons with key numbers, tables and self-tests are part of the subscription." go={go}>
+                    <LearningScreen />
+                  </PaywallGate>
+                )}
                 {view === "admin-overview" && isAdmin && <AdminOverviewScreen />}
                 {view === "admin-review" && isAdmin && <AdminReviewScreen />}
                 {view === "admin-questions" && isAdmin && <AdminQuestionsScreen />}
