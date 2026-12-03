@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { GraduationCap, ChevronLeft, ChevronRight, CheckCircle2, Circle, Clock, Search, Lightbulb, AlertTriangle, ChevronDown } from "lucide-react";
+import { GraduationCap, ChevronLeft, ChevronRight, CheckCircle2, Circle, Clock, Search, Lightbulb, AlertTriangle, ChevronDown, ClipboardList } from "lucide-react";
 import { Card, SectionHeader, EmptyState, useApp } from "../ui/kit.jsx";
 import { LEARNING_MODULES } from "../data/learning.js";
 
@@ -8,10 +8,33 @@ const DONE_KEY = "learning-done";
 function readDone() { try { return JSON.parse(window.localStorage.getItem(DONE_KEY) || "{}") || {}; } catch { return {}; } }
 function writeDone(v) { try { window.localStorage.setItem(DONE_KEY, JSON.stringify(v)); } catch { /* storage unavailable */ } }
 
+// The bigger note library is loaded only when this screen opens.
+let libraryCache = null;
+function loadLibrary() {
+  if (!libraryCache) libraryCache = import("../data/learningLibrary.js").then(m => m.LIBRARY_MODULES).catch(e => { libraryCache = null; throw e; });
+  return libraryCache;
+}
+
 // **bold** support inside lesson text.
-function Rich({ text }) {
+function Bold({ text }) {
   const parts = String(text).split(/\*\*(.+?)\*\*/g);
   return parts.map((p, i) => (i % 2 ? <strong key={i}>{p}</strong> : p));
+}
+
+// Line breaks are kept; a line starting with 💡 is the "simple explanation" and is shown in green.
+function Rich({ text }) {
+  const { t } = useApp();
+  const lines = String(text).split("\n");
+  if (lines.length === 1) return <Bold text={text} />;
+  return lines.map((ln, i) => {
+    if (!ln.trim()) return <span key={i} style={{ display: "block", height: 8 }} />;
+    const simple = ln.startsWith("💡");
+    return (
+      <span key={i} style={{ display: "block", ...(simple ? { color: t.emerald, fontSize: "0.93em", marginTop: 4 } : {}) }}>
+        <Bold text={ln} />
+      </span>
+    );
+  });
 }
 
 function lessonText(lesson) {
@@ -21,6 +44,7 @@ function lessonText(lesson) {
     if (b.items) out.push(...b.items.flat());
     if (b.head) out.push(...b.head);
     if (b.rows) out.push(...b.rows.flat());
+    if (b.title) out.push(b.title);
   }
   return out.join(" ").replace(/\*\*/g, "").toLowerCase();
 }
@@ -110,6 +134,20 @@ function Block({ b }) {
         </div>
       );
     }
+    case "plan":
+      return (
+        <div style={{ border: `1px solid ${t.cardBorder}`, borderRadius: 12, overflow: "hidden", margin: "0 0 14px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, background: t.navySoft, padding: "10px 14px", fontSize: 14, fontWeight: 700, color: t.navy }}>
+            <ClipboardList size={16} style={{ flexShrink: 0 }} /><span style={{ minWidth: 0 }}><Rich text={b.title} /></span>
+          </div>
+          {b.items.map(([k, v], i) => (
+            <div key={i} style={{ padding: "9px 14px", borderTop: `1px solid ${t.cardBorder}` }}>
+              <div style={{ fontSize: 12, fontWeight: 700, color: t.textMuted, marginBottom: 2 }}>{k}</div>
+              <div style={{ ...body, fontSize: 14 }}><Rich text={v} /></div>
+            </div>
+          ))}
+        </div>
+      );
     case "qa":
       return (
         <div style={{ margin: "6px 0 14px" }}>
@@ -155,8 +193,18 @@ export default function LearningScreen() {
 
   useEffect(() => { window.scrollTo?.(0, 0); }, [moduleId, lessonId]);
 
-  const index = useMemo(() => LEARNING_MODULES.flatMap(m => m.lessons.map(l => ({ m, l, text: lessonText(l) }))), []);
-  const mod = LEARNING_MODULES.find(m => m.id === moduleId);
+  const [library, setLibrary] = useState(null);
+  const [libError, setLibError] = useState(false);
+  useEffect(() => {
+    if (libError) return undefined;
+    let alive = true;
+    loadLibrary().then(l => { if (alive) setLibrary(l); }).catch(() => { if (alive) setLibError(true); });
+    return () => { alive = false; };
+  }, [libError]);
+  const modules = useMemo(() => [...(library || []), ...LEARNING_MODULES], [library]);
+
+  const index = useMemo(() => modules.flatMap(m => m.lessons.map(l => ({ m, l, text: lessonText(l) }))), [modules]);
+  const mod = modules.find(m => m.id === moduleId);
   const lesson = mod?.lessons.find(l => l.id === lessonId);
 
   function toggleDone(id) {
@@ -246,7 +294,7 @@ export default function LearningScreen() {
           : <EmptyState icon={Search} text="No lessons match your search" />
       ) : (
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(230px, 1fr))", gap: 14 }}>
-          {LEARNING_MODULES.map(m => {
+          {modules.map(m => {
             const n = m.lessons.filter(l => done[l.id]).length;
             return (
               <Card key={m.id} hover onClick={() => open(m)} style={{ padding: 20 }}>
@@ -257,6 +305,11 @@ export default function LearningScreen() {
               </Card>
             );
           })}
+          {!library && (
+            <Card style={{ padding: 20, display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", fontSize: 13.5, color: t.textMuted }}>
+              {libError ? <span>Could not load the notes. <button onClick={() => setLibError(false)} style={{ background: "none", border: "none", color: t.navy, fontWeight: 700, cursor: "pointer", padding: 0, fontSize: 13.5 }}>Try again</button></span> : "Loading notes…"}
+            </Card>
+          )}
         </div>
       )}
     </div>
