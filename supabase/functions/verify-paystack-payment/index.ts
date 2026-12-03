@@ -18,11 +18,23 @@ const CORS_HEADERS = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-// amount in kobo -> plan
-const PLAN_AMOUNTS = {
-  200000: { plan: "6month", days: 182 },
-  400000: { plan: "1year", days: 365 },
+// Current prices (Dec 2026): 6 months = N4,000, 1 year = N8,000.
+const PLANS = {
+  "6month": { plan: "6month", days: 182, amounts: [400000, 200000] }, // 200000 = old N2,000 price, kept for payments started before the change
+  "1year": { plan: "1year", days: 365, amounts: [800000] },
 };
+
+// N4,000 used to be the 1-year price and is now the 6-month price, so the
+// amount alone is ambiguous. Use the plan the checkout sent in metadata, but
+// only if the amount paid matches that plan's price; otherwise fall back to
+// whichever plan the amount belongs to (never a longer plan than was paid for).
+function resolvePlan(tx) {
+  let meta = tx.metadata;
+  if (typeof meta === "string") { try { meta = JSON.parse(meta); } catch { meta = null; } }
+  const asked = PLANS[meta?.plan];
+  if (asked && asked.amounts.includes(tx.amount)) return asked;
+  return Object.values(PLANS).find((p) => p.amounts.includes(tx.amount)) || null;
+}
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS_HEADERS });
@@ -63,7 +75,7 @@ Deno.serve(async (req) => {
       return json({ success: false, error: "Payment email does not match account" }, 400);
     }
 
-    const planInfo = PLAN_AMOUNTS[tx.amount];
+    const planInfo = resolvePlan(tx);
     if (!planInfo) {
       return json({ success: false, error: "Payment amount does not match a known plan" }, 400);
     }

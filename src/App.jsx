@@ -13,6 +13,8 @@ import OSCEScreen from "./screens/OSCEScreen.jsx";
 import VivaScreen from "./screens/VivaScreen.jsx";
 import AboutScreen from "./screens/AboutScreen.jsx";
 import TopicsScreen from "./screens/TopicsScreen.jsx";
+import LearningScreen from "./screens/LearningScreen.jsx";
+import WelcomeScreen, { welcomeSeen } from "./screens/WelcomeScreen.jsx";
 import SubscribeScreen from "./screens/SubscribeScreen.jsx";
 import PaywallGate from "./screens/PaywallGate.jsx";
 import NewQuestionsScreen from "./screens/NewQuestionsScreen.jsx";
@@ -28,7 +30,7 @@ import {
   Calendar, ListChecks, RefreshCw, GraduationCap, Mail, Camera, Shuffle,
   PlayCircle, PauseCircle, ArrowRight, Sparkles, Flame, ChevronDown, ChevronUp,
   Grid3x3, Hash, Timer as TimerIcon, TrendingDown, Medal, Crown, Lock,
-  Stethoscope, Microscope, Info, BadgePlus, LifeBuoy, CalendarCheck, Bell, BellOff, WifiOff, Download, Share,
+  Stethoscope, Microscope, Info, Compass, BadgePlus, LifeBuoy, CalendarCheck, Bell, BellOff, WifiOff, Download, Share,
   LayoutDashboard, Copy, Gift, Eye,
 } from "lucide-react";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line } from "recharts";
@@ -1621,11 +1623,13 @@ const NAV_MAIN = [
   { id: "home", label: "Home", icon: Home },
   { id: "setup", label: "Mock Exam", icon: ClipboardList },
   { id: "categories", label: "Categories", icon: Grid3x3 },
+  { id: "learning", label: "Learning", icon: GraduationCap },
   { id: "notes", label: "Study Notes", icon: BookOpen },
   { id: "performance", label: "Performance", icon: BarChart3 },
   { id: "papers", label: "Mock Papers", icon: Award },
 ];
 const NAV_MORE = [
+  { id: "welcome", label: "Getting Started", icon: Compass },
   { id: "subscribe", label: "Subscribe", icon: Crown },
   { id: "newquestions", label: "New Questions", icon: BadgePlus },
   { id: "bookmarks", label: "Bookmarks", icon: Bookmark },
@@ -1670,7 +1674,8 @@ const NAV_ADMIN = [
 
 export default function App() {
   const [themeMode, setThemeMode] = useState("light");
-  const [view, setView] = useState("home");
+  // New students see the Getting Started guide first (once per device).
+  const [view, setView] = useState(() => (welcomeSeen() ? "home" : "welcome"));
   const [viewParams, setViewParams] = useState({});
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [booted, setBooted] = useState(false);
@@ -2094,6 +2099,7 @@ export default function App() {
               {/* Main content */}
               <div style={{ flex: 1, minWidth: 0 }}>
                 {view === "home" && <HomeScreen go={go} />}
+                {view === "welcome" && <WelcomeScreen go={go} />}
                 {view === "setup" && <SetupScreen go={go} startQuiz={startQuiz} presetCategory={viewParams.category} />}
                 {view === "categories" && <CategoriesScreen go={go} startQuiz={startQuiz} />}
                 {view === "papers" && (
@@ -2130,6 +2136,11 @@ export default function App() {
                   </PaywallGate>
                 )}
                 {view === "topics" && <TopicsScreen />}
+                {view === "learning" && (
+                  <PaywallGate title="Learning" description="Step-by-step lessons with key numbers, tables and self-tests are part of the subscription." go={go}>
+                    <LearningScreen />
+                  </PaywallGate>
+                )}
                 {view === "admin-overview" && isAdmin && <AdminOverviewScreen />}
                 {view === "admin-review" && isAdmin && <AdminReviewScreen />}
                 {view === "admin-questions" && isAdmin && <AdminQuestionsScreen />}
