@@ -61,7 +61,7 @@ export default function AuthScreen({ t, signOutNotice }) {
           throw error;
         }
       } else if (mode === "signup") {
-        const { data, error } = await supabase.auth.signUp({ email, password });
+        const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin } });
         if (error) throw error;
         // With email confirmation on, Supabase answers a sign-up for an existing
         // email with a fake success (no identities) instead of an error.
