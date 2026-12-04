@@ -197,7 +197,7 @@ export function LegalFooter({ t }) {
           <a key={href} href={`/legal/${href}.html`} style={{ color: t.navy, fontWeight: 600, textDecoration: "none" }}>{label}</a>
         ))}
       </div>
-      <div style={{ marginTop: 6 }}>Nenfot · Jos, Plateau State, Nigeria · gurumkanenfot01@gmail.com</div>
+      <div style={{ marginTop: 6 }}>CCN Prep Pro Learning Services · Jos, Plateau State, Nigeria · gurumkanenfot01@gmail.com</div>
     </div>
   );
 }
