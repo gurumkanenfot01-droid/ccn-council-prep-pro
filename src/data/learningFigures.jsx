@@ -118,4 +118,151 @@ function Ladder() {
   );
 }
 
-export const FIGURES = { airway: Airway, airTrapping: AirTrapping, circuit: Circuit, ladder: Ladder };
+// ---------- BLS ----------
+function Drcab() {
+  const steps = [["D", "Danger", "Is the scene safe for me?", "#6B7A8C"], ["R", "Response", "Tap shoulders, shout", "#E07B39"], ["C", "Compressions", "30 hard and fast", "#D9534F"], ["A", "Airway", "Head tilt–chin lift", "#4A9CD6"], ["B", "Breathing", "2 rescue breaths", GREEN]];
+  return (
+    <svg {...svgProps(330, "D-R-C-A-B sequence of basic life support")}>
+      {steps.map(([l, a, b, c], i) => {
+        const y = 6 + i * 64;
+        return (
+          <g key={l}>
+            <circle cx={30} cy={y + 26} r={24} fill={c} />
+            <T x={30} y={y + 33} size={22} weight={900} fill="#fff">{l}</T>
+            <T x={66} y={y + 22} anchor="start" size={16} weight={800}>{a}</T>
+            <T x={66} y={y + 42} anchor="start" size={13.5} weight={500}>{b}</T>
+            {i < 4 && <line x1={30} y1={y + 52} x2={30} y2={y + 64} stroke="currentColor" strokeWidth="2" opacity="0.5" />}
+          </g>
+        );
+      })}
+      <T x={250} y={176} size={12.5} weight={700} fill="#D9534F">Compressions</T>
+      <T x={250} y={192} size={12.5} weight={700} fill="#D9534F">come before</T>
+      <T x={250} y={208} size={12.5} weight={700} fill="#D9534F">airway (since 2010)</T>
+    </svg>
+  );
+}
+
+function Chain() {
+  const links = [["1", "Early recognition", "and call for help"], ["2", "Early CPR", "by bystanders"], ["3", "Early", "defibrillation"], ["4", "Early advanced", "life support"], ["5", "Post-resuscitation", "care"]];
+  const colors = ["#E07B39", "#D9534F", "#C99A2E", "#4A9CD6", GREEN];
+  return (
+    <svg {...svgProps(300, "Chain of survival")}>
+      {links.map(([n, a, b], i) => {
+        const y = 8 + i * 58;
+        return (
+          <g key={n}>
+            <rect x={6} y={y} width={348} height={48} rx={24} fill="none" stroke={colors[i]} strokeWidth="4" />
+            <circle cx={34} cy={y + 24} r={16} fill={colors[i]} />
+            <T x={34} y={y + 30} size={15} weight={900} fill="#fff">{n}</T>
+            <T x={62} y={y + 21} anchor="start" size={14.5} weight={800}>{a}</T>
+            <T x={62} y={y + 39} anchor="start" size={13} weight={500}>{b}</T>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+// ---------- Burns ----------
+function BurnZones() {
+  return (
+    <svg {...svgProps(300, "Jackson's three zones of a burn")}>
+      <ellipse cx={120} cy={140} rx={112} ry={112} fill="#F6C343" opacity="0.45" />
+      <ellipse cx={120} cy={140} rx={76} ry={76} fill="#E07B39" opacity="0.8" />
+      <ellipse cx={120} cy={140} rx={38} ry={38} fill="#5A2A1A" />
+      <T x={120} y={145} size={11.5} weight={800} fill="#fff">dead</T>
+      <g stroke="currentColor" strokeWidth="1.5">
+        <line x1={150} y1={128} x2={250} y2={58} /><line x1={186} y1={150} x2={250} y2={140} /><line x1={222} y1={190} x2={250} y2={222} />
+      </g>
+      <T x={256} y={56} anchor="start" size={13} weight={800}>Coagulation</T>
+      <T x={256} y={72} anchor="start" size={11.5} weight={500}>cells dead, lost</T>
+      <T x={256} y={138} anchor="start" size={13} weight={800}>Stasis</T>
+      <T x={256} y={154} anchor="start" size={11.5} weight={500}>can be saved</T>
+      <T x={256} y={220} anchor="start" size={13} weight={800}>Hyperaemia</T>
+      <T x={256} y={236} anchor="start" size={11.5} weight={500}>heals by itself</T>
+      <T x={180} y={290} size={13} weight={700} fill="#D9534F">Good care protects the zone of stasis</T>
+    </svg>
+  );
+}
+
+function BurnDepth() {
+  const cols = [["Superficial", 50, "#F6C343", "red, painful"], ["Partial thickness", 120, "#E07B39", "blisters, painful"], ["Full thickness", 190, "#5A2A1A", "white/leathery, painless"]];
+  return (
+    <svg {...svgProps(282, "Burn depth through the skin layers")}>
+      <rect x={20} y={40} width={320} height={50} fill="#F2B8B5" /><T x={26} y={70} anchor="start" size={12.5} weight={800} fill="#4A1F1F">Epidermis</T>
+      <rect x={20} y={90} width={320} height={80} fill="#E8A3A3" /><T x={26} y={136} anchor="start" size={12.5} weight={800} fill="#4A1F1F">Dermis</T>
+      <rect x={20} y={170} width={320} height={60} fill="#F5E6C8" /><T x={26} y={204} anchor="start" size={12.5} weight={800} fill="#4A1F1F">Fat / muscle</T>
+      {cols.map(([n, h, c, d], i) => {
+        const x = 130 + i * 72;
+        return (
+          <g key={n}>
+            <rect x={x} y={40} width={44} height={h} fill={c} opacity="0.92" rx={4} />
+            <T x={x + 22} y={258} size={11.5} weight={800}>{n.split(" ")[0]}</T>
+            <T x={x + 22} y={274} size={10.5} weight={500}>{i === 1 ? "thickness" : i === 2 ? "thickness" : ""}</T>
+          </g>
+        );
+      })}
+      <T x={180} y={24} size={13} weight={700}>Deeper burn = less pain (nerves destroyed)</T>
+    </svg>
+  );
+}
+
+function RuleOfNines() {
+  const F = "#4A9CD6", B = "#2E6E9E";
+  const W = "#fff";
+  return (
+    <svg {...svgProps(372, "Rule of nines for adult burn area")}>
+      <circle cx={180} cy={42} r={30} fill={F} /><T x={180} y={48} size={15} weight={900} fill={W}>9%</T>
+      <rect x={132} y={78} width={96} height={118} rx={12} fill={F} />
+      <T x={180} y={124} size={14} weight={900} fill={W}>front 18%</T>
+      <T x={180} y={144} size={14} weight={900} fill={W}>back 18%</T>
+      <rect x={78} y={82} width={48} height={120} rx={20} fill={B} /><T x={102} y={148} size={14} weight={900} fill={W}>9%</T>
+      <rect x={234} y={82} width={48} height={120} rx={20} fill={B} /><T x={258} y={148} size={14} weight={900} fill={W}>9%</T>
+      <rect x={134} y={204} width={44} height={116} rx={18} fill={B} /><T x={156} y={268} size={13} weight={900} fill={W}>18%</T>
+      <rect x={182} y={204} width={44} height={116} rx={18} fill={B} /><T x={204} y={268} size={13} weight={900} fill={W}>18%</T>
+      <circle cx={180} cy={200} r={10} fill="#E3B341" /><T x={250} y={226} anchor="start" size={12} weight={700}>perineum 1%</T>
+      <line x1={190} y1={202} x2={246} y2={222} stroke="currentColor" strokeWidth="1.2" />
+      <T x={180} y={344} size={12} weight={600}>Palm of the patient's hand ≈ 1%</T>
+      <T x={180} y={362} size={12} weight={600}>Children: use Lund & Browder</T>
+    </svg>
+  );
+}
+
+// ---------- ABG ----------
+function PhScale() {
+  return (
+    <svg {...svgProps(150, "pH scale: acidaemia below 7.35, alkalaemia above 7.45")}>
+      <defs><linearGradient id="ph-g" x1="0" x2="1"><stop offset="0" stopColor="#D9534F" /><stop offset="0.45" stopColor={GREEN} /><stop offset="0.55" stopColor={GREEN} /><stop offset="1" stopColor="#4A6FD9" /></linearGradient></defs>
+      <rect x={10} y={46} width={340} height={30} rx={15} fill="url(#ph-g)" />
+      <line x1={153} y1={36} x2={153} y2={86} stroke="currentColor" strokeWidth="2" /><line x1={207} y1={36} x2={207} y2={86} stroke="currentColor" strokeWidth="2" />
+      <T x={153} y={28} size={13} weight={800}>7.35</T><T x={207} y={28} size={13} weight={800}>7.45</T>
+      <T x={180} y={66} size={12} weight={900} fill="#fff">normal</T>
+      <T x={70} y={106} size={14} weight={800} fill="#D9534F">ACIDAEMIA</T><T x={70} y={124} size={12} weight={500}>pH below 7.35</T>
+      <T x={290} y={106} size={14} weight={800} fill="#4A6FD9">ALKALAEMIA</T><T x={290} y={124} size={12} weight={500}>pH above 7.45</T>
+      <T x={180} y={144} size={11.5} weight={600}>Life-threatening: below 6.8 or above 7.8</T>
+    </svg>
+  );
+}
+
+function AbgSteps() {
+  const steps = [["Oxygenation", "PaO₂ < 80 mmHg = hypoxaemia"], ["pH", "< 7.35 acid · > 7.45 alkaline"], ["PaCO₂ (lungs)", "> 45 acid · < 35 alkaline"], ["HCO₃⁻ (kidneys)", "< 22 acid · > 26–28 alkaline"], ["Which one matches the pH?", "That one is the cause"], ["Is the other moving opposite?", "Then it is compensating"]];
+  return (
+    <svg {...svgProps(400, "Six steps to read an arterial blood gas")}>
+      {steps.map(([a, b], i) => {
+        const y = 6 + i * 66;
+        return (
+          <g key={i}>
+            <rect x={4} y={y} width={352} height={54} rx={12} fill="none" stroke={i < 4 ? "#4A9CD6" : GREEN} strokeWidth="2.5" />
+            <circle cx={30} cy={y + 27} r={16} fill={i < 4 ? "#4A9CD6" : GREEN} />
+            <T x={30} y={y + 33} size={15} weight={900} fill="#fff">{i + 1}</T>
+            <T x={56} y={y + 23} anchor="start" size={14.5} weight={800}>{a}</T>
+            <T x={56} y={y + 42} anchor="start" size={12.5} weight={500}>{b}</T>
+            {i < 5 && <line x1={30} y1={y + 54} x2={30} y2={y + 66} stroke="currentColor" strokeWidth="2" opacity="0.5" />}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+export const FIGURES = { airway: Airway, airTrapping: AirTrapping, circuit: Circuit, ladder: Ladder, drcab: Drcab, chain: Chain, burnZones: BurnZones, burnDepth: BurnDepth, ruleOfNines: RuleOfNines, phScale: PhScale, abgSteps: AbgSteps };
