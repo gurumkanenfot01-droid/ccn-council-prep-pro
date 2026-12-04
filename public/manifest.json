@@ -1,7 +1,7 @@
 {
-  "name": "CCN Council Prep Pro",
+  "name": "CCN Prep Pro",
   "short_name": "CCN Prep",
-  "description": "Mock exam practice app for CCN Council exam preparation.",
+  "description": "Questions, lessons, mock exams, OSCE and viva prep for Critical Care Nursing students.",
   "theme_color": "#0B3C5D",
   "background_color": "#F4F6F8",
   "display": "standalone",

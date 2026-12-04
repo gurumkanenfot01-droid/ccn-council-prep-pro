@@ -383,6 +383,7 @@ function HomeScreen({ go, startQuiz }) {
       </div>
 
       <InstallAppBanner />
+      <RenewalBanner go={go} />
 
       {/* Featured: the big four */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 12, marginBottom: 22 }}>
@@ -488,6 +489,32 @@ function QuickTile({ icon: Icon, label, desc, color, bg, onClick }) {
       <IconBadge icon={Icon} color={color} bg={bg} size={42} />
       <div style={{ fontSize: 12.5, fontWeight: 700, color: t.text, lineHeight: 1.2 }}>{label}</div>
       {desc && <div style={{ position: "absolute", top: 8, right: 8, minWidth: 18, padding: "1px 6px", borderRadius: 999, background: color, color: "#fff", fontSize: 10.5, fontWeight: 800 }}>{desc}</div>}
+    </Card>
+  );
+}
+// Plans are one-time payments (no auto-renewal): warn 14 days before access ends,
+// and after it has ended. Paying again adds the new plan on top of the days left.
+function RenewalBanner({ go }) {
+  const { t, subscription, isAdmin } = useApp();
+  if (!subscription || !subscription.expiresAt || isAdmin) return null;
+  const end = new Date(subscription.expiresAt);
+  const days = Math.ceil((end - Date.now()) / 86400000);
+  if (days > 14) return null;
+  const ended = days <= 0;
+  const when = end.toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" });
+  const c = ended ? t.red : t.amber;
+  return (
+    <Card hover onClick={() => go("subscribe")} style={{ padding: "14px 16px", marginBottom: 14, display: "flex", alignItems: "center", gap: 12, background: ended ? t.redSoft : t.amberSoft, border: `1px solid ${c}55` }}>
+      <IconBadge icon={ended ? XCircle : Clock} color={c} bg={t.card} size={42} />
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ fontSize: 14.5, fontWeight: 800, color: t.text }}>
+          {ended ? "Your subscription has ended" : days === 1 ? "Your subscription ends tomorrow" : `Your subscription ends in ${days} days`}
+        </div>
+        <div style={{ fontSize: 12.5, color: t.textMuted, lineHeight: 1.45 }}>
+          {ended ? `It ended on ${when}. Renew to unlock everything again.` : `Access ends on ${when}. Renew now: the new plan is added on top of the days you have left.`}
+        </div>
+      </div>
+      <div style={{ flexShrink: 0, background: c, color: "#fff", fontWeight: 800, fontSize: 13, padding: "8px 12px", borderRadius: 10 }}>Renew</div>
     </Card>
   );
 }
