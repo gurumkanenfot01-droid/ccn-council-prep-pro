@@ -265,4 +265,75 @@ function AbgSteps() {
   );
 }
 
-export const FIGURES = { airway: Airway, airTrapping: AirTrapping, circuit: Circuit, ladder: Ladder, drcab: Drcab, chain: Chain, burnZones: BurnZones, burnDepth: BurnDepth, ruleOfNines: RuleOfNines, phScale: PhScale, abgSteps: AbgSteps };
+// ---------- Shock, sepsis, neuro ----------
+// The four types of shock as problems with the "plumbing".
+function ShockTypes() {
+  const items = [
+    ["#4A9CD6", "Hypovolaemic", "Empty tank: not enough blood", "Bleeding, burns, vomiting, diarrhoea"],
+    ["#D9534F", "Cardiogenic", "Weak pump: the heart fails", "Heart attack, arrhythmia, cardiomyopathy"],
+    ["#C99A2E", "Distributive", "Pipes too wide: vessels dilate", "Sepsis, anaphylaxis, spinal injury"],
+    ["#7A5CC2", "Obstructive", "Blocked pipe: flow is stopped", "Tension pneumo, tamponade, massive PE"],
+  ];
+  return (
+    <svg {...svgProps(372, "The four types of shock")}>
+      {items.map(([c, a, b, d], i) => {
+        const y = 6 + i * 92;
+        return (
+          <g key={a}>
+            <rect x={4} y={y} width={352} height={80} rx={14} fill="none" stroke={c} strokeWidth="3" />
+            <rect x={4} y={y} width={14} height={80} rx={7} fill={c} />
+            <T x={30} y={y + 24} anchor="start" size={15.5} weight={900} fill={c}>{a}</T>
+            <T x={30} y={y + 46} anchor="start" size={14} weight={700}>{b}</T>
+            <T x={30} y={y + 67} anchor="start" size={12.5} weight={500}>{d}</T>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+// From infection to multi-organ failure.
+function SepsisLadder() {
+  const steps = [["Infection", "germs in the body", "#2FB673"], ["SIRS", "whole-body inflammation", "#C99A2E"], ["Sepsis", "infection + organ damage", "#E07B39"], ["Septic shock", "low BP despite fluids, lactate > 2", "#D9534F"], ["MODS", "two or more organs fail", "#8E2B2B"]];
+  return (
+    <svg {...svgProps(330, "From infection to multiple organ dysfunction")}>
+      {steps.map(([a, b, c], i) => {
+        const y = 6 + i * 64, x = 4 + i * 14, w = 352 - i * 28;
+        return (
+          <g key={a}>
+            <rect x={x} y={y} width={w} height={54} rx={12} fill={c} />
+            <T x={180} y={y + 23} size={15.5} weight={900} fill="#fff">{a}</T>
+            <T x={180} y={y + 43} size={12.5} weight={600} fill="#fff">{b}</T>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+// Glasgow Coma Scale: three parts that add up to 15.
+function GcsScale() {
+  const parts = [["E", "Eyes", 4, "#4A9CD6", "open spontaneously = 4"], ["V", "Verbal", 5, "#C99A2E", "orientated = 5"], ["M", "Motor", 6, "#2FB673", "obeys commands = 6"]];
+  return (
+    <svg {...svgProps(300, "Glasgow Coma Scale: eyes 4, verbal 5, motor 6")}>
+      {parts.map(([k, a, n, c, d], i) => {
+        const y = 8 + i * 66;
+        return (
+          <g key={k}>
+            <circle cx={28} cy={y + 26} r={22} fill={c} />
+            <T x={28} y={y + 33} size={20} weight={900} fill="#fff">{k}</T>
+            <T x={60} y={y + 20} anchor="start" size={15} weight={800}>{a}: 1 – {n}</T>
+            {Array.from({ length: n }).map((_, j) => <rect key={j} x={60 + j * 48} y={y + 30} width={42} height={16} rx={4} fill={c} opacity={0.35 + (j + 1) / n * 0.65} />)}
+            <T x={356} y={y + 20} anchor="end" size={12} weight={500}>{d}</T>
+          </g>
+        );
+      })}
+      <rect x={4} y={212} width={352} height={80} rx={14} fill="none" stroke="currentColor" strokeWidth="2" opacity="0.6" />
+      <T x={180} y={238} size={15} weight={900}>Total 3 (worst) – 15 (normal)</T>
+      <T x={180} y={260} size={13.5} weight={700} fill="#D9534F">8 or less = coma: protect the airway</T>
+      <T x={180} y={280} size={12.5} weight={500}>"GCS 8, intubate"</T>
+    </svg>
+  );
+}
+
+export const FIGURES = { airway: Airway, airTrapping: AirTrapping, circuit: Circuit, ladder: Ladder, drcab: Drcab, chain: Chain, burnZones: BurnZones, burnDepth: BurnDepth, ruleOfNines: RuleOfNines, phScale: PhScale, abgSteps: AbgSteps, shockTypes: ShockTypes, sepsisLadder: SepsisLadder, gcsScale: GcsScale };
