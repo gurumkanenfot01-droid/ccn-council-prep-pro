@@ -16,6 +16,7 @@ import TopicsScreen from "./screens/TopicsScreen.jsx";
 import LearningScreen from "./screens/LearningScreen.jsx";
 import WelcomeScreen, { welcomeSeen } from "./screens/WelcomeScreen.jsx";
 import ExamRoomScreen from "./screens/ExamRoomScreen.jsx";
+import LogoMark from "./ui/Logo.jsx";
 import SubscribeScreen from "./screens/SubscribeScreen.jsx";
 import PaywallGate from "./screens/PaywallGate.jsx";
 import NewQuestionsScreen from "./screens/NewQuestionsScreen.jsx";
@@ -176,7 +177,7 @@ function GlobalStyle({ t }) {
       * { box-sizing: border-box; }
       body { margin: 0; }
       .f-sans { font-family: 'Manrope', system-ui, sans-serif; }
-      .f-serif { font-family: 'Lora', Georgia, serif; }
+      .f-serif { font-family: 'Manrope', system-ui, sans-serif; letter-spacing: -0.02em; }
       .f-mono { font-family: 'JetBrains Mono', monospace; }
       .scroll-thin::-webkit-scrollbar { width: 6px; height: 6px; }
       .scroll-thin::-webkit-scrollbar-thumb { background: ${t.cardBorder}; border-radius: 3px; }
@@ -204,7 +205,7 @@ function GlobalStyle({ t }) {
   );
 }
 
-function ProgressRing({ pct, size = 148, stroke = 14, color, trackColor, label, sub }) {
+function ProgressRing({ pct, size = 148, stroke = 14, color, trackColor, label, sub, light = false }) {
   const { t } = useApp();
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
@@ -213,14 +214,14 @@ function ProgressRing({ pct, size = 148, stroke = 14, color, trackColor, label, 
   return (
     <div style={{ position: "relative", width: size, height: size }}>
       <svg width={size} height={size} style={{ transform: "rotate(-90deg)" }}>
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={trackColor || t.cardBorder} strokeWidth={stroke} />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={trackColor || (light ? "rgba(255,255,255,0.18)" : t.cardBorder)} strokeWidth={stroke} />
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={ringColor} strokeWidth={stroke}
           strokeDasharray={c} strokeDashoffset={offset} strokeLinecap="round"
           style={{ transition: "stroke-dashoffset 0.9s cubic-bezier(0.16,1,0.3,1)" }} />
       </svg>
       <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-        <div className="f-mono" style={{ fontSize: size * 0.22, fontWeight: 800, color: t.text, lineHeight: 1 }}>{pct}%</div>
-        {label && <div style={{ fontSize: 11, color: t.textMuted, marginTop: 4, fontWeight: 600 }}>{label}</div>}
+        <div className="f-mono" style={{ fontSize: size * 0.22, fontWeight: 800, color: light ? "#fff" : t.text, lineHeight: 1 }}>{pct}%</div>
+        {label && <div style={{ fontSize: 11, color: light ? "rgba(255,255,255,0.75)" : t.textMuted, marginTop: 4, fontWeight: 600 }}>{label}</div>}
         {sub && <div style={{ fontSize: 10.5, color: t.textFaint, marginTop: 1 }}>{sub}</div>}
       </div>
     </div>
@@ -346,132 +347,90 @@ function HomeScreen({ go, startQuiz }) {
 
   return (
     <div className="fade-in">
-      {/* Hero */}
+      {/* Hero: greeting, progress and the main action */}
       <div style={{
-        background: `linear-gradient(135deg, ${t.navy} 0%, ${t.navyDark} 100%)`,
-        borderRadius: 20, padding: "28px 26px 22px", marginBottom: 22, color: "#fff", position: "relative", overflow: "hidden",
+        background: "radial-gradient(circle at 90% 0%, #1479B8 0%, #0B3C5D 48%, #061F33 100%)",
+        borderRadius: 24, padding: "22px 20px 18px", marginBottom: 18, color: "#fff", position: "relative", overflow: "hidden",
       }}>
-        <div style={{ position: "absolute", right: -30, top: -30, width: 180, height: 180, borderRadius: "50%", background: "rgba(255,255,255,0.06)" }} />
-        <div style={{ position: "absolute", right: 40, bottom: -50, width: 120, height: 120, borderRadius: "50%", background: "rgba(255,255,255,0.05)" }} />
-        <div style={{ position: "relative" }}>
-          <div style={{ fontSize: 13, opacity: 0.75, fontWeight: 600, marginBottom: 4 }}>{greeting}{profile.name ? `, ${profile.name.split(" ")[0]}` : ""}</div>
-          <div className="f-serif" style={{ fontSize: 24, fontWeight: 700, marginBottom: 14 }}>Ready for today's practice?</div>
-          <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-            <Button variant="accent" icon={PlayCircle} onClick={() => go("setup")}>Start Mock Exam</Button>
-            {inProgress && <Button variant="ghost" icon={RotateCcw} style={{ background: "rgba(255,255,255,0.12)", color: "#fff", border: "1px solid rgba(255,255,255,0.3)" }} onClick={() => go("quiz-resume")}>Continue Exam</Button>}
-            {streak > 0 && (
-              <div style={{ display: "flex", alignItems: "center", gap: 6, background: "rgba(255,255,255,0.12)", padding: "10px 16px", borderRadius: 12, fontSize: 13.5, fontWeight: 700 }}>
-                <Flame size={16} color="#FFB84D" /> {streak}-day streak
-              </div>
-            )}
+        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div style={{ fontSize: 13.5, opacity: 0.8, fontWeight: 600 }}>{greeting}{profile.name ? `, ${profile.name.split(" ")[0]}` : ""} 👋</div>
+            <div style={{ fontSize: 24, fontWeight: 800, lineHeight: 1.2, letterSpacing: -0.5, margin: "4px 0 0" }}>Ready for today's practice?</div>
           </div>
+          {!hideScore && <ProgressRing pct={avgPct} size={78} stroke={8} label="Avg" light />}
         </div>
-        {/* Cardiac-monitor pulse line — a small nod to critical care, not just decoration */}
-        <svg viewBox="0 0 460 40" preserveAspectRatio="none" style={{ position: "relative", width: "100%", height: 30, marginTop: 18, display: "block" }}>
-          <polyline points="0,22 130,22 150,6 168,34 186,22 460,22" fill="none" stroke="rgba(255,255,255,0.14)" strokeWidth="2" />
-          <polyline className="ecg-pulse" points="0,22 130,22 150,6 168,34 186,22 460,22" fill="none" stroke="#8FC1FF" strokeWidth="2.5" strokeLinecap="round" />
+        <div style={{ display: "flex", gap: 8, flexWrap: "wrap", margin: "14px 0 16px" }}>
+          {[[ClipboardList, `${totalAttempts} exam${totalAttempts === 1 ? "" : "s"} taken`], [Flame, `${streak || 0}-day streak`], [Bookmark, `${bookmarks.length} saved`]].map(([I, txt], i) => (
+            <div key={i} style={{ display: "flex", alignItems: "center", gap: 6, background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.14)", padding: "6px 10px", borderRadius: 999, fontSize: 12.5, fontWeight: 700 }}>
+              <I size={14} color={i === 1 ? "#FFB84D" : "#9FD0FF"} /> {txt}
+            </div>
+          ))}
+        </div>
+        <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+          <button onClick={() => go("setup")} className="press" style={{ flex: "1 1 160px", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, padding: "13px 16px", borderRadius: 14, border: "none", background: "#34C77B", color: "#062A1A", fontWeight: 800, fontSize: 15, cursor: "pointer" }}>
+            <PlayCircle size={18} /> Start Mock Exam
+          </button>
+          {inProgress && (
+            <button onClick={() => go("quiz-resume")} className="press" style={{ flex: "1 1 140px", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, padding: "13px 16px", borderRadius: 14, border: "1px solid rgba(255,255,255,0.3)", background: "rgba(255,255,255,0.12)", color: "#fff", fontWeight: 700, fontSize: 14.5, cursor: "pointer" }}>
+              <RotateCcw size={17} /> Continue exam
+            </button>
+          )}
+        </div>
+        <svg viewBox="0 0 460 40" preserveAspectRatio="none" style={{ width: "100%", height: 22, marginTop: 14, display: "block" }}>
+          <polyline points="0,22 130,22 150,6 168,34 186,22 460,22" fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth="2" />
+          <polyline className="ecg-pulse" points="0,22 130,22 150,6 168,34 186,22 460,22" fill="none" stroke="#34C77B" strokeWidth="2.5" strokeLinecap="round" />
         </svg>
       </div>
 
       <InstallAppBanner />
 
-      {/* Learning: lessons with simple explanations */}
-      <Card hover onClick={() => go("learning")} style={{
-        padding: "18px 18px", marginBottom: 14, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14,
-        background: `linear-gradient(135deg, ${t.emerald} 0%, #146B46 100%)`, color: "#fff", border: "none",
-      }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 12, minWidth: 0 }}>
-          <IconBadge icon={BookOpen} color="#fff" bg="rgba(255,255,255,0.18)" size={46} />
-          <div style={{ minWidth: 0 }}>
-            <div style={{ fontSize: 15.5, fontWeight: 800 }}>Learning: every topic explained</div>
-            <div style={{ fontSize: 12.5, opacity: 0.9, lineHeight: 1.45 }}>Lectures line by line in simple words, with diagrams, tables and exam questions</div>
-          </div>
-        </div>
-        <ChevronRight size={18} color="#fff" style={{ flexShrink: 0 }} />
-      </Card>
+      {/* Featured: the big four */}
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 12, marginBottom: 22 }}>
+        <FeatureCard icon={GraduationCap} title="Learning" text="Lectures explained in simple words" grad="linear-gradient(145deg, #1FA866 0%, #0F6B41 100%)" onClick={() => go("learning")} />
+        <FeatureCard icon={ClipboardCheck} title="Exam Room" text="Timed exams · Days 1–3 free" grad="linear-gradient(145deg, #F0A030 0%, #B8660B 100%)" onClick={() => go("examroom")} />
+        {preCouncilCount > 0
+          ? <FeatureCard icon={Award} title="Pre-Council" text={`${preCouncilCount} past questions`} grad="linear-gradient(145deg, #1479B8 0%, #0B3C5D 100%)" onClick={() => go("setup", { category: "Pre-Council" })} />
+          : <FeatureCard icon={Award} title="Mock Papers" text="Full Paper 1 and Paper 2" grad="linear-gradient(145deg, #1479B8 0%, #0B3C5D 100%)" onClick={() => go("papers")} />}
+        <FeatureCard icon={Stethoscope} title="OSCE & Viva" text="Procedures and instruments" grad="linear-gradient(145deg, #8E4BC2 0%, #5B2C83 100%)" onClick={() => go("osce")} />
+      </div>
 
-      {/* Exam Room: timed mock exams on the separate exam site */}
-      <Card hover onClick={() => go("examroom")} style={{
-        padding: "16px 18px", marginBottom: 14, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14,
-        background: t.amberSoft, border: `1px solid ${t.amber}55`,
-      }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 12, minWidth: 0 }}>
-          <IconBadge icon={ClipboardCheck} color={t.amber} bg={t.card} size={44} />
-          <div style={{ minWidth: 0 }}>
-            <div style={{ fontSize: 15, fontWeight: 800, color: t.text }}>Exam Room: timed mock exams</div>
-            <div style={{ fontSize: 12.5, color: t.textMuted, lineHeight: 1.45 }}>Get your access code in seconds. Days 1–3 are free.</div>
-          </div>
-        </div>
-        <ChevronRight size={18} color={t.textFaint} style={{ flexShrink: 0 }} />
-      </Card>
+      {/* Practise */}
+      <SectionHeader icon={Zap} title="Practise" />
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 10, marginBottom: 24 }}>
+        <QuickTile icon={ClipboardList} label="Mock Exam" color={t.navy} bg={t.navySoft} onClick={() => go("setup")} />
+        <QuickTile icon={Grid3x3} label="Categories" color={t.emerald} bg={t.emeraldSoft} onClick={() => go("categories")} />
+        <QuickTile icon={Sparkles} label="Daily" color={t.amber} bg={t.amberSoft} onClick={() => go("daily")} />
+        <QuickTile icon={Shuffle} label="Random" color={t.emerald} bg={t.emeraldSoft} onClick={() => go("random")} />
+        <QuickTile icon={Layers} label="Flashcards" color={t.red} bg={t.redSoft} onClick={() => go("flashcards")} />
+        <QuickTile icon={BookOpen} label="Notes" color={t.navy} bg={t.navySoft} onClick={() => go("notes")} />
+        <QuickTile icon={XCircle} label="Wrong" desc={`${Object.keys(wrongBank).length}`} color={t.red} bg={t.redSoft} onClick={() => go("wrongreview")} />
+        <QuickTile icon={BarChart3} label="Progress" color={t.emerald} bg={t.emeraldSoft} onClick={() => go("performance")} />
+        <QuickTile icon={Trophy} label="Ranking" color={t.amber} bg={t.amberSoft} onClick={() => go("leaderboard")} />
+      </div>
 
-      {/* Pre-Council Questions Bank */}
-      {preCouncilCount > 0 && (
-        <Card hover onClick={() => go("setup", { category: "Pre-Council" })} style={{
-          padding: "16px 18px", marginBottom: 22, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14,
-          background: `linear-gradient(135deg, ${t.navy} 0%, ${t.navyDark} 100%)`, color: "#fff", border: "none",
-        }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <IconBadge icon={GraduationCap} color="#fff" bg="rgba(255,255,255,0.15)" size={42} />
-            <div>
-              <div style={{ fontSize: 14, fontWeight: 700 }}>Pre-Council Questions Bank</div>
-              <div style={{ fontSize: 11.5, opacity: 0.8 }}>Practice with past pre-council exam questions</div>
-            </div>
-          </div>
-          <ChevronRight size={18} color="#fff" />
-        </Card>
-      )}
-
-      {/* Customer Care banner */}
-      <Card hover onClick={() => go("support")} style={{ padding: "14px 18px", marginBottom: 22, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, background: t.navySoft, border: `1px solid ${t.navy}22` }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <IconBadge icon={LifeBuoy} color={t.navy} bg={t.card} size={38} />
-          <div>
-            <div style={{ fontSize: 13.5, fontWeight: 700, color: t.text }}>Need help?</div>
-            <div style={{ fontSize: 11.5, color: t.textFaint }}>Customer Care is here — WhatsApp or email us anytime</div>
-          </div>
-        </div>
-        <ChevronRight size={18} color={t.navy} />
-      </Card>
-
+      {/* Help and private class, side by side */}
       <PrivateClassPopup />
-      {/* Private class banner (not shown to JUTH students; admins always see it) */}
-      {(isAdmin || !isJuth(profile)) && <a href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(CLASS_WA_TEXT)}`}
-         target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none", display: "block", marginBottom: 22 }}>
-        <Card hover style={{ padding: "14px 18px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, background: t.amberSoft, border: `1px solid ${t.amber}33` }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <IconBadge icon={CalendarCheck} color={t.amber} bg={t.card} size={38} />
-            <div>
-              <div style={{ fontSize: 13.5, fontWeight: 700, color: t.text }}>One-week private preparation class</div>
-              <div style={{ fontSize: 11.5, color: t.textFaint }}>Want a one-week intensive prep? Reach out to the admin on WhatsApp: {WHATSAPP_DISPLAY}</div>
-            </div>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 10, marginBottom: 24 }}>
+        <Card hover onClick={() => go("support")} style={{ padding: "14px 16px", display: "flex", alignItems: "center", gap: 12 }}>
+          <IconBadge icon={LifeBuoy} color={t.navy} bg={t.navySoft} size={40} />
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div style={{ fontSize: 14, fontWeight: 800, color: t.text }}>Need help?</div>
+            <div style={{ fontSize: 12.5, color: t.textMuted }}>WhatsApp or email Customer Care</div>
           </div>
-          <ChevronRight size={18} color={t.amber} />
+          <ChevronRight size={17} color={t.textFaint} />
         </Card>
-      </a>}
-
-      {/* Progress overview */}
-      <Card style={{ padding: 22, marginBottom: 26, display: "flex", alignItems: "center", gap: 22, flexWrap: "wrap" }}>
-        {!hideScore && <ProgressRing pct={avgPct} size={100} stroke={9} label="Avg Score" />}
-        <div style={{ flex: 1, minWidth: 200, display: "flex", flexDirection: "column", gap: 4 }}>
-          <MiniStatRow icon={Grid3x3} label="Categories" value={CATEGORY_LIST.length} color={t.emerald} onClick={() => go("categories")} />
-          {!hideScore && <MiniStatRow icon={ClipboardList} label="Exams Taken" value={totalAttempts} color={t.amber} onClick={() => go("performance")} />}
-          <MiniStatRow icon={Bookmark} label="Bookmarked" value={bookmarks.length} color={t.red} onClick={() => go("bookmarks")} />
-        </div>
-      </Card>
-
-      {/* Quick actions */}
-      <SectionHeader icon={Zap} title="Quick Actions" />
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 12, marginBottom: 30 }}>
-        <QuickTile icon={ClipboardList} label="Mock Exam" desc="Timed practice" color={t.navy} bg={t.navySoft} onClick={() => go("setup")} />
-        <QuickTile icon={Shuffle} label="Random Question" desc="Quick drill" color={t.emerald} bg={t.emeraldSoft} onClick={() => go("random")} />
-        <QuickTile icon={Sparkles} label="Daily Challenge" desc="10 fresh Qs" color={t.amber} bg={t.amberSoft} onClick={() => go("daily")} />
-        <QuickTile icon={Layers} label="Flashcards" desc="Flip & review" color={t.red} bg={t.redSoft} onClick={() => go("flashcards")} />
-        <QuickTile icon={GraduationCap} label="Learning" desc="Lessons explained" color={t.emerald} bg={t.emeraldSoft} onClick={() => go("learning")} />
-        <QuickTile icon={BookOpen} label="Study Notes" desc={`${STUDY_NOTES.length} topics`} color={t.navy} bg={t.navySoft} onClick={() => go("notes")} />
-        <QuickTile icon={XCircle} label="Wrong Answers" desc={`${Object.keys(wrongBank).length} to review`} color={t.red} bg={t.redSoft} onClick={() => go("wrongreview")} />
-        <QuickTile icon={BarChart3} label="Performance" desc={`Avg ${avgPct}%`} color={t.emerald} bg={t.emeraldSoft} onClick={() => go("performance")} />
-        <QuickTile icon={Trophy} label="Leaderboard" desc="See rankings" color={t.amber} bg={t.amberSoft} onClick={() => go("leaderboard")} />
+        {(isAdmin || !isJuth(profile)) && (
+          <a href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(CLASS_WA_TEXT)}`} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none" }}>
+            <Card hover style={{ padding: "14px 16px", display: "flex", alignItems: "center", gap: 12, height: "100%", boxSizing: "border-box" }}>
+              <IconBadge icon={CalendarCheck} color={t.amber} bg={t.amberSoft} size={40} />
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ fontSize: 14, fontWeight: 800, color: t.text }}>1-week private class</div>
+                <div style={{ fontSize: 12.5, color: t.textMuted }}>Intensive prep · WhatsApp {WHATSAPP_DISPLAY}</div>
+              </div>
+              <ChevronRight size={17} color={t.textFaint} />
+            </Card>
+          </a>
+        )}
       </div>
 
       {/* Recent activity */}
@@ -525,14 +484,24 @@ function MiniStatRow({ icon: Icon, label, value, color, onClick }) {
 function QuickTile({ icon: Icon, label, desc, color, bg, onClick }) {
   const { t } = useApp();
   return (
-    <Card hover onClick={onClick} style={{ padding: 16, display: "flex", flexDirection: "column", gap: 10, position: "relative", overflow: "hidden" }}>
-      <Icon size={72} color={color} strokeWidth={1.5} className="tile-watermark" style={{ position: "absolute", right: -14, bottom: -16, opacity: 0.08 }} />
-      <IconBadge icon={Icon} color={color} bg={bg} size={38} />
-      <div style={{ position: "relative" }}>
-        <div style={{ fontSize: 13.5, fontWeight: 700, color: t.text }}>{label}</div>
-        <div style={{ fontSize: 11.5, color: t.textFaint, marginTop: 1 }}>{desc}</div>
-      </div>
+    <Card hover onClick={onClick} style={{ padding: "14px 8px 12px", display: "flex", flexDirection: "column", alignItems: "center", gap: 8, textAlign: "center", position: "relative" }}>
+      <IconBadge icon={Icon} color={color} bg={bg} size={42} />
+      <div style={{ fontSize: 12.5, fontWeight: 700, color: t.text, lineHeight: 1.2 }}>{label}</div>
+      {desc && <div style={{ position: "absolute", top: 8, right: 8, minWidth: 18, padding: "1px 6px", borderRadius: 999, background: color, color: "#fff", fontSize: 10.5, fontWeight: 800 }}>{desc}</div>}
     </Card>
+  );
+}
+function FeatureCard({ icon: Icon, title, text, grad, onClick }) {
+  return (
+    <div onClick={onClick} role="button" tabIndex={0} onKeyDown={e => { if (e.key === "Enter") onClick(); }} className="card-hover press"
+      style={{ background: grad, borderRadius: 20, padding: "16px 14px", color: "#fff", cursor: "pointer", position: "relative", overflow: "hidden", minHeight: 118, display: "flex", flexDirection: "column", justifyContent: "space-between", boxShadow: "0 8px 22px rgba(0,0,0,0.18)" }}>
+      <Icon size={84} strokeWidth={1.3} style={{ position: "absolute", right: -16, bottom: -18, opacity: 0.16 }} />
+      <div style={{ width: 40, height: 40, borderRadius: 12, background: "rgba(255,255,255,0.2)", display: "flex", alignItems: "center", justifyContent: "center" }}><Icon size={21} /></div>
+      <div style={{ position: "relative", marginTop: 12 }}>
+        <div style={{ fontSize: 16, fontWeight: 800, letterSpacing: -0.2 }}>{title}</div>
+        <div style={{ fontSize: 12, opacity: 0.9, lineHeight: 1.35, marginTop: 2 }}>{text}</div>
+      </div>
+    </div>
   );
 }
 function SetupScreen({ go, startQuiz, presetCategory }) {
@@ -2106,12 +2075,10 @@ export default function App() {
                   <button onClick={() => setDrawerOpen(true)} className="press" style={{ display: isMobile ? "flex" : "none", background: "none", border: "none", cursor: "pointer" }}>
                     <Menu size={22} color={t.text} />
                   </button>
-                  <div style={{ width: 34, height: 34, borderRadius: 9, background: t.navy, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                    <GraduationCap size={18} color="#fff" />
-                  </div>
+                  <LogoMark size={36} id="hdr-logo" />
                   <div>
-                    <div className="f-serif" style={{ fontSize: 15, fontWeight: 700, color: t.text, lineHeight: 1.1 }}>CCN Council Prep</div>
-                    <div style={{ fontSize: 10.5, color: t.textFaint }}>Critical Care Nursing</div>
+                    <div style={{ fontSize: 16, fontWeight: 800, color: t.text, lineHeight: 1.1, letterSpacing: -0.3 }}>CCN Prep Pro</div>
+                    <div style={{ fontSize: 10, fontWeight: 700, color: t.emerald, letterSpacing: 1.6, marginTop: 2 }}>LEARNING SERVICES</div>
                   </div>
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
