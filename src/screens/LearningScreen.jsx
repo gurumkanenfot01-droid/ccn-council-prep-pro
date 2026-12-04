@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { GraduationCap, ChevronLeft, ChevronRight, CheckCircle2, Circle, Clock, Search, Lightbulb, AlertTriangle, ChevronDown, ClipboardList } from "lucide-react";
 import { Card, SectionHeader, EmptyState, useApp } from "../ui/kit.jsx";
 import { LEARNING_MODULES } from "../data/learning.js";
+import { FIGURES } from "../data/learningFigures.jsx";
 
 // "Completed" ticks are kept on this device.
 const DONE_KEY = "learning-done";
@@ -45,6 +46,7 @@ function lessonText(lesson) {
     if (b.head) out.push(...b.head);
     if (b.rows) out.push(...b.rows.flat());
     if (b.title) out.push(b.title);
+    for (const k of ["line", "simple", "nurse", "caption"]) if (b[k]) out.push(b[k]);
   }
   return out.join(" ").replace(/\*\*/g, "").toLowerCase();
 }
@@ -55,21 +57,21 @@ function QA({ q, a }) {
   return (
     <div style={{ border: `1px solid ${t.cardBorder}`, borderRadius: 12, marginBottom: 8, overflow: "hidden" }}>
       <button onClick={() => setOpen(!open)} className="press"
-        style={{ width: "100%", display: "flex", alignItems: "center", gap: 10, padding: "12px 14px", background: t.bgAlt, border: "none", cursor: "pointer", textAlign: "left", color: t.text, fontSize: 14, fontWeight: 700, lineHeight: 1.45 }}>
+        style={{ width: "100%", display: "flex", alignItems: "center", gap: 10, padding: "12px 14px", background: t.bgAlt, border: "none", cursor: "pointer", textAlign: "left", color: t.text, fontSize: 15.5, fontWeight: 700, lineHeight: 1.5 }}>
         <span style={{ flex: 1, minWidth: 0 }}><Rich text={q} /></span>
         <ChevronDown size={16} color={t.textFaint} style={{ flexShrink: 0, transform: open ? "rotate(180deg)" : "none", transition: "transform .2s" }} />
       </button>
-      {open && <div style={{ padding: "10px 14px 14px", fontSize: 14, lineHeight: 1.6, color: t.text, background: t.emeraldSoft }}><Rich text={a} /></div>}
+      {open && <div style={{ padding: "12px 14px 16px", fontSize: 15.5, lineHeight: 1.7, color: t.text, background: t.emeraldSoft }}><Rich text={a} /></div>}
     </div>
   );
 }
 
 function Block({ b }) {
   const { t } = useApp();
-  const body = { fontSize: 14.5, lineHeight: 1.65, color: t.text };
+  const body = { fontSize: 16, lineHeight: 1.7, color: t.text };
   switch (b.type) {
     case "h":
-      return <div className="f-serif" style={{ fontSize: 17, fontWeight: 700, color: t.navy, margin: "22px 0 8px" }}><Rich text={b.text} /></div>;
+      return <div className="f-serif" style={{ fontSize: 20, fontWeight: 700, color: t.navy, margin: "28px 0 10px", lineHeight: 1.3 }}><Rich text={b.text} /></div>;
     case "p":
       return <p style={{ ...body, margin: "0 0 12px" }}><Rich text={b.text} /></p>;
     case "list":
@@ -97,7 +99,7 @@ function Block({ b }) {
     case "table":
       return (
         <div style={{ overflowX: "auto", margin: "0 0 16px", border: `1px solid ${t.cardBorder}`, borderRadius: 12 }}>
-          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13.5, minWidth: b.head.length > 4 ? 520 : 0 }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 15, minWidth: b.head.length > 4 ? 520 : 0 }}>
             <thead>
               <tr>{b.head.map((h, i) => <th key={i} style={{ background: t.navy, color: "#fff", textAlign: "left", padding: "9px 12px", fontWeight: 700 }}><Rich text={h} /></th>)}</tr>
             </thead>
@@ -116,8 +118,8 @@ function Block({ b }) {
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: 8, margin: "0 0 16px" }}>
           {b.items.map(([k, v], i) => (
             <div key={i} style={{ background: t.navySoft, border: `1px solid ${t.navy}22`, borderRadius: 12, padding: "10px 12px", minWidth: 0 }}>
-              <div style={{ fontSize: 12, fontWeight: 700, color: t.textMuted }}>{k}</div>
-              <div style={{ fontSize: 14, fontWeight: 700, color: t.navy, marginTop: 2, fontVariantNumeric: "tabular-nums" }}><Rich text={v} /></div>
+              <div style={{ fontSize: 13, fontWeight: 700, color: t.textMuted }}>{k}</div>
+              <div style={{ fontSize: 15.5, fontWeight: 700, color: t.navy, marginTop: 2, fontVariantNumeric: "tabular-nums" }}><Rich text={v} /></div>
             </div>
           ))}
         </div>
@@ -132,6 +134,35 @@ function Block({ b }) {
           <Icon size={17} color={c} style={{ flexShrink: 0, marginTop: 2 }} />
           <div style={{ ...body, minWidth: 0 }}><Rich text={b.text} /></div>
         </div>
+      );
+    }
+    case "explain":
+      return (
+        <div style={{ border: `1px solid ${t.cardBorder}`, borderRadius: 14, overflow: "hidden", margin: "0 0 14px" }}>
+          <div style={{ background: t.navySoft, padding: "12px 16px", borderLeft: `4px solid ${t.navy}` }}>
+            <div style={{ fontSize: 11.5, fontWeight: 800, color: t.navy, letterSpacing: 0.6, marginBottom: 4 }}>📖 THE LECTURE SAYS</div>
+            <div style={{ ...body, fontWeight: 700 }}><Rich text={b.line} /></div>
+          </div>
+          <div style={{ padding: "12px 16px", borderLeft: `4px solid ${t.emerald}` }}>
+            <div style={{ fontSize: 11.5, fontWeight: 800, color: t.emerald, letterSpacing: 0.6, marginBottom: 4 }}>💡 IN SIMPLE WORDS</div>
+            <div style={body}><Rich text={b.simple} /></div>
+          </div>
+          {b.nurse && (
+            <div style={{ padding: "10px 16px 12px", borderLeft: `4px solid ${t.amber || t.navy}`, borderTop: `1px dashed ${t.cardBorder}` }}>
+              <div style={{ fontSize: 11.5, fontWeight: 800, color: t.amber || t.navy, letterSpacing: 0.6, marginBottom: 4 }}>🩺 NURSE'S ROLE</div>
+              <div style={{ ...body, fontSize: 15 }}><Rich text={b.nurse} /></div>
+            </div>
+          )}
+        </div>
+      );
+    case "figure": {
+      const Fig = FIGURES[b.name];
+      if (!Fig) return null;
+      return (
+        <figure style={{ margin: "4px 0 18px", border: `1px solid ${t.cardBorder}`, borderRadius: 14, padding: "14px 12px 10px", background: t.bgAlt, color: t.text }}>
+          <Fig />
+          {b.caption && <figcaption style={{ fontSize: 14, color: t.textMuted, lineHeight: 1.55, marginTop: 8, textAlign: "center" }}><Rich text={b.caption} /></figcaption>}
+        </figure>
       );
     }
     case "plan":
@@ -201,7 +232,10 @@ export default function LearningScreen() {
     loadLibrary().then(l => { if (alive) setLibrary(l); }).catch(() => { if (alive) setLibError(true); });
     return () => { alive = false; };
   }, [libError]);
-  const modules = useMemo(() => [...(library || []), ...LEARNING_MODULES], [library]);
+  const modules = useMemo(() => {
+    const all = [...LEARNING_MODULES, ...(library || [])];
+    return [...all.filter(m => m.featured), ...(library || []), ...LEARNING_MODULES.filter(m => !m.featured)];
+  }, [library]);
 
   const index = useMemo(() => modules.flatMap(m => m.lessons.map(l => ({ m, l, text: lessonText(l) }))), [modules]);
   const mod = modules.find(m => m.id === moduleId);
@@ -297,7 +331,8 @@ export default function LearningScreen() {
           {modules.map(m => {
             const n = m.lessons.filter(l => done[l.id]).length;
             return (
-              <Card key={m.id} hover onClick={() => open(m)} style={{ padding: 20 }}>
+              <Card key={m.id} hover onClick={() => open(m)} style={{ padding: 20, ...(m.featured ? { gridColumn: "1 / -1", background: t.emeraldSoft, border: `1px solid ${t.emerald}55` } : {}) }}>
+                {m.featured && <div style={{ display: "inline-block", fontSize: 11, fontWeight: 800, letterSpacing: 0.6, color: "#fff", background: t.emerald, borderRadius: 6, padding: "3px 8px", marginBottom: 8 }}>NEW · WITH DIAGRAMS</div>}
                 <div style={{ fontSize: 28, marginBottom: 8 }}>{m.icon}</div>
                 <div style={{ fontSize: 15.5, fontWeight: 700, color: t.text, marginBottom: 4 }}>{m.title}</div>
                 <div style={{ fontSize: 12.5, color: t.textMuted, lineHeight: 1.45, marginBottom: 10 }}>{m.description}</div>

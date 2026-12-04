@@ -374,6 +374,21 @@ function HomeScreen({ go, startQuiz }) {
 
       <InstallAppBanner />
 
+      {/* Learning: lessons with simple explanations */}
+      <Card hover onClick={() => go("learning")} style={{
+        padding: "18px 18px", marginBottom: 14, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14,
+        background: `linear-gradient(135deg, ${t.emerald} 0%, #146B46 100%)`, color: "#fff", border: "none",
+      }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 12, minWidth: 0 }}>
+          <IconBadge icon={BookOpen} color="#fff" bg="rgba(255,255,255,0.18)" size={46} />
+          <div style={{ minWidth: 0 }}>
+            <div style={{ fontSize: 15.5, fontWeight: 800 }}>Learning: every topic explained</div>
+            <div style={{ fontSize: 12.5, opacity: 0.9, lineHeight: 1.45 }}>Lectures line by line in simple words, with diagrams, tables and exam questions</div>
+          </div>
+        </div>
+        <ChevronRight size={18} color="#fff" style={{ flexShrink: 0 }} />
+      </Card>
+
       {/* Pre-Council Questions Bank */}
       {preCouncilCount > 0 && (
         <Card hover onClick={() => go("setup", { category: "Pre-Council" })} style={{
@@ -436,6 +451,7 @@ function HomeScreen({ go, startQuiz }) {
         <QuickTile icon={Shuffle} label="Random Question" desc="Quick drill" color={t.emerald} bg={t.emeraldSoft} onClick={() => go("random")} />
         <QuickTile icon={Sparkles} label="Daily Challenge" desc="10 fresh Qs" color={t.amber} bg={t.amberSoft} onClick={() => go("daily")} />
         <QuickTile icon={Layers} label="Flashcards" desc="Flip & review" color={t.red} bg={t.redSoft} onClick={() => go("flashcards")} />
+        <QuickTile icon={GraduationCap} label="Learning" desc="Lessons explained" color={t.emerald} bg={t.emeraldSoft} onClick={() => go("learning")} />
         <QuickTile icon={BookOpen} label="Study Notes" desc={`${STUDY_NOTES.length} topics`} color={t.navy} bg={t.navySoft} onClick={() => go("notes")} />
         <QuickTile icon={XCircle} label="Wrong Answers" desc={`${Object.keys(wrongBank).length} to review`} color={t.red} bg={t.redSoft} onClick={() => go("wrongreview")} />
         <QuickTile icon={BarChart3} label="Performance" desc={`Avg ${avgPct}%`} color={t.emerald} bg={t.emeraldSoft} onClick={() => go("performance")} />
