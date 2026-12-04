@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Mail, MessageCircle, ShieldCheck, MapPin, BadgeCheck, ClipboardList, Grid3x3, GraduationCap, Stethoscope, Microscope, Layers, ClipboardCheck, Heart, Info } from "lucide-react";
 import { Card, SectionHeader, useApp } from "../ui/kit.jsx";
 import { CATEGORY_LIST, QUESTION_BANK } from "../App.jsx";
@@ -30,6 +31,23 @@ function LogoMark({ size = 72 }) {
       <circle cx="432" cy="270" r="15" fill="#fff" />
       <polyline points="62,380 190,380 216,338 244,430 276,300 302,380 450,380" fill="none" stroke="#34C77B" strokeWidth="24" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
+  );
+}
+
+const FOUNDER_PHOTO = "/founder/nenfot-gurumka.jpg";
+
+// Founder's photo in a ring; falls back to initials if the image cannot load.
+function FounderPhoto({ initials }) {
+  const [ok, setOk] = useState(true);
+  return (
+    <div style={{ width: 84, height: 84, borderRadius: "50%", flexShrink: 0, padding: 3, background: "linear-gradient(135deg, #34C77B 0%, #1479B8 100%)", boxShadow: "0 6px 18px rgba(20,121,184,0.35)" }}>
+      {ok ? (
+        <img src={FOUNDER_PHOTO} alt="Nenfot Gurumka" onError={() => setOk(false)} width={78} height={78}
+          style={{ width: 78, height: 78, borderRadius: "50%", objectFit: "cover", display: "block", border: "2px solid #0B1F33" }} />
+      ) : (
+        <div style={{ width: 78, height: 78, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 26, fontWeight: 800 }}>{initials}</div>
+      )}
+    </div>
   );
 }
 
@@ -82,8 +100,7 @@ export default function AboutScreen() {
       <Card style={{ padding: 20, marginBottom: 16 }}>
         <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: 0.8, color: t.textFaint, marginBottom: 14 }}>MEET THE FOUNDER</div>
         <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 14 }}>
-          <div style={{ width: 64, height: 64, borderRadius: "50%", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center",
-            background: "linear-gradient(135deg, #34C77B 0%, #1479B8 100%)", color: "#fff", fontSize: 22, fontWeight: 800, boxShadow: "0 6px 18px rgba(20,121,184,0.35)" }}>{initials}</div>
+          <FounderPhoto initials={initials} />
           <div style={{ minWidth: 0 }}>
             <div style={{ fontSize: 18, fontWeight: 800, color: t.text, display: "flex", alignItems: "center", gap: 6 }}>
               {DEVELOPER_NAME} <BadgeCheck size={18} color={t.emerald} aria-label="Verified founder" />
