@@ -18,6 +18,9 @@
 // Lesson ids must stay unchanged once published: students' "done" ticks are saved by id.
 
 import { ASTHMA_ICU_LESSON } from "./lessons/asthmaIcu.js";
+import { BLS_LESSON } from "./lessons/blsExplained.js";
+import { BURNS_LESSON } from "./lessons/burnsExplained.js";
+import { ABG_LESSON } from "./lessons/abgExplained.js";
 
 export const LEARNING_MODULES = [
   {
@@ -25,8 +28,8 @@ export const LEARNING_MODULES = [
     featured: true,
     title: "Lectures Explained Line by Line",
     icon: "🧑‍🏫",
-    description: "Your lecture slides, every line explained in simple words, with diagrams, nursing roles and exam questions.",
-    lessons: [ASTHMA_ICU_LESSON],
+    description: "BLS, burns, asthma in ICU and ABG: every line explained in simple words, with diagrams, nursing roles and exam questions. More topics coming.",
+    lessons: [BLS_LESSON, BURNS_LESSON, ASTHMA_ICU_LESSON, ABG_LESSON],
   },
   {
     id: "respiratory",
