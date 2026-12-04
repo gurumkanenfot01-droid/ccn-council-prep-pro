@@ -28,7 +28,7 @@ function blankExam() {
     title: "", instructions: "", starts_at: start.toISOString(), ends_at: end.toISOString(),
     duration_minutes: 60, question_ids: [], per_question_seconds: null, show_answers: true, show_score: true,
     max_warnings: 100, shuffle: true, all_candidates: true, attempts_allowed: 1, proctor_level: "relaxed",
-    questions_per_student: null,
+    questions_per_student: null, free: false,
   };
 }
 
@@ -111,7 +111,7 @@ function ExamForm({ initial, bank, candidates, onSaved, onCancel }) {
       per_question_seconds: f.per_question_seconds ? Number(f.per_question_seconds) : null,
       show_answers: f.show_answers, show_score: f.show_score, max_warnings: Number(f.max_warnings),
       shuffle: f.shuffle, all_candidates: f.all_candidates, attempts_allowed: Number(f.attempts_allowed || 1),
-      proctor_level: f.proctor_level || "relaxed", questions_per_student: perStudent,
+      proctor_level: f.proctor_level || "relaxed", questions_per_student: perStudent, free: !!f.free,
       ...(f.id ? {} : { specialty: getSpecialty() }),
     };
     const res = f.id
@@ -258,6 +258,7 @@ function ExamForm({ initial, bank, candidates, onSaved, onCancel }) {
       </div>
 
       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+        <label className="toggle-row"><input type="checkbox" checked={!!f.free} onChange={e => set("free", e.target.checked)} /> Free: students who signed up in the app can take it without paying (like Days 1–3)</label>
         <label className="toggle-row"><input type="checkbox" checked={f.show_answers} onChange={e => set("show_answers", e.target.checked)} /> Show the correct answer immediately after each answer</label>
         <label className="toggle-row"><input type="checkbox" checked={f.show_score} onChange={e => set("show_score", e.target.checked)} /> Show students their score when they finish</label>
         <label className="toggle-row"><input type="checkbox" checked={f.shuffle} onChange={e => set("shuffle", e.target.checked)} /> Give each student the questions in a different order</label>
@@ -438,7 +439,7 @@ export default function ExamsTab() {
                 const [cls, label] = examState(e);
                 return (
                   <tr key={e.id}>
-                    <td><strong>{e.title}</strong><div className="faint" style={{ fontSize: 12 }}>
+                    <td><strong>{e.title}</strong>{e.free && <span className="pill pill-ok" style={{ marginLeft: 6 }}>Free</span>}<div className="faint" style={{ fontSize: 12 }}>
                       {e.questions_per_student && e.questions_per_student < e.question_ids.length
                         ? `${e.questions_per_student} of ${e.question_ids.length} questions each`
                         : `${e.question_ids.length} questions`} · {e.duration_minutes} min
