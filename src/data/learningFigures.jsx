@@ -336,4 +336,54 @@ function GcsScale() {
   );
 }
 
-export const FIGURES = { airway: Airway, airTrapping: AirTrapping, circuit: Circuit, ladder: Ladder, drcab: Drcab, chain: Chain, burnZones: BurnZones, burnDepth: BurnDepth, ruleOfNines: RuleOfNines, phScale: PhScale, abgSteps: AbgSteps, shockTypes: ShockTypes, sepsisLadder: SepsisLadder, gcsScale: GcsScale };
+// ---------- Course notes: ICT and nutrition ----------
+// Input → CPU → output, with storage underneath.
+function ComputerParts() {
+  const box = (x, y, w, h, c, a, b) => (
+    <g>
+      <rect x={x} y={y} width={w} height={h} rx={12} fill="none" stroke={c} strokeWidth="3" />
+      <T x={x + w / 2} y={y + 24} size={14.5} weight={900} fill={c}>{a}</T>
+      {b.map((l, i) => <T key={i} x={x + w / 2} y={y + 44 + i * 17} size={12} weight={500}>{l}</T>)}
+    </g>
+  );
+  const arrow = (x1, y1, x2, y2) => <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="currentColor" strokeWidth="2.5" markerEnd="url(#arr)" opacity="0.7" />;
+  return (
+    <svg {...svgProps(262, "Parts of a computer: input, CPU, output and storage")}>
+      <defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" /></marker></defs>
+      {box(2, 10, 104, 110, "#4A9CD6", "INPUT", ["keyboard", "mouse", "scanner", "barcode"])}
+      {box(128, 10, 104, 110, "#D9534F", "CPU", ["ALU: maths", "and logic", "Control unit:", "directs flow"])}
+      {box(254, 10, 104, 110, "#2FB673", "OUTPUT", ["monitor", "printer", "speaker", "projector"])}
+      {arrow(106, 65, 126, 65)}
+      {arrow(232, 65, 252, 65)}
+      {arrow(180, 120, 180, 150)}
+      {box(40, 152, 280, 106, "#C99A2E", "MEMORY / STORAGE", ["Primary (RAM, ROM): working memory,", "used directly by the CPU", "Secondary (hard disk, flash, DVD):", "keeps data long term, even with power off"])}
+    </svg>
+  );
+}
+
+// Food classified by what it does in the body.
+function FoodFunctions() {
+  const rows = [
+    ["#E07B39", "Energy-giving", "Carbohydrates and fats", "rice, yam, bread, garri, oil, butter"],
+    ["#D9534F", "Body-building", "Proteins: growth and repair", "meat, fish, eggs, beans, milk"],
+    ["#2FB673", "Protective", "Vitamins and minerals", "fruits, leafy vegetables, carrots"],
+  ];
+  return (
+    <svg {...svgProps(300, "Classification of food by function")}>
+      {rows.map(([c, a, b, d], i) => {
+        const y = 6 + i * 98;
+        return (
+          <g key={a}>
+            <rect x={4} y={y} width={352} height={86} rx={14} fill={c} opacity="0.14" />
+            <rect x={4} y={y} width={352} height={86} rx={14} fill="none" stroke={c} strokeWidth="3" />
+            <T x={20} y={y + 28} anchor="start" size={16} weight={900} fill={c}>{a}</T>
+            <T x={20} y={y + 51} anchor="start" size={14} weight={700}>{b}</T>
+            <T x={20} y={y + 72} anchor="start" size={12.5} weight={500}>{d}</T>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+export const FIGURES = { airway: Airway, airTrapping: AirTrapping, circuit: Circuit, ladder: Ladder, drcab: Drcab, chain: Chain, burnZones: BurnZones, burnDepth: BurnDepth, ruleOfNines: RuleOfNines, phScale: PhScale, abgSteps: AbgSteps, shockTypes: ShockTypes, sepsisLadder: SepsisLadder, gcsScale: GcsScale, computerParts: ComputerParts, foodFunctions: FoodFunctions };

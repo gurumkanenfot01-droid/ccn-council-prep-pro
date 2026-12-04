@@ -25,6 +25,8 @@ import { SHOCK_LESSON } from "./lessons/shockExplained.js";
 import { SEPSIS_LESSON } from "./lessons/sepsisExplained.js";
 import { UNCONSCIOUS_LESSON } from "./lessons/unconsciousExplained.js";
 import { CURRICULUM_LESSON } from "./lessons/curriculumMap.js";
+import { ICT_LESSON } from "./lessons/ictExplained.js";
+import { NUTRITION_LESSON } from "./lessons/nutritionExplained.js";
 
 export const LEARNING_MODULES = [
   {
@@ -34,6 +36,14 @@ export const LEARNING_MODULES = [
     icon: "🧑‍🏫",
     description: "BLS, shock, sepsis, the unconscious patient, burns, asthma and ABG: every line explained in simple words, with diagrams, nursing roles and exam questions. Start with the curriculum map.",
     lessons: [CURRICULUM_LESSON, BLS_LESSON, SHOCK_LESSON, SEPSIS_LESSON, UNCONSCIOUS_LESSON, BURNS_LESSON, ASTHMA_ICU_LESSON, ABG_LESSON],
+  },
+  {
+    id: "course-notes-explained",
+    featured: true,
+    title: "Course Notes Explained",
+    icon: "📒",
+    description: "Your course notes (ICT, nutrition and more) explained line by line in simple words, with diagrams and exam questions.",
+    lessons: [ICT_LESSON, NUTRITION_LESSON],
   },
   {
     id: "respiratory",
