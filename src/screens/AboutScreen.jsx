@@ -6,7 +6,14 @@ import { LegalFooter } from "./AuthScreen.jsx";
 const APP_VERSION = "1.0.0";
 const BUSINESS_NAME = "CCN Prep Pro Learning Services";
 const DEVELOPER_NAME = "Nenfot Gurumka";
-const DEVELOPER_ROLE = "Founder · Registered Nurse · Critical Care Nursing trainee";
+const DEVELOPER_ROLE = "Founder · Critical Care Nurse · Health-tech builder";
+// Shown as badges under the founder's name.
+const CREDENTIALS = [
+  { short: "BNSc", long: "Bachelor of Nursing Science" },
+  { short: "RN", long: "Registered Nurse" },
+  { short: "RCCN", long: "Registered Critical Care Nurse" },
+  { short: "AI", long: "Certified in Artificial Intelligence (several certificates)" },
+];
 const DEVELOPER_PLACE = "Kanke, Plateau State · Jos";
 const CONTACT_EMAIL = "gurumkanenfot01@gmail.com";
 const WHATSAPP = "2349031853995";
@@ -85,9 +92,18 @@ export default function AboutScreen() {
             <div style={{ fontSize: 12.5, color: t.textFaint, marginTop: 4, display: "flex", alignItems: "center", gap: 4 }}><MapPin size={13} /> {DEVELOPER_PLACE}</div>
           </div>
         </div>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
+          {CREDENTIALS.map(c => (
+            <div key={c.short} title={c.long} style={{ display: "flex", alignItems: "center", gap: 6, padding: "6px 10px", borderRadius: 999, background: c.short === "AI" ? "linear-gradient(135deg, #7C3AED 0%, #1479B8 100%)" : t.navySoft, border: c.short === "AI" ? "none" : `1px solid ${t.navy}33` }}>
+              <span style={{ fontSize: 12.5, fontWeight: 800, color: c.short === "AI" ? "#fff" : t.navy }}>{c.short}</span>
+              <span style={{ fontSize: 12, fontWeight: 600, color: c.short === "AI" ? "rgba(255,255,255,0.9)" : t.textMuted }}>{c.long.replace(" (several certificates)", "")}</span>
+            </div>
+          ))}
+        </div>
         <div style={{ fontSize: 14.5, color: t.text, lineHeight: 1.65, marginBottom: 16 }}>
-          I built this app as a nurse, for nurses: the tool I wished I had while preparing for the Critical Care Nursing council exam.
-          Every question, lesson and checklist is written to help you understand, not just memorise.
+          I am a registered critical care nurse with a Bachelor of Nursing Science and several certifications in artificial intelligence.
+          I built this app as a nurse, for nurses: it brings ICU bedside experience and modern AI tools together, so every question,
+          lesson and checklist helps you understand, not just memorise.
         </div>
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
           <a href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noreferrer" className="press" style={{ flex: "1 1 140px", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, padding: "12px 14px", borderRadius: 12, background: "#1FA855", color: "#fff", fontWeight: 700, fontSize: 14, textDecoration: "none" }}>
