@@ -137,6 +137,7 @@ declare
   marked int := 0;
   added int := 0;
 begin
+  if to_regclass('public.exam_backup_candidates_20261204') is not null then raise notice 'students were reset on 4 Dec 2026: not re-adding'; return; end if;
   foreach n in array paid loop
     w := exam__name_words(n);
     -- An existing council student with the same name: every word of the shorter

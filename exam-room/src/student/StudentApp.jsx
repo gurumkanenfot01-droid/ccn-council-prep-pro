@@ -21,6 +21,16 @@ export const ADMIN_WHATSAPP = "2347073813109";
 export const ADMIN_WHATSAPP_DISPLAY = "+234 707 381 3109";
 
 export const CODE_KEY = "exam-room-code";
+// Where students subscribe to unlock the paid exams (the CCN Council Prep app).
+export const SUBSCRIBE_URL = "https://ccn-council-prep-pro.vercel.app/#subscribe";
+
+// The app's "Open Exam Room" button links here with the code: #/?code=ABCD2345
+function codeFromLink() {
+  const m = /[?&]code=([A-Za-z0-9]{6,12})/.exec(window.location.hash + window.location.search);
+  if (!m) return "";
+  try { window.history.replaceState(null, "", window.location.pathname + "#/"); } catch (e) { /* keep the link */ }
+  return m[1].toUpperCase();
+}
 
 function Header({ name, onLogout }) {
   return (
@@ -70,7 +80,7 @@ function CodeScreen({ onLogin }) {
           </p>
         </form>
         <p className="muted" style={{ textAlign: "center", fontSize: 14, marginTop: 14 }}>
-          Paid but don’t have your code yet? <a href="#/claim"><strong>Get your code</strong></a>
+          No code yet? <a href="https://ccn-council-prep-pro.vercel.app/#examroom" target="_blank" rel="noreferrer"><strong>Get one free in the CCN Council Prep app</strong></a>
         </p>
         <div style={{ marginTop: 12 }}><HelpLine /></div>
         {isWindowsBrowser() && (
@@ -206,7 +216,14 @@ function ExamCard({ exam, onStart }) {
   // Students with 'anytime' access can take any exam whenever they like.
   const anytime = !!exam.anytime;
   const open = (anytime || (now >= starts && now < ends)) && !exam.paused;
-  if (finished) {
+  if (exam.locked) {
+    action = (
+      <div className="row" style={{ flexWrap: "wrap", gap: 8 }}>
+        <span className="pill pill-off"><Lock size={13} /> Subscribers only</span>
+        <a className="btn btn-sm btn-primary" href={SUBSCRIBE_URL} target="_blank" rel="noreferrer">Unlock all exams</a>
+      </div>
+    );
+  } else if (finished) {
     action = (
       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
       <div className="row">
@@ -261,7 +278,7 @@ function ExamCard({ exam, onStart }) {
   }
   return (
     <div className="card exam-card">
-      <div className="row"><strong style={{ fontSize: 16 }}>{studentTitle(exam.title)}</strong></div>
+      <div className="row"><strong style={{ fontSize: 16 }}>{studentTitle(exam.title)}</strong>{exam.free && <span className="pill pill-ok" style={{ marginLeft: 8 }}>Free</span>}</div>
       <div className="muted" style={{ fontSize: 13.5 }}>
         <Clock size={13} /> {anytime ? "Available anytime" : `${fmtDateTime(exam.starts_at)} – ${fmtDateTime(exam.ends_at)}`} · {exam.duration_minutes} min{exam.question_count ? ` · ${exam.question_count} questions` : ""}
         {allowed > 1 && ` · ${allowed} attempts allowed`}
@@ -503,6 +520,8 @@ export default function StudentApp({ updateReady = false }) {
   // closing the browser doesn't mean typing it again. Their face is still
   // checked before every exam, so a remembered code alone can't sit an exam.
   const [code, setCode] = useState(() => {
+    const linked = codeFromLink();
+    if (linked) { try { localStorage.setItem(CODE_KEY, linked); } catch (e) { /* used for this visit only */ } return linked; }
     try { return localStorage.getItem(CODE_KEY) || sessionStorage.getItem(CODE_KEY) || ""; } catch (e) { return ""; }
   });
   const [restoreError, setRestoreError] = useState("");
@@ -702,7 +721,14 @@ export default function StudentApp({ updateReady = false }) {
       {faceMode === "full" && profile.face_status === "pending" && (
         <div className="banner banner-warn"><Hourglass size={16} /> Your face registration is waiting for approval. You can start exams once it’s approved.</div>
       )}
-      {profile.full_access === false && (profile.exams.some(e => e.session_status && e.session_status !== "in_progress") ? (
+      {profile.app_signup && profile.full_access === false && (
+        <div className="banner banner-info" style={{ flexWrap: "wrap" }}>
+          <Lock size={16} />
+          <span style={{ flex: 1, minWidth: 200 }}><strong>Day 1, Day 2 and Day 3 are free.</strong> Subscribe in the CCN Council Prep app (₦4,000 for 6 months or ₦8,000 for 1 year) to unlock every exam, then tap Refresh.</span>
+          <a className="btn btn-sm btn-success" href={SUBSCRIBE_URL} target="_blank" rel="noreferrer">Subscribe</a>
+        </div>
+      )}
+      {!profile.app_signup && profile.full_access === false && (profile.exams.some(e => e.session_status && e.session_status !== "in_progress") ? (
         <div className="banner banner-info" style={{ flexWrap: "wrap" }}>
           <CheckCircle2 size={16} />
           <span style={{ flex: 1, minWidth: 200 }}>You have finished the <strong>Test Run</strong> (5 questions). Your full mock exams will appear here once the administrator gives you full access. Message the administrator on WhatsApp ({ADMIN_WHATSAPP_DISPLAY}) to get full access, then tap Refresh.</span>
@@ -712,7 +738,7 @@ export default function StudentApp({ updateReady = false }) {
         <div className="banner banner-warn"><Hourglass size={16} /> Start with the <strong>Test Run</strong> below (5 questions) to see how the exams work. Your full mock exams will appear here once the administrator gives you full access.</div>
       ))}
       {profile.specialty === "council" && <div style={{ marginBottom: 14, display: "flex", flexDirection: "column", gap: 12 }}><TonightTicker exams={profile.exams} /><HelpLine name={profile.name} /><PlanCard code={code} name={profile.name} /><ExamNumberCard code={code} /></div>}
-      {profile.specialty !== "council" && !profile.exams.some(e => !e.session_status || e.session_status === "in_progress") && (
+      {profile.specialty !== "council" && !profile.app_signup && !profile.exams.some(e => !e.session_status || e.session_status === "in_progress") && (
         <div className="banner banner-info" style={{ flexWrap: "wrap" }}>
           <Lock size={16} />
           <span style={{ flex: 1, minWidth: 200 }}>The mock exams are closed for now. <strong>Paid for the exams?</strong> They use a different access code, not this one.</span>

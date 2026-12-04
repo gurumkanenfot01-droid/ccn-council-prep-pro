@@ -15,6 +15,7 @@ import AboutScreen from "./screens/AboutScreen.jsx";
 import TopicsScreen from "./screens/TopicsScreen.jsx";
 import LearningScreen from "./screens/LearningScreen.jsx";
 import WelcomeScreen, { welcomeSeen } from "./screens/WelcomeScreen.jsx";
+import ExamRoomScreen from "./screens/ExamRoomScreen.jsx";
 import SubscribeScreen from "./screens/SubscribeScreen.jsx";
 import PaywallGate from "./screens/PaywallGate.jsx";
 import NewQuestionsScreen from "./screens/NewQuestionsScreen.jsx";
@@ -30,7 +31,7 @@ import {
   Calendar, ListChecks, RefreshCw, GraduationCap, Mail, Camera, Shuffle,
   PlayCircle, PauseCircle, ArrowRight, Sparkles, Flame, ChevronDown, ChevronUp,
   Grid3x3, Hash, Timer as TimerIcon, TrendingDown, Medal, Crown, Lock,
-  Stethoscope, Microscope, Info, Compass, BadgePlus, LifeBuoy, CalendarCheck, Bell, BellOff, WifiOff, Download, Share,
+  Stethoscope, Microscope, Info, Compass, ClipboardCheck, BadgePlus, LifeBuoy, CalendarCheck, Bell, BellOff, WifiOff, Download, Share,
   LayoutDashboard, Copy, Gift, Eye,
 } from "lucide-react";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line } from "recharts";
@@ -387,6 +388,21 @@ function HomeScreen({ go, startQuiz }) {
           </div>
         </div>
         <ChevronRight size={18} color="#fff" style={{ flexShrink: 0 }} />
+      </Card>
+
+      {/* Exam Room: timed mock exams on the separate exam site */}
+      <Card hover onClick={() => go("examroom")} style={{
+        padding: "16px 18px", marginBottom: 14, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14,
+        background: t.amberSoft, border: `1px solid ${t.amber}55`,
+      }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 12, minWidth: 0 }}>
+          <IconBadge icon={ClipboardCheck} color={t.amber} bg={t.card} size={44} />
+          <div style={{ minWidth: 0 }}>
+            <div style={{ fontSize: 15, fontWeight: 800, color: t.text }}>Exam Room: timed mock exams</div>
+            <div style={{ fontSize: 12.5, color: t.textMuted, lineHeight: 1.45 }}>Get your access code in seconds. Days 1–3 are free.</div>
+          </div>
+        </div>
+        <ChevronRight size={18} color={t.textFaint} style={{ flexShrink: 0 }} />
       </Card>
 
       {/* Pre-Council Questions Bank */}
@@ -1645,6 +1661,7 @@ const NAV_MAIN = [
   { id: "papers", label: "Mock Papers", icon: Award },
 ];
 const NAV_MORE = [
+  { id: "examroom", label: "Exam Room", icon: ClipboardCheck },
   { id: "welcome", label: "Getting Started", icon: Compass },
   { id: "subscribe", label: "Subscribe", icon: Crown },
   { id: "newquestions", label: "New Questions", icon: BadgePlus },
@@ -1691,7 +1708,12 @@ const NAV_ADMIN = [
 export default function App() {
   const [themeMode, setThemeMode] = useState("light");
   // New students see the Getting Started guide first (once per device).
-  const [view, setView] = useState(() => (welcomeSeen() ? "home" : "welcome"));
+  // Links like ...app/#examroom or #subscribe open that page directly.
+  const [view, setView] = useState(() => {
+    const h = (window.location.hash || "").replace(/^#\/?/, "");
+    if (["examroom", "subscribe", "learning"].includes(h)) return h;
+    return welcomeSeen() ? "home" : "welcome";
+  });
   const [viewParams, setViewParams] = useState({});
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [booted, setBooted] = useState(false);
@@ -2116,6 +2138,7 @@ export default function App() {
               <div style={{ flex: 1, minWidth: 0 }}>
                 {view === "home" && <HomeScreen go={go} />}
                 {view === "welcome" && <WelcomeScreen go={go} />}
+                {view === "examroom" && <ExamRoomScreen go={go} />}
                 {view === "setup" && <SetupScreen go={go} startQuiz={startQuiz} presetCategory={viewParams.category} />}
                 {view === "categories" && <CategoriesScreen go={go} startQuiz={startQuiz} />}
                 {view === "papers" && (

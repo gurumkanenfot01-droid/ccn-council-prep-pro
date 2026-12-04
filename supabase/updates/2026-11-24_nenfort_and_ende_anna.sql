@@ -14,6 +14,7 @@ declare
   code text;
   alphabet constant text := 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 begin
+  if to_regclass('public.exam_backup_candidates_20261204') is not null then raise notice 'students were reset on 4 Dec 2026: not re-adding'; return; end if;
   select array_agg(x.id) into ids from exam_candidates x
   where x.specialty = 'council' and not x.name_pending
     and exam__words_found(w, exam__name_words(x.full_name)) = cardinality(w);
