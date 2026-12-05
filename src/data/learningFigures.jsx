@@ -527,4 +527,87 @@ function NmcnOrg() {
   );
 }
 
-export const FIGURES = { airway: Airway, airTrapping: AirTrapping, circuit: Circuit, ladder: Ladder, drcab: Drcab, chain: Chain, burnZones: BurnZones, burnDepth: BurnDepth, ruleOfNines: RuleOfNines, phScale: PhScale, abgSteps: AbgSteps, shockTypes: ShockTypes, sepsisLadder: SepsisLadder, gcsScale: GcsScale, computerParts: ComputerParts, foodFunctions: FoodFunctions, nephron: Nephron, raas: Raas, peepAlveoli: PeepAlveoli, variables: Variables, nmcnOrg: NmcnOrg };
+// ---------- Diabetes, pharmacology, behaviour ----------
+// Insulin lowers, glucagon raises blood glucose.
+function GlucoseBalance() {
+  return (
+    <svg {...svgProps(300, "Insulin lowers blood glucose and glucagon raises it")}>
+      <rect x={110} y={110} width={140} height={70} rx={14} fill="none" stroke="currentColor" strokeWidth="2.5" />
+      <T x={180} y={138} size={14} weight={900}>Blood glucose</T>
+      <T x={180} y={160} size={12.5} weight={600}>4 – 7 mmol/L</T>
+      <rect x={4} y={8} width={160} height={88} rx={14} fill="#4A9CD6" opacity="0.15" stroke="#4A9CD6" strokeWidth="2.5" />
+      <T x={84} y={32} size={14.5} weight={900} fill="#4A9CD6">INSULIN (β cells)</T>
+      <T x={84} y={52} size={12} weight={600}>after a meal</T>
+      <T x={84} y={70} size={12} weight={500}>sugar into cells, stored</T>
+      <T x={84} y={87} size={12} weight={800} fill="#4A9CD6">glucose ↓</T>
+      <rect x={196} y={8} width={160} height={88} rx={14} fill="#E07B39" opacity="0.15" stroke="#E07B39" strokeWidth="2.5" />
+      <T x={276} y={32} size={14.5} weight={900} fill="#E07B39">GLUCAGON (α cells)</T>
+      <T x={276} y={52} size={12} weight={600}>when fasting</T>
+      <T x={276} y={70} size={12} weight={500}>liver releases glucose</T>
+      <T x={276} y={87} size={12} weight={800} fill="#E07B39">glucose ↑</T>
+      <line x1={84} y1={96} x2={140} y2={110} stroke="#4A9CD6" strokeWidth="3" />
+      <line x1={276} y1={96} x2={220} y2={110} stroke="#E07B39" strokeWidth="3" />
+      <rect x={4} y={200} width={170} height={92} rx={14} fill="none" stroke={MUSCLE} strokeWidth="2.5" />
+      <T x={89} y={224} size={13.5} weight={900} fill={MUSCLE}>Type 1</T>
+      <T x={89} y={244} size={12} weight={600}>β cells destroyed</T>
+      <T x={89} y={262} size={12} weight={500}>no insulin → DKA</T>
+      <T x={89} y={280} size={12} weight={500}>young, insulin for life</T>
+      <rect x={186} y={200} width={170} height={92} rx={14} fill="none" stroke="#C99A2E" strokeWidth="2.5" />
+      <T x={271} y={224} size={13.5} weight={900} fill="#C99A2E">Type 2</T>
+      <T x={271} y={244} size={12} weight={600}>insulin resistance</T>
+      <T x={271} y={262} size={12} weight={500}>pancreas tires out</T>
+      <T x={271} y={280} size={12} weight={500}>adults, obesity, 90–95%</T>
+    </svg>
+  );
+}
+
+// Three classic theories of emotion as sequences.
+function EmotionTheories() {
+  const rows = [
+    ["James–Lange", ["Snake", "Heart races", "I feel afraid"], "#4A9CD6", "body first, then the feeling"],
+    ["Cannon–Bard", ["Snake", "Body reacts", "+ fear together"], "#C99A2E", "thalamus signals both at once"],
+    ["Schachter–Singer", ["Arousal", "Label it", "Emotion"], GREEN, "arousal + how we interpret it"],
+  ];
+  return (
+    <svg {...svgProps(330, "James-Lange, Cannon-Bard and Schachter-Singer theories of emotion")}>
+      {rows.map(([name, steps, c, note], i) => {
+        const y = 6 + i * 108;
+        return (
+          <g key={name}>
+            <T x={4} y={y + 16} anchor="start" size={14.5} weight={900} fill={c}>{name}</T>
+            {steps.map((st, j) => (
+              <g key={j}>
+                <rect x={4 + j * 120} y={y + 26} width={108} height={44} rx={10} fill="none" stroke={c} strokeWidth="2.5" />
+                <T x={58 + j * 120} y={y + 53} size={12.5} weight={700}>{st}</T>
+                {j < 2 && <T x={118 + j * 120} y={y + 54} size={14} weight={900} fill={c}>→</T>}
+              </g>
+            ))}
+            <T x={4} y={y + 92} anchor="start" size={12} weight={500}>{note}</T>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+// Dose-response of sedative-hypnotics (redrawn from the lecture).
+function SedationDose() {
+  return (
+    <svg {...svgProps(272, "Increasing dose of a sedative moves from sedation to hypnosis, anaesthesia and coma")}>
+      <line x1={110} y1={20} x2={110} y2={200} stroke="currentColor" strokeWidth="2" />
+      <line x1={110} y1={200} x2={350} y2={200} stroke="currentColor" strokeWidth="2" />
+      {["Coma", "Anaesthesia", "Hypnosis (sleep)", "Sedation (calm)"].map((l, i) => (
+        <g key={l}><line x1={104} y1={36 + i * 44} x2={110} y2={36 + i * 44} stroke="currentColor" strokeWidth="2" /><T x={100} y={41 + i * 44} anchor="end" size={12} weight={700}>{l}</T></g>
+      ))}
+      <path d="M112,198 L330,30" stroke={MUSCLE} strokeWidth="3.5" fill="none" />
+      <T x={300} y={30} size={12.5} weight={900} fill={MUSCLE}>Drug A</T>
+      <path d="M112,198 L190,130 Q215,118 240,122 L345,122" stroke="#4A9CD6" strokeWidth="3.5" fill="none" />
+      <T x={318} y={114} size={12.5} weight={900} fill="#4A9CD6">Drug B</T>
+      <T x={230} y={222} size={12.5} weight={700}>Increasing dose →</T>
+      <T x={180} y={244} size={11.5} weight={500}>A (barbiturate): keeps deepening</T>
+      <T x={180} y={262} size={11.5} weight={500}>B (benzodiazepine): levels off</T>
+    </svg>
+  );
+}
+
+export const FIGURES = { airway: Airway, airTrapping: AirTrapping, circuit: Circuit, ladder: Ladder, drcab: Drcab, chain: Chain, burnZones: BurnZones, burnDepth: BurnDepth, ruleOfNines: RuleOfNines, phScale: PhScale, abgSteps: AbgSteps, shockTypes: ShockTypes, sepsisLadder: SepsisLadder, gcsScale: GcsScale, computerParts: ComputerParts, foodFunctions: FoodFunctions, nephron: Nephron, raas: Raas, peepAlveoli: PeepAlveoli, variables: Variables, nmcnOrg: NmcnOrg, glucoseBalance: GlucoseBalance, emotionTheories: EmotionTheories, sedationDose: SedationDose };
