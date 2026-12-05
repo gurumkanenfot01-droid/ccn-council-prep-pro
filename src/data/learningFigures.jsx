@@ -265,4 +265,125 @@ function AbgSteps() {
   );
 }
 
-export const FIGURES = { airway: Airway, airTrapping: AirTrapping, circuit: Circuit, ladder: Ladder, drcab: Drcab, chain: Chain, burnZones: BurnZones, burnDepth: BurnDepth, ruleOfNines: RuleOfNines, phScale: PhScale, abgSteps: AbgSteps };
+// ---------- Shock, sepsis, neuro ----------
+// The four types of shock as problems with the "plumbing".
+function ShockTypes() {
+  const items = [
+    ["#4A9CD6", "Hypovolaemic", "Empty tank: not enough blood", "Bleeding, burns, vomiting, diarrhoea"],
+    ["#D9534F", "Cardiogenic", "Weak pump: the heart fails", "Heart attack, arrhythmia, cardiomyopathy"],
+    ["#C99A2E", "Distributive", "Pipes too wide: vessels dilate", "Sepsis, anaphylaxis, spinal injury"],
+    ["#7A5CC2", "Obstructive", "Blocked pipe: flow is stopped", "Tension pneumo, tamponade, massive PE"],
+  ];
+  return (
+    <svg {...svgProps(372, "The four types of shock")}>
+      {items.map(([c, a, b, d], i) => {
+        const y = 6 + i * 92;
+        return (
+          <g key={a}>
+            <rect x={4} y={y} width={352} height={80} rx={14} fill="none" stroke={c} strokeWidth="3" />
+            <rect x={4} y={y} width={14} height={80} rx={7} fill={c} />
+            <T x={30} y={y + 24} anchor="start" size={15.5} weight={900} fill={c}>{a}</T>
+            <T x={30} y={y + 46} anchor="start" size={14} weight={700}>{b}</T>
+            <T x={30} y={y + 67} anchor="start" size={12.5} weight={500}>{d}</T>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+// From infection to multi-organ failure.
+function SepsisLadder() {
+  const steps = [["Infection", "germs in the body", "#2FB673"], ["SIRS", "whole-body inflammation", "#C99A2E"], ["Sepsis", "infection + organ damage", "#E07B39"], ["Septic shock", "low BP despite fluids, lactate > 2", "#D9534F"], ["MODS", "two or more organs fail", "#8E2B2B"]];
+  return (
+    <svg {...svgProps(330, "From infection to multiple organ dysfunction")}>
+      {steps.map(([a, b, c], i) => {
+        const y = 6 + i * 64, x = 4 + i * 14, w = 352 - i * 28;
+        return (
+          <g key={a}>
+            <rect x={x} y={y} width={w} height={54} rx={12} fill={c} />
+            <T x={180} y={y + 23} size={15.5} weight={900} fill="#fff">{a}</T>
+            <T x={180} y={y + 43} size={12.5} weight={600} fill="#fff">{b}</T>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+// Glasgow Coma Scale: three parts that add up to 15.
+function GcsScale() {
+  const parts = [["E", "Eyes", 4, "#4A9CD6", "open spontaneously = 4"], ["V", "Verbal", 5, "#C99A2E", "orientated = 5"], ["M", "Motor", 6, "#2FB673", "obeys commands = 6"]];
+  return (
+    <svg {...svgProps(300, "Glasgow Coma Scale: eyes 4, verbal 5, motor 6")}>
+      {parts.map(([k, a, n, c, d], i) => {
+        const y = 8 + i * 66;
+        return (
+          <g key={k}>
+            <circle cx={28} cy={y + 26} r={22} fill={c} />
+            <T x={28} y={y + 33} size={20} weight={900} fill="#fff">{k}</T>
+            <T x={60} y={y + 20} anchor="start" size={15} weight={800}>{a}: 1 – {n}</T>
+            {Array.from({ length: n }).map((_, j) => <rect key={j} x={60 + j * 48} y={y + 30} width={42} height={16} rx={4} fill={c} opacity={0.35 + (j + 1) / n * 0.65} />)}
+            <T x={356} y={y + 20} anchor="end" size={12} weight={500}>{d}</T>
+          </g>
+        );
+      })}
+      <rect x={4} y={212} width={352} height={80} rx={14} fill="none" stroke="currentColor" strokeWidth="2" opacity="0.6" />
+      <T x={180} y={238} size={15} weight={900}>Total 3 (worst) – 15 (normal)</T>
+      <T x={180} y={260} size={13.5} weight={700} fill="#D9534F">8 or less = coma: protect the airway</T>
+      <T x={180} y={280} size={12.5} weight={500}>"GCS 8, intubate"</T>
+    </svg>
+  );
+}
+
+// ---------- Course notes: ICT and nutrition ----------
+// Input → CPU → output, with storage underneath.
+function ComputerParts() {
+  const box = (x, y, w, h, c, a, b) => (
+    <g>
+      <rect x={x} y={y} width={w} height={h} rx={12} fill="none" stroke={c} strokeWidth="3" />
+      <T x={x + w / 2} y={y + 24} size={14.5} weight={900} fill={c}>{a}</T>
+      {b.map((l, i) => <T key={i} x={x + w / 2} y={y + 44 + i * 17} size={12} weight={500}>{l}</T>)}
+    </g>
+  );
+  const arrow = (x1, y1, x2, y2) => <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="currentColor" strokeWidth="2.5" markerEnd="url(#arr)" opacity="0.7" />;
+  return (
+    <svg {...svgProps(262, "Parts of a computer: input, CPU, output and storage")}>
+      <defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" /></marker></defs>
+      {box(2, 10, 104, 110, "#4A9CD6", "INPUT", ["keyboard", "mouse", "scanner", "barcode"])}
+      {box(128, 10, 104, 110, "#D9534F", "CPU", ["ALU: maths", "and logic", "Control unit:", "directs flow"])}
+      {box(254, 10, 104, 110, "#2FB673", "OUTPUT", ["monitor", "printer", "speaker", "projector"])}
+      {arrow(106, 65, 126, 65)}
+      {arrow(232, 65, 252, 65)}
+      {arrow(180, 120, 180, 150)}
+      {box(40, 152, 280, 106, "#C99A2E", "MEMORY / STORAGE", ["Primary (RAM, ROM): working memory,", "used directly by the CPU", "Secondary (hard disk, flash, DVD):", "keeps data long term, even with power off"])}
+    </svg>
+  );
+}
+
+// Food classified by what it does in the body.
+function FoodFunctions() {
+  const rows = [
+    ["#E07B39", "Energy-giving", "Carbohydrates and fats", "rice, yam, bread, garri, oil, butter"],
+    ["#D9534F", "Body-building", "Proteins: growth and repair", "meat, fish, eggs, beans, milk"],
+    ["#2FB673", "Protective", "Vitamins and minerals", "fruits, leafy vegetables, carrots"],
+  ];
+  return (
+    <svg {...svgProps(300, "Classification of food by function")}>
+      {rows.map(([c, a, b, d], i) => {
+        const y = 6 + i * 98;
+        return (
+          <g key={a}>
+            <rect x={4} y={y} width={352} height={86} rx={14} fill={c} opacity="0.14" />
+            <rect x={4} y={y} width={352} height={86} rx={14} fill="none" stroke={c} strokeWidth="3" />
+            <T x={20} y={y + 28} anchor="start" size={16} weight={900} fill={c}>{a}</T>
+            <T x={20} y={y + 51} anchor="start" size={14} weight={700}>{b}</T>
+            <T x={20} y={y + 72} anchor="start" size={12.5} weight={500}>{d}</T>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+export const FIGURES = { airway: Airway, airTrapping: AirTrapping, circuit: Circuit, ladder: Ladder, drcab: Drcab, chain: Chain, burnZones: BurnZones, burnDepth: BurnDepth, ruleOfNines: RuleOfNines, phScale: PhScale, abgSteps: AbgSteps, shockTypes: ShockTypes, sepsisLadder: SepsisLadder, gcsScale: GcsScale, computerParts: ComputerParts, foodFunctions: FoodFunctions };
