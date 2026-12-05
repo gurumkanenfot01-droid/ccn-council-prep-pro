@@ -3,7 +3,7 @@
 export const ETHICS_LEGAL_LESSON = {
   id: "ethics-legal-nmcn-explained",
   title: "Ethical and legal issues, code of ethics and the NMCN explained",
-  summary: "Ethics, law and negligence, the nurse's four responsibilities, the code of ethics (patients, profession, practice, colleagues, public), consent and confidentiality, and the Nursing and Midwifery Council of Nigeria.",
+  summary: "Ethics, law and negligence, human values (vulnerability, dignity), the nurse's four responsibilities, the code of ethics (patients, profession, practice, colleagues, public), consent and confidentiality, and the Nursing and Midwifery Council of Nigeria.",
   minutes: 20,
   blocks: [
     { type: "p", text: "Each line from your ethics notes is followed by **what it means in simple words**, with ICU examples. Consent, confidentiality, negligence and the NMCN's functions are frequent exam questions." },
@@ -68,8 +68,15 @@ export const ETHICS_LEGAL_LESSON = {
       ["Admin/Human Resources & Finance", "Staff, budget and accounts"],
     ] },
 
+    { type: "h", text: "5 · Fundamental human values in nursing care" },
+    { type: "explain", line: "Nursing care values rest on a humanistic view with an existential philosophical approach: the human being is active, creative and part of a context. Everything we do has an ethical dimension, and we cannot escape responsibility for our actions or failure to act.", simple: "These values matter most when people are **dependent on us**, as ICU patients are. Doing nothing is also a choice we are responsible for." },
+    { type: "explain", line: "Person-centred nursing care means partnership with the patient in their own care and treatment. When their vulnerability, dignity, integrity and self-determination are respected, the person experiences trust, meaning and hope, which helps relieve suffering.", simple: "Involve the patient (or family, if the patient cannot speak) in decisions; explain before every procedure, even to sedated patients." },
+    { type: "explain", line: "Respect for human vulnerability: sensitivity, receptiveness and therefore fragility and exposure to suffering. Vulnerability is biological (the body exposed to interventions or violations), social (outlook and possibilities to act) and cultural (traditions and values).", simple: "Illness and dependence make people especially vulnerable. This places an ethical demand on the carer to help them **survive, grow and endure**, and protecting their vulnerability also upholds their dignity.", nurse: "Close curtains, cover the patient during procedures, keep information private, and respect cultural and religious needs." },
+    { type: "explain", line: "Respect for human dignity: the equal, absolute value of every human being simply because they are human. Each person has the right to shape their life and be confirmed as the unique person they are; this right is mutual, creating an obligation to respect others.", simple: "An unconscious, confused or dying patient has exactly the same dignity as anyone else: address them by name, talk to them, and never discuss them disrespectfully at the bedside." },
+
     { type: "h", text: "Test yourself" },
     { type: "qa", items: [
+      ["Explain respect for human vulnerability and human dignity in nursing.", "Vulnerability: patients' sensitivity and exposure to suffering (biological, social, cultural), heightened in illness and dependence, placing an ethical demand on the nurse to protect them. Dignity: the absolute, equal worth of every human being and the right to be confirmed as a unique person; it creates a mutual obligation of respect."],
       ["Define ethics and negligence.", "Ethics: moral principles that govern a person's behaviour, concerned with right and wrong conduct. Negligence: failure to use the care a reasonable, prudent member of the same profession would use in similar circumstances, resulting in injury, loss or damage."],
       ["State the four elements that must be proved in negligence.", "Duty of care, breach of that duty, harm (injury/damage), and causation (the breach caused the harm)."],
       ["What are the four fundamental responsibilities of the nurse?", "To promote health, prevent illness, restore health and alleviate suffering."],
