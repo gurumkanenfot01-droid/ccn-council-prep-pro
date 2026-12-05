@@ -1,0 +1,77 @@
+// Complications of fractures, tetanus ICU management and the orthopaedic patient in ICU,
+// explained from the JUTH orthopaedic lectures.
+export const FRACTURE_TETANUS_LESSON = {
+  id: "fractures-tetanus-orthopaedic-icu-explained",
+  title: "Fracture complications, tetanus and the orthopaedic patient in ICU explained",
+  summary: "Fracture definition, causes and classification, local and general complications, tetanus (features, forms, prophylaxis, ICU care), and indications, monitoring and general care for orthopaedic ICU patients.",
+  minutes: 18,
+  blocks: [
+    { type: "p", text: "This combines two orthopaedic lectures. Each line is followed by **what it means in simple words** and **what the nurse does**." },
+    { type: "key", items: [["Fracture", "break in bone continuity"], ["Tetanus incubation", "6 – 10 days (up to 30)"], ["First tetanus sign", "trismus (lockjaw)"], ["ICU bed cost", "≈ 4 × a ward bed"], ["Compartment syndrome", "pain out of proportion"]] },
+
+    { type: "h", text: "1 · Fractures" },
+    { type: "explain", line: "A fracture is a break in the structural continuity of bone. Causes: trauma, pathological (weak bone from disease) and stress (repeated small loads).", simple: "**Pathological** fractures happen with little force because the bone is already weak (cancer, osteoporosis, infection). **Stress** fractures happen in soldiers, athletes and long-distance walkers." },
+    { type: "image", src: "/learning/fracture-xrays.jpg", caption: "Fracture X-rays from the lecture: transverse, comminuted and oblique/spiral patterns of the long bones." },
+    { type: "explain", line: "Classification: anatomical, open or closed, complete or incomplete.", simple: "**Open (compound):** the bone has broken through the skin, so infection risk is high. **Incomplete:** e.g. greenstick fractures in children, whose bones bend and crack on one side only." },
+    { type: "image", src: "/learning/fracture-wrist-xrays.jpg", caption: "Wrist and forearm fractures (from the lecture)." },
+
+    { type: "h", text: "2 · Complications" },
+    { type: "table", head: ["Type", "Complications"], rows: [
+      ["Local, urgent", "Visceral injury, nerve injury, vascular injury, **compartment syndrome**, infection, gas gangrene"],
+      ["Local, less urgent", "Fracture blisters, nerve entrapment, pressure ulcers, ligament injury, myositis ossificans"],
+      ["Local, late", "Non-union, delayed union, malunion, osteoarthritis, joint instability"],
+      ["General", "Blood loss and shock, **fat embolism**, cardiorespiratory failure, ARDS, tetanus, sepsis"],
+    ] },
+    { type: "explain", line: "Compartment syndrome: swelling inside a closed muscle compartment raises pressure until blood flow stops.", simple: "Remember the **5 Ps**: **Pain** (severe, out of proportion, worse on passive stretch: the earliest sign), Paraesthesia, Pallor, Paralysis, Pulselessness (very late).", nurse: "Elevate the limb to heart level only (not higher), check neurovascular status hourly, loosen tight casts and bandages, and report immediately: it needs an urgent fasciotomy." },
+    { type: "explain", line: "Fat embolism: fat droplets from the marrow of long-bone fractures enter the circulation, usually 24–72 hours after injury.", simple: "Triad: **breathlessness/hypoxia, confusion, and a petechial rash** (chest, armpits, conjunctiva). Early fixation of fractures reduces the risk.", nurse: "Oxygen, monitor SpO₂ and GCS, report confusion in a young patient with a femur fracture." },
+
+    { type: "h", text: "3 · Tetanus" },
+    { type: "explain", line: "Caused by Clostridium tetani, an obligate anaerobic Gram-positive bacillus with terminal spores (drumstick appearance), common in wounds contaminated with soil. Its toxin travels to the CNS and binds early.", simple: "The spores live in soil and dung and enter through wounds, including small ones, burns, injections, the umbilical stump in newborns, and septic abortions. The toxin blocks the nerves that relax muscles, so muscles go into spasm." },
+    { type: "explain", line: "Incubation 6–10 days (up to 20–30 days). First symptom: lockjaw (trismus); then stiffness and pain of neck, back and abdomen; then generalised clonic spasms.", simple: "• **Risus sardonicus:** fixed \"grin\" from facial spasm.\n• **Opisthotonus:** the back arches like a bow.\n• Spasms are triggered by noise, light and touch, and the patient stays **fully conscious**.\nThe shorter the incubation, the worse the outlook." },
+    { type: "table", head: ["Form", "Features"], rows: [
+      ["Generalised", "Commonest: trismus, rigidity, generalised spasms"],
+      ["Localised", "Rigidity near the wound only"],
+      ["Cephalic", "After head and face wounds; cranial nerve palsies"],
+      ["Neonatal", "From the umbilical stump: poor sucking, stiffness, spasms around day 3–14; prevented by immunising mothers and clean cord care"],
+    ] },
+    { type: "explain", line: "Prophylaxis: passive immunisation (antitoxin/ATS or human tetanus immunoglobulin) and active immunisation (tetanus toxoid).", simple: "**Active** = toxoid vaccine: the body makes its own antibodies (lasting). **Passive** = ready-made antibodies for an immediate, short-term effect in a dirty wound in an unimmunised person." },
+    { type: "explain", line: "Treatment aims: stop toxin production in the wound, neutralise circulating toxin, remove the source of infection, control spasms, give supportive care and prevent complications.", simple: "Think of four jobs: **clean the wound** (no more toxin), **neutralise** toxin already in the blood (antitoxin), **kill the germ** (antibiotics), and **control the spasms** while the body recovers." },
+    { type: "list", items: [
+      "**ICU, quiet and dim room**; minimise handling, cluster care.",
+      "**Wound drainage and debridement.**",
+      "**Antitoxin** (ATS or human tetanus immunoglobulin) before wound handling.",
+      "**Antibiotics** (metronidazole or penicillin).",
+      "**Spasm control:** diazepam 10–30 mg 6–8-hourly; phenobarbitone, chlorpromazine; rectal paraldehyde (older).",
+      "**Severe spasms:** non-depolarising relaxants (lecture: tubocurarine, vecuronium) **with IPPV** until spasms stop (12–30 days); tracheostomy is usual for long ventilation.",
+      "**Nutrition:** NG feeding; spasms burn a lot of energy.",
+    ] },
+    { type: "warn", text: "**Autonomic instability** (swings of BP and heart rate, sweating, fever) is a major cause of death in severe tetanus. Monitor continuously. Magnesium sulphate is also used today to reduce spasms and autonomic swings." },
+    { type: "explain", line: "After recovery, the patient still needs a full course of tetanus toxoid.", simple: "Recovering from tetanus does **not** give immunity.", nurse: "Start the full tetanus toxoid course before discharge; suction secretions, protect from injury during spasms, eye and mouth care, turn 2-hourly, catheter care, and reassure the patient (they are awake and frightened)." },
+
+    { type: "h", text: "4 · The orthopaedic patient in the ICU" },
+    { type: "explain", line: "Orthopaedics deals with bones, joints, muscles, tendons and nerves. Conditions fall into seven pairs: congenital/developmental; infection/inflammation; arthritis/rheumatic; metabolic/endocrine; tumours; neurological/muscle weakness; injury/mechanical derangement.", simple: "Most orthopaedic patients in the ICU come from the last pair: **injury**, especially multiple trauma." },
+    { type: "explain", line: "An ICU is a specially staffed and equipped ward for critically ill patients who will benefit from services not available on the ward. ICU care costs about four times a general bed, so admission should be for those who will benefit most.", simple: "Factors affecting admission: the referring specialist, the ICU's interest, ward care level, clinical judgement, previous health, the significance of the complication, and bed availability." },
+    { type: "table", head: ["General ICU indications", "Orthopaedic indications"], rows: [
+      ["After cardiac arrest and CPR", "Polytrauma with organ failure"],
+      ["Need for respiratory or cardiovascular support", "Fat embolism"],
+      ["At risk of arrest; persistent respiratory distress", "DVT with pulmonary embolism"],
+      ["Reduced consciousness; shock", "Multiple organ failure"],
+      ["SpO₂ < 90% persistently; HR < 55 or > 110", "ARDS"],
+    ] },
+    { type: "explain", line: "Monitoring is continuous; trends matter more than single values. Respiratory, cardiovascular (CVP, PAWP, arterial line), CNS (GCS, tone, power, ICP), fluid balance (output chart, daily weight).", simple: "**Daily weight** is the most accurate guide to body water." },
+    { type: "explain", line: "ICU management revolves around the three Ms: manpower, machines and money.", simple: "Good ICU care needs trained staff, working equipment and money to run them. Shortage of any one limits care.", nurse: "• **Nursing care:** oral and eye care, 2-hourly turning, pressure-relieving (water) mattress, clean bedding.\n• **Physiotherapy:** bagging, percussion, shaking and suction for intubated patients; passive/active joint movement to prevent DVT and contractures.\n• **Sedation/analgesia:** infusion pump for steady levels, plus boluses before physiotherapy, suctioning, turning and debridement." },
+    { type: "explain", line: "Complications: infections, bed sores, malnutrition.", simple: "All three are largely preventable by good nursing: asepsis, turning and early feeding." },
+
+    { type: "h", text: "Test yourself" },
+    { type: "qa", items: [
+      ["Define a fracture and list its causes.", "A break in the structural continuity of bone. Causes: trauma, pathological fractures (diseased bone), stress fractures."],
+      ["Classify the complications of fractures.", "Local urgent (visceral, nerve, vascular injury, compartment syndrome, infection, gas gangrene); local less urgent (blisters, nerve entrapment, pressure ulcers, ligament injury, myositis ossificans); local late (non-union, delayed union, malunion, osteoarthritis, instability); general (shock, fat embolism, ARDS, tetanus, sepsis)."],
+      ["What are the signs of compartment syndrome?", "Pain out of proportion and on passive stretch (earliest), paraesthesia, pallor, paralysis, pulselessness (late); tense swollen compartment."],
+      ["Describe the clinical features of tetanus.", "Trismus (lockjaw) first, then stiffness of neck, back and abdomen, risus sardonicus, opisthotonus, painful generalised spasms triggered by stimuli, with preserved consciousness; autonomic instability in severe cases."],
+      ["Name the four clinical forms of tetanus.", "Generalised, localised, cephalic and neonatal."],
+      ["Outline the ICU management of tetanus.", "Quiet dark room, minimal stimulation; wound debridement; antitoxin; antibiotics (metronidazole/penicillin); sedation (diazepam) to control spasms; muscle relaxants with IPPV for severe cases (often via tracheostomy); nutrition; monitoring for autonomic instability; prevent complications; active immunisation before discharge."],
+      ["List five indications for ICU admission of an orthopaedic patient.", "Polytrauma with organ failure, fat embolism, DVT with pulmonary embolism, multiple organ failure, ARDS (plus general indications such as post-CPR, shock, respiratory failure)."],
+      ["What are the three Ms of ICU management?", "Manpower, machines and money."],
+    ] },
+  ],
+};
