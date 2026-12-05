@@ -38,6 +38,14 @@ import { POSTOP_LESSON } from "./lessons/postopComplications.js";
 import { POISONING_LESSON } from "./lessons/poisoningExplained.js";
 import { RESEARCH_HYP_LIT_LESSON } from "./lessons/researchHypothesisLiterature.js";
 import { ETHICS_LEGAL_LESSON } from "./lessons/ethicsLegalExplained.js";
+import { DIABETES_LESSON } from "./lessons/diabetesIcu.js";
+import { ANAPHYLAXIS_LESSON } from "./lessons/anaphylaxisExplained.js";
+import { ICU_PHARM_LESSON } from "./lessons/icuPharmacology.js";
+import { ANTIBIOTIC_LESSON } from "./lessons/antibioticPrinciples.js";
+import { VITAMINS_LESSON } from "./lessons/vitaminsTraceElements.js";
+import { EMOTIONS_LESSON } from "./lessons/emotionsBehaviour.js";
+import { NURSING_PROCESS_LESSON } from "./lessons/nursingProcessPlanning.js";
+import { RESEARCH_CH1_LESSON } from "./lessons/researchChapterOne.js";
 
 export const LEARNING_MODULES = [
   {
@@ -53,8 +61,8 @@ export const LEARNING_MODULES = [
     featured: true,
     title: "Course Notes Explained",
     icon: "📒",
-    description: "Your course notes (ventilation, weaning, shock, post-op complications, poisoning, kidneys, paediatrics, ethics, research, ICT and more) explained line by line in simple words, with diagrams and exam questions.",
-    lessons: [IPPV_LESSON, WEANING_LESSON, SHOCK_LECTURE_LESSON, POSTOP_LESSON, POISONING_LESSON, KIDNEY_LESSON, PAED_DRUGS_LESSON, SAM_LESSON, NUTRITION_LESSON, ETHICS_LEGAL_LESSON, RESEARCH_HYP_LIT_LESSON, ICT_LESSON],
+    description: "Your course notes (ventilation, shock, anaphylaxis, diabetes, pharmacology, antibiotics, poisoning, kidneys, paediatrics, nutrition, nursing process, psychology, ethics, research, ICT and more) explained line by line in simple words, with diagrams and exam questions.",
+    lessons: [IPPV_LESSON, WEANING_LESSON, SHOCK_LECTURE_LESSON, ANAPHYLAXIS_LESSON, DIABETES_LESSON, POSTOP_LESSON, POISONING_LESSON, ICU_PHARM_LESSON, ANTIBIOTIC_LESSON, KIDNEY_LESSON, PAED_DRUGS_LESSON, SAM_LESSON, NUTRITION_LESSON, VITAMINS_LESSON, NURSING_PROCESS_LESSON, EMOTIONS_LESSON, ETHICS_LEGAL_LESSON, RESEARCH_HYP_LIT_LESSON, RESEARCH_CH1_LESSON, ICT_LESSON],
   },
   {
     id: "respiratory",
