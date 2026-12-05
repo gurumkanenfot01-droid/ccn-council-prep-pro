@@ -14,6 +14,7 @@
 //   { type: "qa",    items: [[question, answer], ..] }  tap-to-reveal questions
 //   { type: "explain", line, simple, nurse? }  one lecture line + plain-words explanation
 //   { type: "figure", name, caption }       drawn diagram from learningFigures.jsx
+//   { type: "image", src, caption, alt? }   picture from public/ (e.g. "/learning/kidney-1.jpg")
 // Text may use **double asterisks** for bold.
 // Lesson ids must stay unchanged once published: students' "done" ticks are saved by id.
 
@@ -27,6 +28,9 @@ import { UNCONSCIOUS_LESSON } from "./lessons/unconsciousExplained.js";
 import { CURRICULUM_LESSON } from "./lessons/curriculumMap.js";
 import { ICT_LESSON } from "./lessons/ictExplained.js";
 import { NUTRITION_LESSON } from "./lessons/nutritionExplained.js";
+import { KIDNEY_LESSON } from "./lessons/kidneyExplained.js";
+import { PAED_DRUGS_LESSON } from "./lessons/paedEmergencyDrugs.js";
+import { SAM_LESSON } from "./lessons/samExplained.js";
 
 export const LEARNING_MODULES = [
   {
@@ -42,8 +46,8 @@ export const LEARNING_MODULES = [
     featured: true,
     title: "Course Notes Explained",
     icon: "📒",
-    description: "Your course notes (ICT, nutrition and more) explained line by line in simple words, with diagrams and exam questions.",
-    lessons: [ICT_LESSON, NUTRITION_LESSON],
+    description: "Your course notes (kidneys, paediatric drugs, malnutrition, nutrition, ICT and more) explained line by line in simple words, with diagrams and exam questions.",
+    lessons: [KIDNEY_LESSON, PAED_DRUGS_LESSON, SAM_LESSON, NUTRITION_LESSON, ICT_LESSON],
   },
   {
     id: "respiratory",

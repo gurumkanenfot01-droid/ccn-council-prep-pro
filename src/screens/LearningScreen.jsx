@@ -165,6 +165,13 @@ function Block({ b }) {
         </figure>
       );
     }
+    case "image":
+      return (
+        <figure style={{ margin: "4px 0 18px", border: `1px solid ${t.cardBorder}`, borderRadius: 14, padding: 10, background: "#fff" }}>
+          <img src={b.src} alt={b.alt || b.caption || ""} loading="lazy" style={{ display: "block", width: "100%", maxWidth: 560, height: "auto", margin: "0 auto", borderRadius: 8 }} />
+          {b.caption && <figcaption style={{ fontSize: 14, color: "#475569", lineHeight: 1.55, marginTop: 8, textAlign: "center" }}><Rich text={b.caption} /></figcaption>}
+        </figure>
+      );
     case "plan":
       return (
         <div style={{ border: `1px solid ${t.cardBorder}`, borderRadius: 12, overflow: "hidden", margin: "0 0 14px" }}>

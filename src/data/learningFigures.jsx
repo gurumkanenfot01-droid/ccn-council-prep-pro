@@ -386,4 +386,72 @@ function FoodFunctions() {
   );
 }
 
-export const FIGURES = { airway: Airway, airTrapping: AirTrapping, circuit: Circuit, ladder: Ladder, drcab: Drcab, chain: Chain, burnZones: BurnZones, burnDepth: BurnDepth, ruleOfNines: RuleOfNines, phScale: PhScale, abgSteps: AbgSteps, shockTypes: ShockTypes, sepsisLadder: SepsisLadder, gcsScale: GcsScale, computerParts: ComputerParts, foodFunctions: FoodFunctions };
+// ---------- Kidney ----------
+// A simplified nephron with numbered parts and a key.
+function Nephron() {
+  const RED = "#D9534F", TUBE = "#C99A2E", CD = "#4A9CD6";
+  const key = [
+    ["Glomerulus", "knot of capillaries: filters the blood"],
+    ["Bowman's capsule", "cup that catches the filtrate"],
+    ["Proximal tubule (PCT)", "takes back most water, salt, all glucose"],
+    ["Loop of Henle", "concentrates the urine"],
+    ["Distal tubule (DCT)", "fine-tunes salt (aldosterone)"],
+    ["Collecting duct", "fine-tunes water (ADH) → urine"],
+  ];
+  const num = (x, y, n, fill) => (
+    <g><circle cx={x} cy={y} r={11} fill={fill} /><T x={x} y={y + 5} size={13} weight={900} fill="#fff">{n}</T></g>
+  );
+  return (
+    <svg {...svgProps(476, "Simplified nephron with its six main parts")}>
+      <path d="M0,78 L34,62" stroke={RED} strokeWidth="5" fill="none" />
+      <T x={4} y={98} anchor="start" size={11} weight={600} fill={RED}>blood in</T>
+      <circle cx={56} cy={54} r={28} fill="none" stroke={TUBE} strokeWidth="5" />
+      <circle cx={56} cy={54} r={17} fill={RED} />
+      {num(56, 54, 1, "#8E2B2B")}
+      {num(20, 20, 2, TUBE)}
+      <path d="M84,54 q10,-18 20,0 t20,0 t20,0 t16,0 L160,180 q12,18 24,0 L184,76 q8,-16 16,0 t16,0 t16,0 t12,0 L292,76 L292,206" fill="none" stroke={TUBE} strokeWidth="6" strokeLinejoin="round" />
+      <path d="M260,76 L292,76 L292,206" fill="none" stroke={CD} strokeWidth="7" />
+      {num(122, 28, 3, TUBE)}
+      {num(138, 150, 4, TUBE)}
+      {num(222, 52, 5, TUBE)}
+      {num(318, 140, 6, CD)}
+      <T x={292} y={226} size={12} weight={700} fill={CD}>urine ↓</T>
+      {key.map(([a, b], i) => (
+        <g key={a}>
+          {num(14, 254 + i * 38, i + 1, i === 0 ? "#8E2B2B" : i === 5 ? CD : TUBE)}
+          <T x={32} y={252 + i * 38} anchor="start" size={13.5} weight={800}>{a}</T>
+          <T x={32} y={269 + i * 38} anchor="start" size={12.5} weight={500}>{b}</T>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+// Renin–angiotensin–aldosterone system as a flow.
+function Raas() {
+  const steps = [
+    ["Low BP or low blood flow to the kidney", "#4A9CD6"],
+    ["Kidney (JGA) releases RENIN", "#4A9CD6"],
+    ["Angiotensinogen (liver) → Angiotensin I", "#C99A2E"],
+    ["ACE (lungs) → ANGIOTENSIN II", "#D9534F"],
+    ["Vessels narrow + ALDOSTERONE holds Na⁺/water", "#D9534F"],
+    ["Blood pressure rises", GREEN],
+  ];
+  return (
+    <svg {...svgProps(384, "Renin angiotensin aldosterone system")}>
+      {steps.map(([a, c], i) => {
+        const y = 4 + i * 64;
+        return (
+          <g key={i}>
+            <rect x={4} y={y} width={352} height={46} rx={12} fill="none" stroke={c} strokeWidth="2.5" />
+            <T x={180} y={y + 28} size={13.5} weight={800}>{a}</T>
+            {i < 5 && <T x={180} y={y + 61} size={15} weight={900} fill={c}>↓</T>}
+          </g>
+        );
+      })}
+      <T x={352} y={257} anchor="end" size={11.5} weight={800} fill="#D9534F">captopril blocks ACE ✕</T>
+    </svg>
+  );
+}
+
+export const FIGURES = { airway: Airway, airTrapping: AirTrapping, circuit: Circuit, ladder: Ladder, drcab: Drcab, chain: Chain, burnZones: BurnZones, burnDepth: BurnDepth, ruleOfNines: RuleOfNines, phScale: PhScale, abgSteps: AbgSteps, shockTypes: ShockTypes, sepsisLadder: SepsisLadder, gcsScale: GcsScale, computerParts: ComputerParts, foodFunctions: FoodFunctions, nephron: Nephron, raas: Raas };

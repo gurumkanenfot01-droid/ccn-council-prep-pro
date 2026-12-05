@@ -33,6 +33,7 @@ export const ICT_LESSON = {
     { type: "h", text: "3 · Components of a computer system" },
     { type: "explain", line: "A computer system has three components: hardware, software and liveware (humanware).", simple: "**Hardware** = the parts you can touch. **Software** = the instructions. **Liveware** = the human user who gives the commands. Without any one of them, the system does not work." },
     { type: "figure", name: "computerParts", caption: "Data flows from input devices to the CPU and out through output devices. Storage keeps it." },
+    { type: "image", src: "/learning/ict-block-diagram.jpg", caption: "The lecture's block diagram: input → CPU (ALU + control unit) → output, with main memory beside the CPU and secondary memory below it." },
     { type: "explain", line: "Input devices convert data from a human form into a form the computer understands.", simple: "Keyboard, mouse, scanner, microphone, camera, barcode reader (e.g. scanning a patient's wristband), light pen, joystick, OCR." },
     { type: "explain", line: "The CPU is made up of the Arithmetic and Logic Unit (ALU) and the Control Unit.", simple: "The CPU is the **brain**. The **ALU** does sums and comparisons (is the BP above 140?). The **Control Unit** is the traffic warden that directs data around the computer." },
     { type: "explain", line: "Output devices convert information into a form humans understand.", simple: "Monitor (VDU), printer, speaker, projector, plotter, Braille embosser (for the blind)." },
@@ -52,6 +53,7 @@ export const ICT_LESSON = {
     { type: "h", text: "5 · Binary: the computer's language" },
     { type: "explain", line: "Computers only understand binary (base 2): 0 and 1. Humans use decimal (base 10): 0–9.", simple: "Inside the computer every switch is either **off (0)** or **on (1)**. Every letter, picture and number is stored as a pattern of 0s and 1s." },
     { type: "explain", line: "Converting decimal to binary: divide by 2 repeatedly and write the remainders from bottom to top.", simple: "Example: **13** → 13 ÷ 2 = 6 r **1**; 6 ÷ 2 = 3 r **0**; 3 ÷ 2 = 1 r **1**; 1 ÷ 2 = 0 r **1**. Read upwards: **1101**.\nCheck: 8 + 4 + 0 + 1 = 13 ✓" },
+    { type: "image", src: "/learning/ict-bits-bytes.jpg", caption: "8 bits make 1 byte. Then each step up is × 1024: kilobyte, megabyte, gigabyte, terabyte." },
     { type: "tip", text: "**Bit** = 1 binary digit (smallest unit). **Nibble** = 4 bits (e.g. 1010). **Byte** = 8 bits (enough for one letter)." },
 
     { type: "h", text: "6 · Programs and programming languages" },
@@ -74,6 +76,7 @@ export const ICT_LESSON = {
     { type: "explain", line: "A network is two or more computers (nodes) connected through a medium to share resources.", simple: "Resources shared: **hardware** (one printer for the whole ward), **software**, **data** and **services**. When the lab enters a result and it appears on the ICU computer, that is a network." },
     { type: "explain", line: "Advantages: cost saving, better communication, increased productivity, efficiency, data redundancy, easy setup.", simple: "**Data redundancy** here is a good thing: the same data is stored in more than one place, so if one copy is lost or damaged the records survive." },
     { type: "explain", line: "Five elements: message, sender, receiver, transmission medium and protocol.", simple: "• **Message** – the data sent (a lab result).\n• **Sender (source)** – the device sending it.\n• **Receiver (sink)** – the device getting it.\n• **Medium** – the path: cable (Ethernet, fibre optic) or wireless (Wi-Fi, Bluetooth, infrared).\n• **Protocol** – the rules both sides agree on (TCP/IP). Without it, two devices are like an Igbo speaker and a Berom speaker who cannot understand each other." },
+    { type: "image", src: "/learning/ict-network-elements.jpg", caption: "The five elements of a network: a **sender** passes a **message** through a **medium** to a **receiver**, and both follow the same **protocol** (rules)." },
     { type: "table", head: ["Type", "Covers", "Example"], rows: [
       ["LAN – Local Area Network", "A room, a building, a school", "Hospital ward computers"],
       ["MAN – Metropolitan Area Network", "A city", "Hospitals across Jos linked together"],
