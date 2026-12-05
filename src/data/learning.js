@@ -31,6 +31,13 @@ import { NUTRITION_LESSON } from "./lessons/nutritionExplained.js";
 import { KIDNEY_LESSON } from "./lessons/kidneyExplained.js";
 import { PAED_DRUGS_LESSON } from "./lessons/paedEmergencyDrugs.js";
 import { SAM_LESSON } from "./lessons/samExplained.js";
+import { IPPV_LESSON } from "./lessons/ippvExplained.js";
+import { WEANING_LESSON } from "./lessons/weaningExplained.js";
+import { SHOCK_LECTURE_LESSON } from "./lessons/shockSurgical.js";
+import { POSTOP_LESSON } from "./lessons/postopComplications.js";
+import { POISONING_LESSON } from "./lessons/poisoningExplained.js";
+import { RESEARCH_HYP_LIT_LESSON } from "./lessons/researchHypothesisLiterature.js";
+import { ETHICS_LEGAL_LESSON } from "./lessons/ethicsLegalExplained.js";
 
 export const LEARNING_MODULES = [
   {
@@ -46,8 +53,8 @@ export const LEARNING_MODULES = [
     featured: true,
     title: "Course Notes Explained",
     icon: "📒",
-    description: "Your course notes (kidneys, paediatric drugs, malnutrition, nutrition, ICT and more) explained line by line in simple words, with diagrams and exam questions.",
-    lessons: [KIDNEY_LESSON, PAED_DRUGS_LESSON, SAM_LESSON, NUTRITION_LESSON, ICT_LESSON],
+    description: "Your course notes (ventilation, weaning, shock, post-op complications, poisoning, kidneys, paediatrics, ethics, research, ICT and more) explained line by line in simple words, with diagrams and exam questions.",
+    lessons: [IPPV_LESSON, WEANING_LESSON, SHOCK_LECTURE_LESSON, POSTOP_LESSON, POISONING_LESSON, KIDNEY_LESSON, PAED_DRUGS_LESSON, SAM_LESSON, NUTRITION_LESSON, ETHICS_LEGAL_LESSON, RESEARCH_HYP_LIT_LESSON, ICT_LESSON],
   },
   {
     id: "respiratory",

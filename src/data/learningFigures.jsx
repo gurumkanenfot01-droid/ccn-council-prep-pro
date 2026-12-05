@@ -454,4 +454,77 @@ function Raas() {
   );
 }
 
-export const FIGURES = { airway: Airway, airTrapping: AirTrapping, circuit: Circuit, ladder: Ladder, drcab: Drcab, chain: Chain, burnZones: BurnZones, burnDepth: BurnDepth, ruleOfNines: RuleOfNines, phScale: PhScale, abgSteps: AbgSteps, shockTypes: ShockTypes, sepsisLadder: SepsisLadder, gcsScale: GcsScale, computerParts: ComputerParts, foodFunctions: FoodFunctions, nephron: Nephron, raas: Raas };
+// ---------- Ventilation, research, NMCN ----------
+// Alveoli at the end of breathing out, without and with PEEP.
+function PeepAlveoli() {
+  const al = (cx, open, label, sub, c) => (
+    <g>
+      <line x1={cx} y1={20} x2={cx} y2={open ? 68 : 104} stroke="currentColor" strokeWidth="6" opacity="0.5" />
+      {open ? <circle cx={cx} cy={118} r={52} fill={AIR} opacity="0.85" /> : <ellipse cx={cx} cy={118} rx={40} ry={14} fill={WALL} stroke={MUSCLE} strokeWidth="2" />}
+      <T x={cx} y={123} size={13} weight={800} fill={open ? "#fff" : MUSCLE}>{open ? "stays open" : "collapsed"}</T>
+      <T x={cx} y={198} size={14.5} weight={900} fill={c}>{label}</T>
+      {sub.map((l, i) => <T key={i} x={cx} y={218 + i * 18} size={12.5} weight={500}>{l}</T>)}
+    </g>
+  );
+  return (
+    <svg {...svgProps(266, "Alveoli collapse at end-expiration without PEEP and stay open with PEEP")}>
+      {al(90, false, "No PEEP", ["pressure falls to 0", "small alveoli collapse", "less area for O₂"], MUSCLE)}
+      {al(270, true, "PEEP 5–10 cmH₂O", ["pressure kept above 0", "alveoli stay open", "↑ FRC, ↑ oxygenation"], GREEN)}
+    </svg>
+  );
+}
+
+// Independent, dependent and extraneous variables.
+function Variables() {
+  return (
+    <svg {...svgProps(250, "Independent variable causes change in dependent variable; extraneous variables must be controlled")}>
+      <defs><marker id="arrv" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" /></marker></defs>
+      <rect x={4} y={20} width={150} height={92} rx={14} fill="none" stroke="#4A9CD6" strokeWidth="3" />
+      <T x={79} y={46} size={14} weight={900} fill="#4A9CD6">INDEPENDENT</T>
+      <T x={79} y={66} size={12} weight={600}>the cause / treatment</T>
+      <T x={79} y={90} size={12} weight={500}>e.g. dietary counselling</T>
+      <line x1={156} y1={66} x2={202} y2={66} stroke="currentColor" strokeWidth="3" markerEnd="url(#arrv)" />
+      <rect x={206} y={20} width={150} height={92} rx={14} fill="none" stroke={GREEN} strokeWidth="3" />
+      <T x={281} y={46} size={14} weight={900} fill={GREEN}>DEPENDENT</T>
+      <T x={281} y={66} size={12} weight={600}>the effect / result</T>
+      <T x={281} y={90} size={12} weight={500}>e.g. diet compliance</T>
+      <rect x={60} y={150} width={240} height={86} rx={14} fill="none" stroke={MUSCLE} strokeWidth="2.5" strokeDasharray="7 5" />
+      <T x={180} y={176} size={14} weight={900} fill={MUSCLE}>EXTRANEOUS</T>
+      <T x={180} y={196} size={12} weight={600}>can spoil the result: control it</T>
+      <T x={180} y={218} size={12} weight={500}>e.g. income, age, other illness</T>
+      <line x1={180} y1={148} x2={190} y2={116} stroke={MUSCLE} strokeWidth="2" strokeDasharray="5 4" />
+    </svg>
+  );
+}
+
+// Nursing and Midwifery Council of Nigeria: simplified organogram.
+function NmcnOrg() {
+  const depts = [["Admin &", "Finance"], ["Planning,", "Research &", "Statistics"], ["Education"], ["Inspectorate"]];
+  const cols = ["#C99A2E", "#4A9CD6", GREEN, MUSCLE];
+  return (
+    <svg {...svgProps(290, "Organogram of the Nursing and Midwifery Council of Nigeria")}>
+      <rect x={90} y={4} width={180} height={34} rx={10} fill="#1F3A5F" />
+      <T x={180} y={26} size={13.5} weight={900} fill="#fff">Governing Council (Board)</T>
+      <line x1={180} y1={38} x2={180} y2={56} stroke="currentColor" strokeWidth="2" />
+      <rect x={70} y={56} width={220} height={34} rx={10} fill="none" stroke="currentColor" strokeWidth="2.5" />
+      <T x={180} y={78} size={13} weight={800}>Secretary General / Registrar</T>
+      <T x={180} y={110} size={11.5} weight={600}>+ Legal, Audit, Public Relations, ICT units</T>
+      <line x1={180} y1={118} x2={180} y2={136} stroke="currentColor" strokeWidth="2" />
+      <line x1={45} y1={136} x2={315} y2={136} stroke="currentColor" strokeWidth="2" />
+      {depts.map((d, i) => {
+        const x = 4 + i * 89;
+        return (
+          <g key={i}>
+            <line x1={x + 41} y1={136} x2={x + 41} y2={152} stroke="currentColor" strokeWidth="2" />
+            <rect x={x} y={152} width={82} height={74} rx={10} fill="none" stroke={cols[i]} strokeWidth="2.5" />
+            {d.map((l, j) => <T key={j} x={x + 41} y={176 + j * 16} size={11.5} weight={800} fill={cols[i]}>{l}</T>)}
+          </g>
+        );
+      })}
+      <T x={180} y={254} size={12} weight={600}>Zonal offices: Sokoto, Kaduna, Bauchi,</T>
+      <T x={180} y={272} size={12} weight={600}>Enugu, Port Harcourt, Lagos · HQ Abuja</T>
+    </svg>
+  );
+}
+
+export const FIGURES = { airway: Airway, airTrapping: AirTrapping, circuit: Circuit, ladder: Ladder, drcab: Drcab, chain: Chain, burnZones: BurnZones, burnDepth: BurnDepth, ruleOfNines: RuleOfNines, phScale: PhScale, abgSteps: AbgSteps, shockTypes: ShockTypes, sepsisLadder: SepsisLadder, gcsScale: GcsScale, computerParts: ComputerParts, foodFunctions: FoodFunctions, nephron: Nephron, raas: Raas, peepAlveoli: PeepAlveoli, variables: Variables, nmcnOrg: NmcnOrg };
