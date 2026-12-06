@@ -9,12 +9,45 @@ import { supabase } from "./supabase";
 let currentUserId = null;
 export function setCurrentUserId(id) {
   currentUserId = id;
+  unloadedKeys.clear();
+  notifyOutbox();
 }
 
 function requireUserId() {
   if (!currentUserId) throw new Error("dataStore used before a user was signed in");
   return currentUserId;
 }
+
+// ---- weak-network helpers ----
+// Supabase reports most failures as { error } instead of throwing. `must` turns
+// them into exceptions so a failed save can be queued instead of silently lost.
+function must(res) {
+  if (res && res.error) throw res.error;
+  return res;
+}
+
+// Resolves with `promise`, or rejects after `ms` so a slow connection falls back
+// to the copy saved on this device instead of keeping the student waiting.
+function timeLimit(promise, ms) {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("timed out")), ms);
+    promise.then(v => { clearTimeout(timer); resolve(v); }, e => { clearTimeout(timer); reject(e); });
+  });
+}
+const LOAD_TIME_LIMIT_MS = 8000;
+
+function userCacheKey(key) { return `user-cache:${key}:${requireUserId()}`; }
+function readUserCache(key) {
+  try { const raw = localStorage.getItem(userCacheKey(key)); return raw ? JSON.parse(raw) : undefined; } catch (e) { return undefined; }
+}
+function writeUserCache(key, value) {
+  try { localStorage.setItem(userCacheKey(key), JSON.stringify(value)); } catch (e) { /* storage full/blocked */ }
+}
+
+// Keys whose server copy could not be loaded this session. Savers for these
+// skip deletes, so an empty list loaded on a bad connection can never wipe
+// the student's saved bookmarks or wrong answers on the server.
+const unloadedKeys = new Set();
 
 // ---- profile ----
 // A failed request used to fall back to an empty profile, so a student on a weak
@@ -26,11 +59,14 @@ async function loadProfile(fallback) {
   const cacheKey = `profile:${userId}`;
   // One request: the Supabase client already retries network errors itself.
   for (let attempt = 0; attempt < 1; attempt++) {
-    const { data, error } = await supabase
-      .from("profiles")
-      .select("name, email, hospital, school, level, photo_url, role, disabled, created_at, referral_code, referred_by, show_score_on_dashboard")
-      .eq("id", userId)
-      .maybeSingle();
+    let data = null, error = null;
+    try {
+      ({ data, error } = await timeLimit(supabase
+        .from("profiles")
+        .select("name, email, hospital, school, level, photo_url, role, disabled, created_at, referral_code, referred_by, show_score_on_dashboard")
+        .eq("id", userId)
+        .maybeSingle(), LOAD_TIME_LIMIT_MS));
+    } catch (e) { error = e; }
     if (!error && data) {
       const profile = profileFromRow(data);
       try { localStorage.setItem(cacheKey, JSON.stringify(profile)); } catch (e) { /* storage blocked */ }
@@ -103,7 +139,7 @@ async function saveProfile(value) {
       photoUrl = pub.publicUrl;
     }
   }
-  await supabase
+  must(await supabase
     .from("profiles")
     .update({
       name: value.name,
@@ -114,33 +150,33 @@ async function saveProfile(value) {
       show_score_on_dashboard: value.showScoreOnDashboard !== false,
       updated_at: new Date().toISOString(),
     })
-    .eq("id", userId);
+    .eq("id", userId));
 }
 
 // ---- bookmarks (number[] of question ids) ----
 async function loadBookmarks() {
   const userId = requireUserId();
   const { data, error } = await supabase.from("bookmarks").select("question_id").eq("user_id", userId);
-  if (error || !data) return [];
+  if (error || !data) throw error || new Error("bookmarks not loaded");
   return data.map(r => r.question_id);
 }
 
 async function saveBookmarks(ids) {
   const userId = requireUserId();
-  const { data: existing } = await supabase.from("bookmarks").select("question_id").eq("user_id", userId);
+  const { data: existing } = must(await supabase.from("bookmarks").select("question_id").eq("user_id", userId));
   const existingIds = new Set((existing || []).map(r => r.question_id));
   const nextIds = new Set(ids);
   const toInsert = ids.filter(id => !existingIds.has(id)).map(question_id => ({ user_id: userId, question_id }));
   const toDelete = [...existingIds].filter(id => !nextIds.has(id));
-  if (toInsert.length) await supabase.from("bookmarks").insert(toInsert);
-  if (toDelete.length) await supabase.from("bookmarks").delete().eq("user_id", userId).in("question_id", toDelete);
+  if (toInsert.length) must(await supabase.from("bookmarks").insert(toInsert));
+  if (toDelete.length && !unloadedKeys.has("bookmarks")) must(await supabase.from("bookmarks").delete().eq("user_id", userId).in("question_id", toDelete));
 }
 
 // ---- wrong-bank ({ [questionId]: { count, date } }) ----
 async function loadWrongBank() {
   const userId = requireUserId();
   const { data, error } = await supabase.from("wrong_bank").select("question_id, count, last_wrong_at").eq("user_id", userId);
-  if (error || !data) return {};
+  if (error || !data) throw error || new Error("wrong bank not loaded");
   const out = {};
   for (const row of data) out[row.question_id] = { count: row.count, date: row.last_wrong_at };
   return out;
@@ -149,10 +185,10 @@ async function loadWrongBank() {
 async function saveWrongBank(value) {
   const userId = requireUserId();
   const ids = Object.keys(value).map(Number);
-  const { data: existing } = await supabase.from("wrong_bank").select("question_id").eq("user_id", userId);
+  const { data: existing } = must(await supabase.from("wrong_bank").select("question_id").eq("user_id", userId));
   const existingIds = new Set((existing || []).map(r => r.question_id));
   const toDelete = [...existingIds].filter(id => !ids.includes(id));
-  if (toDelete.length) await supabase.from("wrong_bank").delete().eq("user_id", userId).in("question_id", toDelete);
+  if (toDelete.length && !unloadedKeys.has("wrong-bank")) must(await supabase.from("wrong_bank").delete().eq("user_id", userId).in("question_id", toDelete));
   if (ids.length) {
     const rows = ids.map(id => ({
       user_id: userId,
@@ -160,7 +196,7 @@ async function saveWrongBank(value) {
       count: value[id].count,
       last_wrong_at: value[id].date,
     }));
-    await supabase.from("wrong_bank").upsert(rows, { onConflict: "user_id,question_id" });
+    must(await supabase.from("wrong_bank").upsert(rows, { onConflict: "user_id,question_id" }));
   }
 }
 
@@ -178,7 +214,7 @@ async function loadHistory() {
     .eq("user_id", userId)
     .order("taken_at", { ascending: false })
     .limit(100);
-  if (error || !data) return [];
+  if (error || !data) throw error || new Error("history not loaded");
   return data.map(r => ({
     date: r.taken_at,
     total: r.total,
@@ -190,11 +226,16 @@ async function loadHistory() {
   }));
 }
 
-async function saveHistory(newHistory) {
+async function saveHistory(newHistory, isRetry) {
   const userId = requireUserId();
   const attempt = newHistory[0];
   if (!attempt) return;
-  await supabase.from("attempts").insert({
+  if (isRetry) {
+    // The first try may have reached the server even though the reply was lost.
+    const { data } = must(await supabase.from("attempts").select("taken_at").eq("user_id", userId).eq("taken_at", attempt.date).limit(1));
+    if (data && data.length) return;
+  }
+  must(await supabase.from("attempts").insert({
     user_id: userId,
     taken_at: attempt.date,
     total: attempt.total,
@@ -203,26 +244,27 @@ async function saveHistory(newHistory) {
     time_sec: attempt.timeSec,
     category: attempt.category,
     by_source: attempt.bySource,
-  });
+  }));
 }
 
 // ---- in-progress (single resumable snapshot per user, or null) ----
 async function loadInProgress() {
   const userId = requireUserId();
-  const { data, error } = await supabase.from("in_progress").select("snapshot").eq("user_id", userId).single();
-  if (error || !data) return null;
+  const { data, error } = await supabase.from("in_progress").select("snapshot").eq("user_id", userId).maybeSingle();
+  if (error) throw error;
+  if (!data) return null;
   return data.snapshot;
 }
 
 async function saveInProgress(snapshot) {
   const userId = requireUserId();
   if (snapshot === null) {
-    await supabase.from("in_progress").delete().eq("user_id", userId);
+    must(await supabase.from("in_progress").delete().eq("user_id", userId));
     return;
   }
-  await supabase
+  must(await supabase
     .from("in_progress")
-    .upsert({ user_id: userId, snapshot, updated_at: new Date().toISOString() }, { onConflict: "user_id" });
+    .upsert({ user_id: userId, snapshot, updated_at: new Date().toISOString() }, { onConflict: "user_id" }));
 }
 
 // ---- daily-<YYYYMMDD> ({ pct, date } | null) ----
@@ -245,19 +287,19 @@ async function loadDaily(seed) {
 
 async function saveDaily(seed, value) {
   const userId = requireUserId();
-  await supabase
+  must(await supabase
     .from("daily_challenge_results")
     .upsert(
       { user_id: userId, day: seedToDate(seed), pct: value.pct, taken_at: value.date },
       { onConflict: "user_id,day" }
-    );
+    ));
 }
 
 // ---- note-bookmarks ({ [banner]: boolean }) ----
 async function loadNoteBookmarks() {
   const userId = requireUserId();
   const { data, error } = await supabase.from("note_bookmarks").select("banner").eq("user_id", userId);
-  if (error || !data) return {};
+  if (error || !data) throw error || new Error("note bookmarks not loaded");
   const out = {};
   for (const row of data) out[row.banner] = true;
   return out;
@@ -266,19 +308,19 @@ async function loadNoteBookmarks() {
 async function saveNoteBookmarks(value) {
   const userId = requireUserId();
   const nextOn = Object.keys(value).filter(k => value[k]);
-  const { data: existing } = await supabase.from("note_bookmarks").select("banner").eq("user_id", userId);
+  const { data: existing } = must(await supabase.from("note_bookmarks").select("banner").eq("user_id", userId));
   const existingOn = new Set((existing || []).map(r => r.banner));
   const toInsert = nextOn.filter(b => !existingOn.has(b)).map(banner => ({ user_id: userId, banner }));
   const toDelete = [...existingOn].filter(b => !nextOn.includes(b));
-  if (toInsert.length) await supabase.from("note_bookmarks").insert(toInsert);
-  if (toDelete.length) await supabase.from("note_bookmarks").delete().eq("user_id", userId).in("banner", toDelete);
+  if (toInsert.length) must(await supabase.from("note_bookmarks").insert(toInsert));
+  if (toDelete.length && !unloadedKeys.has("note-bookmarks")) must(await supabase.from("note_bookmarks").delete().eq("user_id", userId).in("banner", toDelete));
 }
 
 // ---- note-highlights ({ [banner::idx]: boolean }) ----
 async function loadNoteHighlights() {
   const userId = requireUserId();
   const { data, error } = await supabase.from("note_highlights").select("note_key").eq("user_id", userId);
-  if (error || !data) return {};
+  if (error || !data) throw error || new Error("note highlights not loaded");
   const out = {};
   for (const row of data) out[row.note_key] = true;
   return out;
@@ -287,12 +329,12 @@ async function loadNoteHighlights() {
 async function saveNoteHighlights(value) {
   const userId = requireUserId();
   const nextOn = Object.keys(value).filter(k => value[k]);
-  const { data: existing } = await supabase.from("note_highlights").select("note_key").eq("user_id", userId);
+  const { data: existing } = must(await supabase.from("note_highlights").select("note_key").eq("user_id", userId));
   const existingOn = new Set((existing || []).map(r => r.note_key));
   const toInsert = nextOn.filter(k => !existingOn.has(k)).map(note_key => ({ user_id: userId, note_key }));
   const toDelete = [...existingOn].filter(k => !nextOn.includes(k));
-  if (toInsert.length) await supabase.from("note_highlights").insert(toInsert);
-  if (toDelete.length) await supabase.from("note_highlights").delete().eq("user_id", userId).in("note_key", toDelete);
+  if (toInsert.length) must(await supabase.from("note_highlights").insert(toInsert));
+  if (toDelete.length && !unloadedKeys.has("note-highlights")) must(await supabase.from("note_highlights").delete().eq("user_id", userId).in("note_key", toDelete));
 }
 
 // ---- leaderboard-entries (shared, array capped 500) ----
@@ -313,15 +355,27 @@ async function saveLeaderboard(entries) {
   const userId = requireUserId();
   const entry = entries[entries.length - 1];
   if (!entry) return;
-  await supabase.from("leaderboard_entries").insert({
+  must(await supabase.from("leaderboard_entries").insert({
     user_id: userId,
     name: entry.name,
     pct: entry.pct,
     correct: entry.correct,
     total: entry.total,
     created_at: entry.date,
-  });
+  }));
 }
+
+// Per-user data that is saved on the device after each successful load, so a
+// slow or dropped connection shows the student's last known data instead of
+// empty lists.
+const USER_LOADERS = {
+  "bookmarks": loadBookmarks,
+  "wrong-bank": loadWrongBank,
+  "exam-history": loadHistory,
+  "in-progress": loadInProgress,
+  "note-bookmarks": loadNoteBookmarks,
+  "note-highlights": loadNoteHighlights,
+};
 
 export async function loadJSON(key, fallback, shared) {
   try {
@@ -329,30 +383,129 @@ export async function loadJSON(key, fallback, shared) {
       const v = window.localStorage.getItem("theme-pref");
       return v || fallback;
     }
-    if (key.startsWith("daily-")) return await loadDaily(key.slice(6));
-    switch (key) {
-      case "profile":
-        return await loadProfile(fallback);
-      case "bookmarks":
-        return await loadBookmarks();
-      case "wrong-bank":
-        return await loadWrongBank();
-      case "exam-history":
-        return await loadHistory();
-      case "in-progress":
-        return await loadInProgress();
-      case "note-bookmarks":
-        return await loadNoteBookmarks();
-      case "note-highlights":
-        return await loadNoteHighlights();
-      case "leaderboard-entries":
-        return await loadLeaderboard();
-      default:
-        return fallback;
+    if (key === "profile") return withPending("profile", await loadProfile(fallback));
+    if (key === "leaderboard-entries") return await timeLimit(loadLeaderboard(), LOAD_TIME_LIMIT_MS);
+    const loader = key.startsWith("daily-") ? () => loadDaily(key.slice(6)) : USER_LOADERS[key];
+    if (!loader) return fallback;
+    let value;
+    try {
+      value = await timeLimit(loader(), LOAD_TIME_LIMIT_MS);
+      unloadedKeys.delete(key);
+      writeUserCache(key, value);
+    } catch (e) {
+      unloadedKeys.add(key);
+      const cached = readUserCache(key);
+      value = cached === undefined ? fallback : cached;
     }
+    return withPending(key, value);
   } catch (e) {
     return fallback;
   }
+}
+
+// Changes not yet confirmed by the server are newer than anything loaded, so
+// show them on top of the loaded data.
+function withPending(key, value) {
+  const box = readOutbox();
+  if (key === "exam-history") {
+    const unsynced = Object.keys(box).filter(k => k.startsWith("exam-history@")).map(k => box[k][0]).filter(Boolean);
+    const seen = new Set((value || []).map(a => a.date));
+    const extra = unsynced.filter(a => !seen.has(a.date));
+    return extra.length ? [...extra, ...(value || [])].sort((x, y) => new Date(y.date) - new Date(x.date)).slice(0, 100) : value;
+  }
+  return key in box ? box[key] : value;
+}
+
+const SAVERS = {
+  "profile": saveProfile,
+  "bookmarks": saveBookmarks,
+  "wrong-bank": saveWrongBank,
+  "exam-history": saveHistory,
+  "in-progress": saveInProgress,
+  "note-bookmarks": saveNoteBookmarks,
+  "note-highlights": saveNoteHighlights,
+  "leaderboard-entries": saveLeaderboard,
+};
+
+function saverFor(key) {
+  const base = key.split("@")[0];
+  if (base.startsWith("daily-")) return v => saveDaily(base.slice(6), v);
+  return SAVERS[base];
+}
+
+// ---- outbox: saves that failed on a weak connection ----
+// Kept on the device and retried when the connection comes back, so exam
+// results, bookmarks and wrong answers are never silently lost. Most keys keep
+// only their newest value; each exam result and leaderboard entry is kept
+// separately because each one is a new row.
+function outboxKey() { return `outbox:${requireUserId()}`; }
+function readOutbox() {
+  try { return JSON.parse(localStorage.getItem(outboxKey()) || "{}") || {}; } catch (e) { return {}; }
+}
+function writeOutbox(box) {
+  try {
+    if (Object.keys(box).length) localStorage.setItem(outboxKey(), JSON.stringify(box));
+    else localStorage.removeItem(outboxKey());
+  } catch (e) { /* storage full/blocked */ }
+  notifyOutbox();
+}
+function queueSave(key, value) { const box = readOutbox(); box[key] = value; writeOutbox(box); }
+function clearSave(key) { const box = readOutbox(); if (key in box) { delete box[key]; writeOutbox(box); } }
+
+const outboxListeners = new Set();
+function notifyOutbox() {
+  let n = 0;
+  try { n = currentUserId ? Object.keys(readOutbox()).length : 0; } catch (e) { /* ignore */ }
+  outboxListeners.forEach(fn => { try { fn(n); } catch (e) { /* ignore */ } });
+}
+// Calls fn(numberOfUnsyncedChanges) now and whenever it changes. Returns an unsubscribe function.
+export function watchOutbox(fn) {
+  outboxListeners.add(fn);
+  notifyOutbox();
+  return () => outboxListeners.delete(fn);
+}
+
+// Turns a save into its outbox entry: exam results and leaderboard entries are
+// stored one row at a time under their own key.
+function outboxEntry(key, value) {
+  if (key === "exam-history") return value && value[0] ? [`exam-history@${value[0].date}`, [value[0]]] : null;
+  if (key === "leaderboard-entries") {
+    const last = value && value[value.length - 1];
+    return last ? [`leaderboard-entries@${last.date}`, [last]] : null;
+  }
+  return [key, value];
+}
+
+// A refusal from the database itself (a PostgreSQL or PostgREST error code)
+// will not change on retry, so it must not block the rest of the queue.
+function isPermanentError(e) {
+  return !!(e && typeof e.code === "string" && /^(PGRST\w+|[0-9A-Z]{5})$/.test(e.code));
+}
+
+let flushing = null;
+// Retries every queued save. Safe to call often; returns the number still waiting.
+export function flushOutbox() {
+  if (!currentUserId) return Promise.resolve(0);
+  if (flushing) return flushing;
+  notifyOutbox();
+  flushing = (async () => {
+    const box = readOutbox();
+    for (const key of Object.keys(box)) {
+      const saver = saverFor(key);
+      if (!saver) { clearSave(key); continue; }
+      try {
+        await timeLimit(saver(box[key], true), 30000);
+        // Only clear if nothing newer was queued for this key meanwhile.
+        const now = readOutbox();
+        if (JSON.stringify(now[key]) === JSON.stringify(box[key])) clearSave(key);
+      } catch (e) {
+        if (isPermanentError(e)) { clearSave(key); continue; }
+        break; // still no connection: try again later
+      }
+    }
+    return Object.keys(readOutbox()).length;
+  })().finally(() => { flushing = null; });
+  return flushing;
 }
 
 export async function saveJSON(key, value, shared) {
@@ -361,29 +514,22 @@ export async function saveJSON(key, value, shared) {
       window.localStorage.setItem("theme-pref", value);
       return;
     }
-    if (key.startsWith("daily-")) return await saveDaily(key.slice(6), value);
-    switch (key) {
-      case "profile":
-        return await saveProfile(value);
-      case "bookmarks":
-        return await saveBookmarks(value);
-      case "wrong-bank":
-        return await saveWrongBank(value);
-      case "exam-history":
-        return await saveHistory(value);
-      case "in-progress":
-        return await saveInProgress(value);
-      case "note-bookmarks":
-        return await saveNoteBookmarks(value);
-      case "note-highlights":
-        return await saveNoteHighlights(value);
-      case "leaderboard-entries":
-        return await saveLeaderboard(value);
-      default:
-        return;
+    const saver = saverFor(key);
+    if (!saver) return;
+    const entry = outboxEntry(key, value);
+    if (!entry) return;
+    const [qKey, qValue] = entry;
+    // Keep the device copy current so a reload on a bad connection shows it.
+    if (USER_LOADERS[key]) writeUserCache(key, value);
+    try {
+      await saver(qValue);
+      clearSave(qKey);
+    } catch (e) {
+      if (isPermanentError(e)) clearSave(qKey);
+      else queueSave(qKey, qValue);
     }
   } catch (e) {
-    /* best effort, mirrors the old storage helper's failure mode */
+    /* best effort */
   }
 }
 
@@ -500,19 +646,29 @@ function fetchContentVersion() {
 // Returns the saved copy if its fingerprint matches the server's, otherwise
 // downloads fresh data via `download()` and saves it with the new fingerprint.
 // On any download failure, falls back to whatever copy is saved (offline mode).
+// On a slow connection with a saved copy, the saved copy is used after a few
+// seconds and the fresh download carries on in the background for next time.
+const SLOW_NETWORK_MS = 6000;
 async function cachedFetch(key, versionKey, download) {
-  const [versions, cached] = await Promise.all([fetchContentVersion(), loadOfflineCache(key)]);
-  const version = versions?.[versionKey] || null;
-  if (version && cached?.version === version && Array.isArray(cached.data) && cached.data.length) {
-    return cached.data;
-  }
-  try {
+  const cached = await loadOfflineCache(key);
+  const hasCopy = Array.isArray(cached?.data) && cached.data.length > 0;
+  const refresh = (async () => {
+    const versions = await fetchContentVersion();
+    const version = versions?.[versionKey] || null;
+    if (version && hasCopy && cached.version === version) return cached.data;
     const fresh = await download();
     if (!fresh.length) throw new Error("empty response");
     await saveOfflineCache(key, fresh, version);
     return fresh;
+  })();
+  if (!hasCopy) {
+    try { return await refresh; } catch (e) { return []; }
+  }
+  refresh.catch(() => { /* keep using the saved copy */ });
+  try {
+    return await timeLimit(refresh, SLOW_NETWORK_MS);
   } catch (e) {
-    return cached?.data || [];
+    return cached.data;
   }
 }
 
@@ -558,14 +714,20 @@ export async function fetchSubscription() {
   const userId = requireUserId();
   const cacheKey = `subscription:${userId}`;
   for (let attempt = 0; attempt < 2; attempt++) {
-    const { data, error } = await supabase
-      .from("subscriptions")
-      .select("plan, status, expires_at, starts_at")
-      .eq("user_id", userId)
-      .eq("status", "active")
-      .order("expires_at", { ascending: false })
-      .limit(1)
-      .maybeSingle();
+    let data = null, error = null;
+    try {
+      ({ data, error } = await timeLimit(supabase
+        .from("subscriptions")
+        .select("plan, status, expires_at, starts_at")
+        .eq("user_id", userId)
+        .eq("status", "active")
+        .order("expires_at", { ascending: false })
+        .limit(1)
+        .maybeSingle(), LOAD_TIME_LIMIT_MS));
+    } catch (e) { error = e; }
+    // A slow connection already used up the time limit: use the saved copy now
+    // rather than making the student wait through a second try.
+    if (error && error.message === "timed out") break;
     if (!error) {
       const sub = data ? { plan: data.plan, status: data.status, expiresAt: data.expires_at, startsAt: data.starts_at } : null;
       try { localStorage.setItem(cacheKey, JSON.stringify(sub)); } catch (e) { /* storage blocked */ }

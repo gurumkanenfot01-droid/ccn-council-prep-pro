@@ -66,7 +66,7 @@ export default function AdminResultsScreen() {
               <Card key={i} style={{ padding: 14, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <div>
                   <div style={{ fontSize: 13.5, fontWeight: 700, color: t.text }}>{a.category || "Mixed"}</div>
-                  <div style={{ fontSize: 11.5, color: t.textFaint }}>{new Date(a.taken_at).toLocaleString()}</div>
+                  <div style={{ fontSize: 11.5, color: t.textFaint }}>{new Date(a.taken_at).toLocaleString("en-GB")}</div>
                 </div>
                 <div style={{ textAlign: "right" }}>
                   <div style={{ fontSize: 15, fontWeight: 700, color: a.pct >= 50 ? t.emerald : t.red }}>{a.pct}%</div>

@@ -83,12 +83,12 @@ export default function AdminUsersScreen() {
     const plan = grantPlan[row.id] || "1year";
     const label = plan === "1year" ? "1 year" : "6 months";
     const who = row.name || row.email;
-    const extra = subs[row.id] ? ` It will be added on top of their current access (until ${new Date(subs[row.id]).toLocaleDateString()}).` : "";
+    const extra = subs[row.id] ? ` It will be added on top of their current access (until ${new Date(subs[row.id]).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}).` : "";
     if (!confirm(`Grant ${label} of paid access to ${who}?${extra}`)) return;
     setBusyId(row.id);
     const { data, error } = await supabase.rpc("admin_grant_subscription", { p_user_id: row.id, p_plan: plan });
     setBusyId(null);
-    flash(error ? `Failed to grant subscription: ${error.message}` : `${who} now has paid access until ${new Date(data).toLocaleDateString()}`);
+    flash(error ? `Failed to grant subscription: ${error.message}` : `${who} now has paid access until ${new Date(data).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}`);
     if (!error) load();
   }
 
@@ -141,7 +141,7 @@ export default function AdminUsersScreen() {
                   <div style={{ fontSize: 13.5, fontWeight: 700, color: t.text, display: "flex", alignItems: "center", gap: 6 }}>
                     {row.name || "(no name)"}
                     {row.role === "admin" && <span style={{ fontSize: 10, fontWeight: 700, color: t.navy, background: t.navySoft, padding: "2px 6px", borderRadius: 6 }}>ADMIN</span>}
-                    {subs[row.id] && <span style={{ fontSize: 10, fontWeight: 700, color: t.emerald, background: t.emeraldSoft, padding: "2px 6px", borderRadius: 6 }}>PAID · until {new Date(subs[row.id]).toLocaleDateString()}</span>}
+                    {subs[row.id] && <span style={{ fontSize: 10, fontWeight: 700, color: t.emerald, background: t.emeraldSoft, padding: "2px 6px", borderRadius: 6 }}>PAID · until {new Date(subs[row.id]).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}</span>}
                     {row.disabled && <span style={{ fontSize: 10, fontWeight: 700, color: t.red, background: t.redSoft, padding: "2px 6px", borderRadius: 6 }}>DISABLED</span>}
                     {row.id === myId && <span style={{ fontSize: 10, fontWeight: 700, color: t.textFaint }}>(you)</span>}
                   </div>

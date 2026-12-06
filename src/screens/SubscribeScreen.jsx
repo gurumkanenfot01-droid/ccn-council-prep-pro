@@ -50,7 +50,7 @@ export default function SubscribeScreen() {
       const reference = await openPaystackCheckout({ email, plan: planId });
       const result = await verifyPaystackPayment(reference);
       setSubscription({ plan: result.plan, status: "active", expiresAt: result.expires_at });
-      setSuccess(`Subscribed! Access until ${new Date(result.expires_at).toLocaleDateString()}.`);
+      setSuccess(`Subscribed! Access until ${new Date(result.expires_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}.`);
     } catch (err) {
       setError(err.message || "Payment failed — please try again.");
     } finally {
@@ -69,7 +69,7 @@ export default function SubscribeScreen() {
             <div style={{ fontSize: 14, fontWeight: 700, color: t.text }}>Active — {PLANS[subscription.plan]?.label || subscription.plan} plan</div>
           </div>
           <div style={{ fontSize: 12.5, color: t.textMuted }}>
-            Full access until <strong>{new Date(subscription.expiresAt).toLocaleDateString()}</strong>. Subscribing again before this date extends your access rather than replacing it.
+            Full access until <strong>{new Date(subscription.expiresAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}</strong>. Subscribing again before this date extends your access rather than replacing it.
           </div>
         </Card>
       ) : isExistingMember ? (

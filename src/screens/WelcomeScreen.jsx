@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Compass, ClipboardList, Grid3x3, GraduationCap, BookOpen, BarChart3, Award, Layers, Stethoscope, Microscope, XCircle, Sparkles, Crown, LifeBuoy, CheckCircle2, ArrowRight } from "lucide-react";
+import { Compass, ClipboardList, Grid3x3, GraduationCap, BookOpen, BarChart3, Award, Layers, Stethoscope, Microscope, XCircle, Sparkles, Crown, Calculator, LifeBuoy, CheckCircle2, ArrowRight } from "lucide-react";
 import { Card, SectionHeader, useApp } from "../ui/kit.jsx";
 
 // Shown once to new students (and always available from the menu as "Getting Started").
@@ -18,6 +18,7 @@ const SECTIONS = [
   { id: "flashcards", icon: Layers, title: "Flashcards", text: "Quick memory practice for key facts and numbers." },
   { id: "wrongreview", icon: XCircle, title: "Wrong Answers", text: "Every question you miss is saved here so you can retry it until you get it right." },
   { id: "performance", icon: BarChart3, title: "Performance", text: "Your scores by topic, so you can see your weak areas and work on them." },
+  { id: "calculators", icon: Calculator, title: "Calculators", text: "Free clinical calculators: fluids, burns (Parkland), drip rates, drug doses, infusions, paediatric doses, GCS, ABG and more." },
   { id: "daily", icon: Sparkles, title: "Daily Challenge", text: "10 fresh questions every day. A small daily habit that adds up." },
 ];
 
