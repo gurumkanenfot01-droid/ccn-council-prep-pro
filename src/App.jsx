@@ -13,7 +13,7 @@ import PaywallGate from "./screens/PaywallGate.jsx";
 import NewQuestionsScreen from "./screens/NewQuestionsScreen.jsx";
 import SupportScreen, { WHATSAPP_NUMBER, WHATSAPP_DISPLAY } from "./screens/SupportScreen.jsx";
 import UpsellModal from "./screens/UpsellModal.jsx";
-import { CCN_SCHOOLS } from "./data/ccnSchools.js";
+import SchoolPicker from "./ui/SchoolPicker.jsx";
 import { isPushSupported, isPushSubscribed, subscribeToPush, unsubscribeFromPush } from "./lib/push.js";
 import {
   Home, ClipboardList, Layers, BookOpen, Bookmark, BarChart3, Trophy, User,
@@ -224,7 +224,6 @@ const THEME = {
 function GlobalStyle({ t }) {
   return (
     <style>{`
-      @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Lora:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
       * { box-sizing: border-box; }
       body { margin: 0; font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
       .f-sans { font-family: 'Manrope', system-ui, sans-serif; }
@@ -388,6 +387,41 @@ function PrivateClassPopup() {
   );
 }
 
+// Members who never chose a school get a one-tap way to add it on Home.
+function SchoolNudge() {
+  const { t, profile, setProfile } = useApp();
+  const [open, setOpen] = useState(false);
+  const [school, setSchool] = useState("");
+  const [hidden, setHidden] = useState(false);
+  if (profile.school || hidden) return null;
+  function save() {
+    const next = { ...profile, school: school.trim() };
+    setProfile(next);
+    saveJSON("profile", next, false);
+  }
+  return (
+    <Card style={{ padding: 16, marginBottom: 18, border: `1.5px solid ${t.navy}33` }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+        <IconBadge icon={GraduationCap} color={t.navy} bg={t.navySoft} size={40} />
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div style={{ fontSize: 14, fontWeight: 800, color: t.text }}>Which school are you in?</div>
+          <div style={{ fontSize: 12, color: t.textMuted }}>One tap. It helps us add content for your school.</div>
+        </div>
+        {!open && <button type="button" onClick={() => setOpen(true)} className="press" style={{ background: t.navy, color: "#fff", border: "none", borderRadius: 10, padding: "9px 14px", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Choose</button>}
+        <button type="button" aria-label="Not now" onClick={() => setHidden(true)} style={{ background: "none", border: "none", cursor: "pointer", color: t.textFaint, padding: 4, display: "flex" }}><X size={16} /></button>
+      </div>
+      {open && (
+        <div style={{ marginTop: 14 }}>
+          <SchoolPicker value={school} onChange={setSchool} />
+          <div style={{ marginTop: 12 }}>
+            <Button variant="primary" full disabled={!school.trim()} onClick={save}>Save my school</Button>
+          </div>
+        </div>
+      )}
+    </Card>
+  );
+}
+
 function HomeScreen({ go, startQuiz }) {
   const { t, profile, bookmarks, history, wrongBank, streak, isAdmin } = useApp();
   const preCouncilCount = QUESTION_BANK.filter(q => q.category === "Pre-Council").length;
@@ -437,6 +471,7 @@ function HomeScreen({ go, startQuiz }) {
 
       <InstallAppBanner />
       <RenewalBanner go={go} />
+      <SchoolNudge />
 
       {/* Featured: the big four */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 12, marginBottom: 22 }}>
@@ -1227,7 +1262,6 @@ function ProfileScreen() {
   const { t, profile, setProfile, history, signOut, userId, isAdmin } = useApp();
   const [form, setForm] = useState(profile);
   const [saved, setSaved] = useState(false);
-  const [schoolIsOther, setSchoolIsOther] = useState(profile.school && !CCN_SCHOOLS.includes(profile.school));
   const fileRef = useRef(null);
   const [pushOn, setPushOn] = useState(false);
   const [pushBusy, setPushBusy] = useState(false);
@@ -1237,7 +1271,6 @@ function ProfileScreen() {
 
   useEffect(() => {
     setForm(profile);
-    setSchoolIsOther(!!profile.school && !CCN_SCHOOLS.includes(profile.school));
   }, [profile]);
 
   useEffect(() => {
@@ -1321,28 +1354,8 @@ function ProfileScreen() {
           <Field label="Full Name" value={form.name} onChange={v => setForm(f => ({ ...f, name: v }))} icon={User} />
           <Field label="Email" value={form.email} onChange={v => setForm(f => ({ ...f, email: v }))} icon={Mail} />
           <Field label="Hospital" value={form.hospital} onChange={v => setForm(f => ({ ...f, hospital: v }))} icon={GraduationCap} />
-          <div>
-            <div style={{ fontSize: 11.5, fontWeight: 700, color: t.textMuted, marginBottom: 6, textTransform: "uppercase", letterSpacing: 0.4 }}>School / College (Post Basic CCN)</div>
-            <div style={{ display: "flex", alignItems: "center", gap: 8, border: `1px solid ${t.cardBorder}`, borderRadius: 10, padding: "9px 12px", background: t.bgAlt }}>
-              <BookOpen size={14} color={t.textFaint} />
-              <select
-                value={schoolIsOther ? "Other" : (form.school || "")}
-                onChange={e => {
-                  const v = e.target.value;
-                  setSchoolIsOther(v === "Other");
-                  setForm(f => ({ ...f, school: v === "Other" ? "" : v }));
-                }}
-                style={{ border: "none", outline: "none", background: "transparent", fontSize: 14, color: t.text, width: "100%" }}
-              >
-                <option value="" disabled>Select your school</option>
-                {CCN_SCHOOLS.map(s => <option key={s} value={s}>{s}</option>)}
-              </select>
-            </div>
-            {schoolIsOther && (
-              <div style={{ marginTop: 10 }}>
-                <Field label="Enter your school name" value={form.school} onChange={v => setForm(f => ({ ...f, school: v }))} icon={BookOpen} />
-              </div>
-            )}
+          <div style={{ gridColumn: "1 / -1" }}>
+            <SchoolPicker value={form.school} onChange={v => setForm(f => ({ ...f, school: v }))} label="School / College (Post Basic)" />
           </div>
           <Field label="Programme Level" value={form.level} onChange={v => setForm(f => ({ ...f, level: v }))} icon={Star} />
         </div>
@@ -1957,7 +1970,15 @@ export default function App() {
       // No questions at all means the server couldn't be reached and nothing was
       // saved on this device yet: offer Try again rather than an empty app.
       if (!loaded || !loaded[0] || !loaded[0].length) { setBootError(true); return; }
-      const [bank, notes, p, sub, b, w, h, ip, th] = loaded;
+      const [bank, notes, loadedProfile, sub, b, w, h, ip, th] = loaded;
+      // Name and school typed at sign-up are kept with the account; copy them
+      // into a profile that doesn't have them yet.
+      let p = loadedProfile;
+      const meta = session.user.user_metadata || {};
+      if ((!p.name && meta.name) || (!p.school && meta.school)) {
+        p = { ...p, name: p.name || String(meta.name || "").slice(0, 120), school: p.school || String(meta.school || "").slice(0, 200) };
+        saveJSON("profile", p, false);
+      }
       QUESTION_BANK = bank;
       STUDY_NOTES = notes;
       CATEGORY_LIST = computeCategoryList(bank);

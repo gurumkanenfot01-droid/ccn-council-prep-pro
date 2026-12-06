@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { LayoutDashboard, Users, CreditCard, School, Search, Gift, Trophy } from "lucide-react";
 import { Card, SectionHeader, EmptyState, StatCard, useApp } from "../ui/kit.jsx";
+import { matchSchool } from "../data/ccnSchools.js";
 import { supabase } from "../lib/supabase.js";
 
 const MEDALS = ["🥇", "🥈", "🥉"];
@@ -42,7 +43,8 @@ export default function AdminOverviewScreen() {
   const schoolBreakdown = useMemo(() => {
     const counts = new Map();
     for (const p of profiles) {
-      const school = (p.school || "").trim() || "Not set";
+      // Typed variants ("school of postbasic luth") count under the listed school.
+      const school = matchSchool(p.school) || (p.school || "").trim() || "Not set";
       counts.set(school, (counts.get(school) || 0) + 1);
     }
     return [...counts.entries()].sort((a, b) => b[1] - a[1]);
