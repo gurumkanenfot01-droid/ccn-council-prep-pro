@@ -1,20 +1,33 @@
 import { useState } from "react";
 import { Search, Check, PenLine } from "lucide-react";
 import { useApp } from "./kit.jsx";
-import { SCHOOL_DETAILS, CCN_SCHOOLS } from "../data/ccnSchools.js";
+import { SCHOOL_DETAILS as CCN_SCHOOL_DETAILS, CCN_SCHOOLS } from "../data/ccnSchools.js";
+import { PROGRAMME } from "../programmes.js";
+
+// Only Critical Care has a checked school list so far; other programmes type the name.
+const SCHOOL_DETAILS = PROGRAMME.isCcn ? CCN_SCHOOL_DETAILS : [];
 
 // Tap-to-pick list of schools: big rows with the short code students know
 // (JUTH, LUTH…), a search box, and "My school isn't listed" for typing a name.
 // `value` is the saved school name; `onChange(name)` gets the new one.
 export default function SchoolPicker({ value, onChange, label = "Your school / college" }) {
   const { t } = useApp();
-  const listed = CCN_SCHOOLS.includes(value) && value !== "Other";
+  const listed = PROGRAMME.isCcn && CCN_SCHOOLS.includes(value) && value !== "Other";
   const [typing, setTyping] = useState(!!value && !listed);
   const [query, setQuery] = useState("");
   // Once a listed school is chosen, show just that one (with Change) so the
   // form stays short.
   const [expanded, setExpanded] = useState(!listed);
   const collapsed = listed && !typing && !expanded;
+  if (!SCHOOL_DETAILS.length) {
+    return (
+      <div>
+        <div style={{ fontSize: 11.5, fontWeight: 700, color: t.textMuted, marginBottom: 6, textTransform: "uppercase", letterSpacing: 0.4 }}>{label}</div>
+        <input value={value || ""} onChange={e => onChange(e.target.value)} placeholder="Type your school's full name" aria-label={label}
+          style={{ width: "100%", border: `1px solid ${t.cardBorder}`, borderRadius: 10, padding: "11px 12px", background: t.bgAlt, fontSize: 14, color: t.text, outline: "none", fontFamily: "inherit" }} />
+      </div>
+    );
+  }
   const q = query.trim().toLowerCase();
   const rows = SCHOOL_DETAILS.filter(s => !q || `${s.name} ${s.code} ${s.city}`.toLowerCase().includes(q));
 

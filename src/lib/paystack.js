@@ -1,3 +1,4 @@
+import { PROGRAMME_ID } from "../programmes.js";
 import { supabase } from "./supabase.js";
 
 const PAYSTACK_PUBLIC_KEY = import.meta.env.VITE_PAYSTACK_PUBLIC_KEY;
@@ -39,7 +40,7 @@ export async function openPaystackCheckout({ email, plan }) {
       email,
       amount: planInfo.amountKobo,
       currency: "NGN",
-      metadata: { plan },
+      metadata: { plan, programme: PROGRAMME_ID },
       callback: (response) => resolve(response.reference),
       onClose: () => reject(new Error("Payment window closed before completing.")),
     });

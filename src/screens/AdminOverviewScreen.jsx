@@ -3,6 +3,7 @@ import { LayoutDashboard, Users, CreditCard, School, Search, Gift, Trophy } from
 import { Card, SectionHeader, EmptyState, StatCard, useApp } from "../ui/kit.jsx";
 import { matchSchool } from "../data/ccnSchools.js";
 import { supabase } from "../lib/supabase.js";
+import { scopedQuery, PROGRAMME_FIELDS } from "../lib/dataStore.js";
 
 const MEDALS = ["🥇", "🥈", "🥉"];
 
@@ -21,9 +22,9 @@ export default function AdminOverviewScreen() {
       monthStart.setHours(0, 0, 0, 0);
       const [{ data: profileRows }, { data: subRows }, { data: leaderRows }] = await Promise.all([
         supabase.from("profiles").select("id, name, email, school, role, disabled, created_at, referral_code, referred_by"),
-        supabase.from("subscriptions").select("user_id, plan, status, expires_at").eq("status", "active"),
-        supabase.from("leaderboard_entries").select("name, pct, correct, total, created_at")
-          .gte("created_at", monthStart.toISOString()).order("pct", { ascending: false }).limit(3),
+        scopedQuery(scope => scope(supabase.from("subscriptions").select("user_id, plan, status, expires_at")).eq("status", "active")),
+        scopedQuery(scope => scope(supabase.from("leaderboard_entries").select("name, pct, correct, total, created_at"))
+          .gte("created_at", monthStart.toISOString()).order("pct", { ascending: false }).limit(3)),
       ]);
       setProfiles(profileRows || []);
       setSubs(subRows || []);

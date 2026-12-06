@@ -1,12 +1,13 @@
 import { X, CheckCircle2, Crown, Gift } from "lucide-react";
 import { Card, Button, Modal, useApp } from "../ui/kit.jsx";
+import { PROGRAMME } from "../programmes.js";
 import { PLANS } from "../lib/paystack.js";
 
 const FEATURES = [
   { title: "Full question bank", desc: "Thousands of questions across every category" },
   { title: "Paper 1 / Paper 2 mock exams", desc: "Full-length, timed, curriculum-weighted" },
-  { title: "OSCE Prep", desc: "Step-by-step procedures with marks and diagrams" },
-  { title: "Viva / Instruments", desc: "Labeled diagrams and identification prep" },
+  ...(PROGRAMME.features.osce ? [{ title: "OSCE Prep", desc: "Step-by-step procedures with marks and diagrams" }] : []),
+  ...(PROGRAMME.features.viva ? [{ title: "Viva / Instruments", desc: "Labeled diagrams and identification prep" }] : []),
 ];
 
 export default function UpsellModal({ onClose, go }) {
@@ -26,7 +27,7 @@ export default function UpsellModal({ onClose, go }) {
         <div style={{ width: 52, height: 52, borderRadius: 16, background: t.navy, display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 12px" }}>
           <Crown size={24} color="#fff" />
         </div>
-        <div className="f-serif" style={{ fontSize: 18, fontWeight: 700, color: t.text, marginBottom: 4 }}>Unlock CCN Council Prep Pro</div>
+        <div className="f-serif" style={{ fontSize: 18, fontWeight: 700, color: t.text, marginBottom: 4 }}>Unlock {PROGRAMME.fullName}</div>
         <div style={{ fontSize: 12.5, color: t.textMuted }}>Upgrade to unlock the full exam-prep experience</div>
       </div>
 

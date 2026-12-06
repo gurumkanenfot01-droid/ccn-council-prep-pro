@@ -38,6 +38,15 @@ const PLANS = {
 // amount alone is ambiguous. Use the plan the checkout sent in metadata, but
 // only if the amount paid matches that plan's price; otherwise fall back to
 // whichever plan the amount belongs to (never a longer plan than was paid for).
+// Which programme the payment is for (sent by the checkout). Anything unknown
+// counts as Critical Care, the original app.
+const PROGRAMMES = ["ccn", "anaes", "periop", "neph", "onc", "gen", "mid", "ae", "phn", "paed", "geri", "psych"];
+function resolveProgramme(tx) {
+  let meta = tx.metadata;
+  if (typeof meta === "string") { try { meta = JSON.parse(meta); } catch { meta = null; } }
+  return PROGRAMMES.includes(meta?.programme) ? meta.programme : "ccn";
+}
+
 function resolvePlan(tx) {
   let meta = tx.metadata;
   if (typeof meta === "string") { try { meta = JSON.parse(meta); } catch { meta = null; } }
@@ -79,6 +88,7 @@ Deno.serve(async (req) => {
     const planInfo = resolvePlan(tx);
     if (!planInfo) return new Response("amount does not match a known plan", { status: 200 });
 
+    const programme = resolveProgramme(tx);
     const admin = createClient(Deno.env.get("SUPABASE_URL"), Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"));
 
     const { data: profile } = await admin
@@ -98,6 +108,7 @@ Deno.serve(async (req) => {
       .select("expires_at")
       .eq("user_id", profile.id)
       .eq("status", "active")
+      .eq("programme", programme)
       .gt("expires_at", new Date().toISOString())
       .order("expires_at", { ascending: false })
       .limit(1)
@@ -115,6 +126,9 @@ Deno.serve(async (req) => {
         amount_kobo: tx.amount,
         starts_at: new Date().toISOString(),
         expires_at: expiresAt.toISOString(),
+        // Critical Care rows rely on the column default, so this still works
+        // before schema_programmes.sql has been run.
+        ...(programme !== "ccn" ? { programme } : {}),
       },
       { onConflict: "paystack_reference" }
     );

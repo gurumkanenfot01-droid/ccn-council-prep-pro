@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Mail, Lock, GraduationCap, ArrowRight, User } from "lucide-react";
 import SchoolPicker from "../ui/SchoolPicker.jsx";
+import { PROGRAMME } from "../programmes.js";
 import { Card, Button, Field } from "../ui/kit.jsx";
 import { supabase } from "../lib/supabase.js";
 
@@ -120,8 +121,8 @@ export default function AuthScreen({ t, signOutNotice }) {
           <div style={{ width: 52, height: 52, borderRadius: 16, background: t.navy, display: "flex", alignItems: "center", justifyContent: "center" }}>
             <GraduationCap size={26} color="#fff" />
           </div>
-          <div className="f-serif" style={{ fontSize: 19, fontWeight: 700, color: t.text }}>CCN Council Prep</div>
-          <div style={{ fontSize: 12.5, color: t.textMuted }}>Critical Care Nursing</div>
+          <div className="f-serif" style={{ fontSize: 19, fontWeight: 700, color: t.text }}>{PROGRAMME.fullName.replace(" Pro", "")}</div>
+          <div style={{ fontSize: 12.5, color: t.textMuted }}>{PROGRAMME.name}</div>
         </div>
 
         {inAppBrowser && (
@@ -203,7 +204,7 @@ export function LegalFooter({ t }) {
   const links = [["pricing", "Pricing"], ["terms", "Terms"], ["refund-policy", "Refund Policy"], ["privacy-policy", "Privacy"], ["contact", "Contact"]];
   return (
     <div style={{ textAlign: "center", marginTop: 18, fontSize: 12, color: t.textFaint, lineHeight: 1.6 }}>
-      <div>Online exam preparation for the Critical Care Nursing Council examination. Free preview; full access from ₦4,000 (6 months) or ₦8,000 (1 year), one-time payment via Paystack.</div>
+      <div>Online exam preparation for the {PROGRAMME.name} Council examination. Free preview; full access from ₦4,000 (6 months) or ₦8,000 (1 year), one-time payment via Paystack.</div>
       <div style={{ marginTop: 8, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "4px 12px" }}>
         {links.map(([href, label]) => (
           <a key={href} href={`/legal/${href}.html`} style={{ color: t.navy, fontWeight: 600, textDecoration: "none" }}>{label}</a>

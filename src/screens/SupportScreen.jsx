@@ -1,5 +1,6 @@
 import { LifeBuoy, MessageCircle, Mail, HelpCircle, Clock } from "lucide-react";
 import { Card, SectionHeader, useApp } from "../ui/kit.jsx";
+import { PROGRAMME } from "../programmes.js";
 
 export const WHATSAPP_NUMBER = "2347073813109";
 export const WHATSAPP_DISPLAY = "+234 707 381 3109";
@@ -14,7 +15,7 @@ const FAQS = [
 
 export default function SupportScreen() {
   const { t } = useApp();
-  const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi, I need help with CCN Council Prep Pro.")}`;
+  const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hi, I need help with ${PROGRAMME.fullName}.`)}`;
 
   return (
     <div className="fade-in">

@@ -1,4 +1,22 @@
 import { supabase } from "./supabase";
+import { PROGRAMME_ID } from "../programmes.js";
+
+// ---- programme scoping ----
+// Each site only reads and writes its own programme's rows. Critical Care rows
+// are written without the column (the database default is 'ccn'), and its reads
+// fall back to unscoped if supabase/schema_programmes.sql hasn't been run yet,
+// so the original app keeps working before and after that script.
+const IS_CCN = PROGRAMME_ID === "ccn";
+export const PROGRAMME_FIELDS = IS_CCN ? {} : { programme: PROGRAMME_ID };
+const keySuffix = IS_CCN ? "" : `:${PROGRAMME_ID}`;
+function missingColumn(error) { return !!(error && (error.code === "42703" || /programme/.test(error.message || "") && /column/.test(error.message || ""))); }
+// Runs build(scope) with the programme filter, retrying without it for
+// Critical Care when the column doesn't exist yet.
+export async function scopedQuery(build) {
+  const res = await build(q => q.eq("programme", PROGRAMME_ID));
+  if (IS_CCN && missingColumn(res.error)) return build(q => q);
+  return res;
+}
 
 // Keeps the exact loadJSON(key, fallback, shared) / saveJSON(key, value, shared)
 // call signatures the app already used against the old (broken) window.storage
@@ -36,7 +54,7 @@ function timeLimit(promise, ms) {
 }
 const LOAD_TIME_LIMIT_MS = 8000;
 
-function userCacheKey(key) { return `user-cache:${key}:${requireUserId()}`; }
+function userCacheKey(key) { return `user-cache:${key}:${requireUserId()}${keySuffix}`; }
 function readUserCache(key) {
   try { const raw = localStorage.getItem(userCacheKey(key)); return raw ? JSON.parse(raw) : undefined; } catch (e) { return undefined; }
 }
@@ -208,12 +226,12 @@ async function saveWrongBank(value) {
 // persisted from a prior save.
 async function loadHistory() {
   const userId = requireUserId();
-  const { data, error } = await supabase
+  const { data, error } = await scopedQuery(scope => scope(supabase
     .from("attempts")
     .select("taken_at, total, correct, pct, time_sec, category, by_source")
-    .eq("user_id", userId)
+    .eq("user_id", userId))
     .order("taken_at", { ascending: false })
-    .limit(100);
+    .limit(100));
   if (error || !data) throw error || new Error("history not loaded");
   return data.map(r => ({
     date: r.taken_at,
@@ -236,6 +254,7 @@ async function saveHistory(newHistory, isRetry) {
     if (data && data.length) return;
   }
   must(await supabase.from("attempts").insert({
+    ...PROGRAMME_FIELDS,
     user_id: userId,
     taken_at: attempt.date,
     total: attempt.total,
@@ -342,11 +361,11 @@ async function saveNoteHighlights(value) {
 // pushes one entry then saves the whole (capped) array back, so the newest
 // entry is always the last element after the slice(-500).
 async function loadLeaderboard() {
-  const { data, error } = await supabase
+  const { data, error } = await scopedQuery(scope => scope(supabase
     .from("leaderboard_entries")
-    .select("name, pct, correct, total, created_at")
+    .select("name, pct, correct, total, created_at"))
     .order("pct", { ascending: false })
-    .limit(500);
+    .limit(500));
   if (error || !data) return [];
   return data.map(r => ({ name: r.name, pct: Number(r.pct), correct: r.correct, total: r.total, date: r.created_at }));
 }
@@ -356,6 +375,7 @@ async function saveLeaderboard(entries) {
   const entry = entries[entries.length - 1];
   if (!entry) return;
   must(await supabase.from("leaderboard_entries").insert({
+    ...PROGRAMME_FIELDS,
     user_id: userId,
     name: entry.name,
     pct: entry.pct,
@@ -438,7 +458,7 @@ function saverFor(key) {
 // results, bookmarks and wrong answers are never silently lost. Most keys keep
 // only their newest value; each exam result and leaderboard entry is kept
 // separately because each one is a new row.
-function outboxKey() { return `outbox:${requireUserId()}`; }
+function outboxKey() { return `outbox:${requireUserId()}${keySuffix}`; }
 function readOutbox() {
   try { return JSON.parse(localStorage.getItem(outboxKey()) || "{}") || {}; } catch (e) { return {}; }
 }
@@ -542,10 +562,12 @@ async function fetchAllRows(table, columns, orderBy) {
   let from = 0;
   let all = [];
   while (true) {
-    let query = supabase.from(table).select(columns).range(from, from + pageSize - 1);
-    query = query.order(orderBy || "id"); // stable order so pages never overlap or skip rows
-    if (table === "questions") query = query.eq("is_active", true);
-    const { data, error } = await query;
+    const { data, error } = await scopedQuery(scope => {
+      let query = scope(supabase.from(table).select(columns)).range(from, from + pageSize - 1);
+      query = query.order(orderBy || "id"); // stable order so pages never overlap or skip rows
+      if (table === "questions") query = query.eq("is_active", true);
+      return query;
+    });
     // Throw rather than return a partial list: a truncated bank would otherwise be
     // saved to the offline cache and reused until the content next changes.
     if (error || !data) throw error || new Error(`failed to load ${table}`);
@@ -636,8 +658,12 @@ async function loadOfflineCache(key) {
 let contentVersionPromise = null;
 function fetchContentVersion() {
   if (!contentVersionPromise) {
-    contentVersionPromise = supabase.rpc("content_version")
-      .then(({ data, error }) => (error || !data ? null : data), () => null)
+    contentVersionPromise = supabase.rpc("content_version", { p_programme: PROGRAMME_ID })
+      .then(async ({ data, error }) => {
+        // Before schema_programmes.sql only the no-argument version exists.
+        if (error && IS_CCN) ({ data, error } = await supabase.rpc("content_version"));
+        return error || !data ? null : data;
+      }, () => null)
       .finally(() => { contentVersionPromise = null; });
   }
   return contentVersionPromise;
@@ -657,7 +683,9 @@ async function cachedFetch(key, versionKey, download) {
     const version = versions?.[versionKey] || null;
     if (version && hasCopy && cached.version === version) return cached.data;
     const fresh = await download();
-    if (!fresh.length) throw new Error("empty response");
+    // An empty list is only trusted for a programme still being set up;
+    // for Critical Care it means something went wrong, so keep the saved copy.
+    if (!fresh.length && (IS_CCN || hasCopy)) throw new Error("empty response");
     await saveOfflineCache(key, fresh, version);
     return fresh;
   })();
@@ -673,7 +701,7 @@ async function cachedFetch(key, versionKey, download) {
 }
 
 export async function fetchQuestionBank() {
-  return cachedFetch("question-bank", "questions", async () => {
+  return cachedFetch(`question-bank${keySuffix}`, "questions", async () => {
     const data = await fetchAllRows("questions", "id, topic, source, q, opts, ans_idx, exp, category, category_icon, is_legacy");
     // A malformed row (opts not exactly 4 options, or ans_idx out of range) used to
     // crash the whole quiz screen the moment it was drawn — and since progress
@@ -699,7 +727,7 @@ export async function fetchQuestionBank() {
 }
 
 export async function fetchStudyNotes() {
-  return cachedFetch("study-notes", "notes", async () => {
+  return cachedFetch(`study-notes${keySuffix}`, "notes", async () => {
     const data = await fetchAllRows("study_notes", "banner, bullets", "sort_order");
     return data.map(r => ({ banner: r.banner, bullets: r.bullets }));
   });
@@ -712,18 +740,18 @@ export async function fetchStudyNotes() {
 // the last subscription confirmed on this device (its expiry date still applies).
 export async function fetchSubscription() {
   const userId = requireUserId();
-  const cacheKey = `subscription:${userId}`;
+  const cacheKey = `subscription:${userId}${keySuffix}`;
   for (let attempt = 0; attempt < 2; attempt++) {
     let data = null, error = null;
     try {
-      ({ data, error } = await timeLimit(supabase
+      ({ data, error } = await timeLimit(scopedQuery(scope => scope(supabase
         .from("subscriptions")
         .select("plan, status, expires_at, starts_at")
         .eq("user_id", userId)
-        .eq("status", "active")
+        .eq("status", "active"))
         .order("expires_at", { ascending: false })
         .limit(1)
-        .maybeSingle(), LOAD_TIME_LIMIT_MS));
+        .maybeSingle()), LOAD_TIME_LIMIT_MS));
     } catch (e) { error = e; }
     // A slow connection already used up the time limit: use the saved copy now
     // rather than making the student wait through a second try.
