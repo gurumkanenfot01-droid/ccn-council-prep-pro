@@ -16,6 +16,7 @@ import TopicsScreen from "./screens/TopicsScreen.jsx";
 import LearningScreen from "./screens/LearningScreen.jsx";
 import WelcomeScreen, { welcomeSeen } from "./screens/WelcomeScreen.jsx";
 import ExamRoomScreen from "./screens/ExamRoomScreen.jsx";
+import CalculatorsScreen from "./screens/CalculatorsScreen.jsx";
 import LogoMark from "./ui/Logo.jsx";
 import SubscribeScreen from "./screens/SubscribeScreen.jsx";
 import PaywallGate from "./screens/PaywallGate.jsx";
@@ -393,6 +394,17 @@ function HomeScreen({ go, startQuiz }) {
           ? <FeatureCard icon={Award} title="Pre-Council" text={`${preCouncilCount} past questions`} grad="linear-gradient(145deg, #1479B8 0%, #0B3C5D 100%)" onClick={() => go("setup", { category: "Pre-Council" })} />
           : <FeatureCard icon={Award} title="Mock Papers" text="Full Paper 1 and Paper 2" grad="linear-gradient(145deg, #1479B8 0%, #0B3C5D 100%)" onClick={() => go("papers")} />}
         <FeatureCard icon={Stethoscope} title="OSCE & Viva" text="Procedures and instruments" grad="linear-gradient(145deg, #8E4BC2 0%, #5B2C83 100%)" onClick={() => go("osce")} />
+      </div>
+
+      {/* Clinical calculators (free) */}
+      <div onClick={() => go("calculators")} role="button" tabIndex={0} onKeyDown={e => { if (e.key === "Enter") go("calculators"); }} className="card-hover press"
+        style={{ display: "flex", alignItems: "center", gap: 14, padding: "14px 16px", borderRadius: 18, marginBottom: 22, cursor: "pointer", color: "#fff", background: "linear-gradient(135deg, #D9534F 0%, #E07B39 55%, #F0A030 100%)" }}>
+        <div style={{ width: 44, height: 44, borderRadius: 12, background: "rgba(255,255,255,0.22)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}><Calculator size={22} /></div>
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div style={{ fontSize: 16, fontWeight: 800 }}>Clinical Calculators</div>
+          <div style={{ fontSize: 12.5, opacity: 0.92, lineHeight: 1.35 }}>Fluids, burns (Parkland), drip rate, drug doses, infusions, GCS, ABG and more</div>
+        </div>
+        <ChevronRight size={20} />
       </div>
 
       {/* Practise */}
@@ -1652,6 +1664,7 @@ const NAV_MAIN = [
   { id: "setup", label: "Mock Exam", icon: ClipboardList },
   { id: "categories", label: "Categories", icon: Grid3x3 },
   { id: "learning", label: "Learning", icon: GraduationCap },
+  { id: "calculators", label: "Calculators", icon: Calculator },
   { id: "notes", label: "Study Notes", icon: BookOpen },
   { id: "performance", label: "Performance", icon: BarChart3 },
   { id: "papers", label: "Mock Papers", icon: Award },
@@ -1707,7 +1720,7 @@ export default function App() {
   // Links like ...app/#examroom or #subscribe open that page directly.
   const [view, setView] = useState(() => {
     const h = (window.location.hash || "").replace(/^#\/?/, "");
-    if (["examroom", "subscribe", "learning"].includes(h)) return h;
+    if (["examroom", "subscribe", "learning", "calculators"].includes(h)) return h;
     return welcomeSeen() ? "home" : "welcome";
   });
   const [viewParams, setViewParams] = useState({});
@@ -2169,6 +2182,7 @@ export default function App() {
                   </PaywallGate>
                 )}
                 {view === "topics" && <TopicsScreen />}
+                {view === "calculators" && <CalculatorsScreen />}
                 {view === "learning" && (
                   <PaywallGate title="Learning" description="Step-by-step lessons with key numbers, tables and self-tests are part of the subscription." go={go}>
                     <LearningScreen />
