@@ -167,7 +167,7 @@ export default function AdminOverviewScreen() {
               </div>
               <div style={{ textAlign: "right", flexShrink: 0 }}>
                 <div style={{ fontSize: 12.5, fontWeight: 700, color: t.emerald }}>{row.sub.plan === "1year" ? "1 Year" : "6 Months"}</div>
-                <div style={{ fontSize: 11.5, color: t.textFaint }}>Expires {new Date(row.sub.expires_at).toLocaleDateString()}</div>
+                <div style={{ fontSize: 11.5, color: t.textFaint }}>Expires {new Date(row.sub.expires_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}</div>
               </div>
             </Card>
           ))}
