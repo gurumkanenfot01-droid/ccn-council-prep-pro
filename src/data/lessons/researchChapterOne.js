@@ -45,8 +45,22 @@ export const RESEARCH_CH1_LESSON = {
     { type: "warn", text: "The handwritten notes word this step in a confusing way. Remember the simple rule: **rejecting the null means a real effect; accepting the null means any difference is probably due to chance (sampling error).**" },
     { type: "explain", line: "A research question is an interrogative statement about the research problem that can be answered with simple statistics; it breaks the problem into specifics, guides data collection and prevents collecting irrelevant data.", simple: "Questions that are simple and direct invite clear answers and show exactly what data are needed." },
 
+    { type: "h", text: "8 · Formulating and evaluating hypotheses" },
+    { type: "explain", line: "Definitions: a prediction or conjectural statement made in advance of data collection about what can be expected under given conditions (Asika, 1991); a statement of specific expectation derived from theory (Babbie, 1979); a conjectural, testable statement of the relationship between two variables (Obioma, 1977).", simple: "From all the definitions: a hypothesis is an **intelligent guess**, aimed at **solving a problem**, **testable** by statistics, showing a **relationship between two or more variables**." },
+    { type: "explain", line: "The problem statement identifies the phenomenon; the hypothesis predicts how the phenomena are related, linking independent and dependent variables. It must be clearly stated, relate two or more variables, be specific about direction and conditions, be testable and be value-free.", simple: "Example (directional): \"Students who read novels have a better command of English than those who do not.\" Example (null): \"There is no difference in examination performance between students taught by lecture and by discovery methods.\"" },
+    { type: "table", head: ["Criteria for evaluating a hypothesis (Obioma, 1987)", "Common deficiencies"], rows: [
+      ["Clearly shows the relationship between variables", "Unrelated to the conceptual framework, problem and objectives"],
+      ["Uses appropriate testing techniques", "Weakly stated"],
+      ["Is in operational terms", "Left out of the proposal"],
+      ["Is testable and verifiable; clearly worded", "Non-operational (cannot be measured)"],
+      ["Comprehensive enough to cover all sub-problems", ""],
+    ] },
+    { type: "explain", line: "Points to consider: collect enough quantitative data on each variable (an untestable hypothesis should be discarded) and use appropriate statistics: correlation (relationship between two variables), Student's t-test (difference between two means), chi-square (observed vs expected frequencies).", simple: "Quick guide:\n• **Is there a relationship?** → correlation.\n• **Are two group averages different?** → t-test.\n• **Do counts/categories differ from what is expected?** → chi-square.\nDescriptive studies may test hypotheses without statistics, but interpretation is then more subjective. Some studies combine hypotheses with research questions." },
+
     { type: "h", text: "Test yourself" },
     { type: "qa", items: [
+      ["State four criteria for evaluating a research hypothesis.", "Clearly shows the relationship between variables; uses appropriate testing techniques; stated in operational terms; testable and verifiable; clearly worded; covers all sub-problems."],
+      ["Which statistical tests are used for (a) relationship between two variables, (b) difference between two means, (c) observed vs expected frequencies?", "(a) Correlation, (b) Student's t-test, (c) chi-square test."],
       ["List the components of chapter one of a research project.", "Background of the study, statement of the problem, objectives (and research questions/hypotheses), significance of the study, scope and delimitation, operational definition of terms."],
       ["What should the background of a study contain?", "The antecedent of the problem: what observation or experience raised the researcher's interest, the seriousness of the problem with statistics, and how it fits existing knowledge and theory."],
       ["Differentiate a goal from an objective, with examples.", "A goal is a broad statement of the desired outcome (to identify factors affecting adherence to polio immunisation); objectives are specific, achievable actions to reach it (to determine parents' knowledge of polio; to identify cultural beliefs)."],
