@@ -54,6 +54,16 @@ import { SKIN_LESSON } from "./lessons/skinAnatomy.js";
 import { THYROID_LESSON } from "./lessons/thyroidDisease.js";
 import { RADIOLOGY_LESSON } from "./lessons/radiologyIcu.js";
 import { SNL_LESSON, DELEGATION_LESSON } from "./lessons/snlDelegation.js";
+import { THORACOTOMY_LESSON } from "./lessons/thoracotomyIcu.js";
+import { DELIRIUM_SUICIDE_LESSON } from "./lessons/psychiatryIcu.js";
+import { URO_TRAUMA_LESSON } from "./lessons/urologicalTrauma.js";
+import { BOWEL_LESSON } from "./lessons/bowelObstruction.js";
+import { HTN_SURGERY_LESSON } from "./lessons/htnSurgery.js";
+import { SURG_NUTRITION_LESSON } from "./lessons/surgicalNutrition.js";
+import { RENAL_TX_LESSON } from "./lessons/renalSurgeryTransplant.js";
+import { BARRIER_LESSON, CONFLICT_LESSON } from "./lessons/barrierConflict.js";
+import { ANTIMICROBIAL_SURG_LESSON } from "./lessons/antimicrobialSurgery.js";
+import { RESEARCH_ETHICS_REF_LESSON } from "./lessons/researchEthicsReferences.js";
 
 export const LEARNING_MODULES = [
   {
@@ -70,7 +80,7 @@ export const LEARNING_MODULES = [
     title: "Course Notes Explained",
     icon: "📒",
     description: "Your course notes (ventilation, chest injury, shock, liver, diabetes, thyroid, surgery, fractures, urology, radiology, pharmacology, paediatrics, nutrition, nursing process, management, ethics, research and more) explained line by line in simple words, with diagrams and exam questions.",
-    lessons: [IPPV_LESSON, WEANING_LESSON, CHEST_INJURY_LESSON, SHOCK_LECTURE_LESSON, ANAPHYLAXIS_LESSON, HEPATIC_LESSON, DIABETES_LESSON, THYROID_LESSON, POSTOP_LESSON, FRACTURE_TETANUS_LESSON, UROLOGY_LESSON, POISONING_LESSON, ICU_PHARM_LESSON, ANTIBIOTIC_LESSON, RADIOLOGY_LESSON, KIDNEY_LESSON, SKIN_LESSON, PAED_DRUGS_LESSON, SAM_LESSON, NUTRITION_LESSON, VITAMINS_LESSON, NURSING_PROCESS_LESSON, SNL_LESSON, DELEGATION_LESSON, EMOTIONS_LESSON, ETHICS_LEGAL_LESSON, RESEARCH_HYP_LIT_LESSON, RESEARCH_CH1_LESSON, ICT_LESSON],
+    lessons: [IPPV_LESSON, WEANING_LESSON, CHEST_INJURY_LESSON, THORACOTOMY_LESSON, SHOCK_LECTURE_LESSON, ANAPHYLAXIS_LESSON, HEPATIC_LESSON, DIABETES_LESSON, THYROID_LESSON, HTN_SURGERY_LESSON, POSTOP_LESSON, BOWEL_LESSON, SURG_NUTRITION_LESSON, FRACTURE_TETANUS_LESSON, UROLOGY_LESSON, URO_TRAUMA_LESSON, RENAL_TX_LESSON, POISONING_LESSON, DELIRIUM_SUICIDE_LESSON, ICU_PHARM_LESSON, ANTIBIOTIC_LESSON, ANTIMICROBIAL_SURG_LESSON, BARRIER_LESSON, RADIOLOGY_LESSON, KIDNEY_LESSON, SKIN_LESSON, PAED_DRUGS_LESSON, SAM_LESSON, NUTRITION_LESSON, VITAMINS_LESSON, NURSING_PROCESS_LESSON, SNL_LESSON, DELEGATION_LESSON, CONFLICT_LESSON, EMOTIONS_LESSON, ETHICS_LEGAL_LESSON, RESEARCH_HYP_LIT_LESSON, RESEARCH_CH1_LESSON, RESEARCH_ETHICS_REF_LESSON, ICT_LESSON],
   },
   {
     id: "respiratory",

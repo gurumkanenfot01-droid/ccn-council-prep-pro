@@ -1,8 +1,8 @@
 // Nursing process: care planning and implementation, explained from the lecture.
 export const NURSING_PROCESS_LESSON = {
   id: "nursing-process-planning-implementation-explained",
-  title: "Nursing process: planning and implementation explained",
-  summary: "Definition and questions of planning, prioritising with Maslow and ABCDE, SMART goals, independent/dependent/collaborative interventions, the Nigerian care-plan format with an ICU example, and the implementation phase.",
+  title: "Nursing process: planning, implementation and evaluation explained",
+  summary: "Definition and questions of planning, prioritising with Maslow and ABCDE, SMART goals, independent/dependent/collaborative interventions, the Nigerian care-plan format with an ICU example, the implementation phase and evaluation (goal met, partly met, not met).",
   minutes: 14,
   blocks: [
     { type: "p", text: "Each line from the lecture is followed by **what it means in simple words**, with an ICU example. Writing a correct care plan is examined in both written and practical exams." },
@@ -54,8 +54,21 @@ export const NURSING_PROCESS_LESSON = {
       "Be holistic; teach, support and comfort; keep care safe.",
     ] },
 
+    { type: "h", text: "6 · Evaluation phase" },
+    { type: "explain", line: "Evaluation is the process of determining the extent to which the nursing actions achieved the desired outcomes of the care plan. It is ongoing, part of every phase, and is a form of reassessment.", simple: "Without evaluation the nurse cannot know whether the care worked or how to improve it." },
+    { type: "explain", line: "Skills: observation, interviewing, record keeping and interpretation. Types: formative (short-term, during care, updating the plan as you go) and summative (final review of the whole plan against the objectives).", simple: "Formative evaluation is like checking a meal while cooking; summative is tasting the finished dish." },
+    { type: "table", head: ["Goal: \"patient will gain 2 kg within 4 weeks\"", "Result after 4 weeks"], rows: [
+      ["Gained 2 kg", "**Goal met**"],
+      ["Gained 1 kg", "**Goal partially met**"],
+      ["No gain or lost weight", "**Goal not met**"],
+    ] },
+    { type: "explain", line: "Reassessment changes or removes diagnoses, goals and actions, or alters priorities in light of new data; it finds errors in earlier phases and may lead to new diagnoses. This is why the nursing process is continuous.", simple: "Aims: reorder priorities and write new goals; check that adjusted goals are valid; spot goals that were met while the real problem remains; review partly met and unmet goals. Sign below each evaluation statement on the care plan." },
+    { type: "explain", line: "Advantages of the nursing process: individualised care, job satisfaction and professional pride, decisions based on facts rather than routine, and a scientific basis for nursing.", simple: "It makes care planned and personal rather than routine." },
+
     { type: "h", text: "Test yourself" },
     { type: "qa", items: [
+      ["Differentiate formative from summative evaluation.", "Formative evaluation judges care continuously as it is given and updates the plan; summative evaluation is the final review of the whole plan against the stated objectives."],
+      ["State four advantages of the nursing process.", "Individualised care, job satisfaction and professional pride, decisions based on factual data rather than routine, a scientific basis for nursing practice."],
       ["Define planning in the nursing process and state the four questions it answers.", "The phase in which the nurse, with the client, sets priorities and goals and selects evidence-based interventions to prevent, reduce or resolve identified problems; it answers what, how, when and who."],
       ["List the phases of planning.", "Prioritise problems/diagnoses, formulate goals/desired outcomes, select nursing interventions, write the nursing care plan."],
       ["What factors influence the assignment of priorities?", "The patient's health values and beliefs, the patient's priorities, and resources available to the nurse and patient; life-threatening problems (ABC, Maslow's physiological needs) come first."],
