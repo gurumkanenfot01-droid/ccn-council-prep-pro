@@ -1914,7 +1914,7 @@ export default function App() {
     const timer = setTimeout(() => {
       import("./screens/CalculatorsScreen.jsx").catch(() => {});
       import("./screens/LearningScreen.jsx").catch(() => {});
-      import("./data/learningLibrary.js").catch(() => {});
+      if (PROGRAMME.isCcn) import("./data/learningLibrary.js").catch(() => {});
     }, 8000);
     return () => clearTimeout(timer);
   }, [booted, !!session]);
@@ -2235,7 +2235,7 @@ export default function App() {
                   </button>
                   <LogoMark size={36} id="hdr-logo" />
                   <div>
-                    <div style={{ fontSize: 16, fontWeight: 800, color: t.text, lineHeight: 1.1, letterSpacing: -0.3 }}>{PROGRAMME.appName}</div>
+                    <div style={{ fontSize: PROGRAMME.appName.length > 14 ? 14 : 16, fontWeight: 800, color: t.text, lineHeight: 1.1, letterSpacing: -0.3, whiteSpace: "nowrap" }}>{PROGRAMME.appName}</div>
                     <div style={{ fontSize: 10, fontWeight: 700, color: t.emerald, letterSpacing: 1.6, marginTop: 2 }}>LEARNING SERVICES</div>
                   </div>
                 </div>

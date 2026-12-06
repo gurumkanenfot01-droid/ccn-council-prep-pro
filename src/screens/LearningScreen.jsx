@@ -1,7 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { GraduationCap, ChevronLeft, ChevronRight, CheckCircle2, Circle, Clock, Search, Lightbulb, AlertTriangle, ChevronDown, ClipboardList } from "lucide-react";
 import { Card, SectionHeader, EmptyState, useApp } from "../ui/kit.jsx";
-import { LEARNING_MODULES } from "../data/learning.js";
+import { LEARNING_MODULES as CCN_MODULES } from "../data/learning.js";
+import { ANAES_LEARNING_MODULES } from "../data/programmes/anaesLearning.js";
+import { PROGRAMME } from "../programmes.js";
+
+// Each programme's Learning content. Only Critical Care has the big note library.
+const LEARNING_MODULES = { ccn: CCN_MODULES, anaes: ANAES_LEARNING_MODULES }[PROGRAMME.id] || [];
 import { FIGURES } from "../data/learningFigures.jsx";
 
 // "Completed" ticks are kept on this device.
@@ -12,6 +17,7 @@ function writeDone(v) { try { window.localStorage.setItem(DONE_KEY, JSON.stringi
 // The bigger note library is loaded only when this screen opens.
 let libraryCache = null;
 function loadLibrary() {
+  if (!PROGRAMME.isCcn) return Promise.resolve([]);
   if (!libraryCache) libraryCache = import("../data/learningLibrary.js").then(m => m.LIBRARY_MODULES).catch(e => { libraryCache = null; throw e; });
   return libraryCache;
 }

@@ -80,7 +80,7 @@ export default function WelcomeScreen({ go }) {
       <Card style={{ padding: "16px 18px" }}>
         <div style={{ fontSize: 14, color: t.text, lineHeight: 1.65 }}>
           <div style={{ marginBottom: 8 }}><strong>Free trial:</strong> answer up to 200 questions free (Mixed Revision, Daily Challenge, Bookmarks and Wrong Answers) and read the Study Notes.</div>
-          <div style={{ marginBottom: 8 }}><strong>Subscription</strong> unlocks {PROGRAMME.isCcn ? "every category, Learning, Mock Papers, OSCE Prep, Viva / Instruments and new questions as they are added" : "every category, Mock Papers and new questions as they are added"}:</div>
+          <div style={{ marginBottom: 8 }}><strong>Subscription</strong> unlocks {PROGRAMME.features.osce ? "every category, Learning, Mock Papers, OSCE Prep, Viva / Instruments and new questions as they are added" : "every category, Mock Papers and new questions as they are added"}:</div>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap", margin: "4px 0 10px" }}>
             <div style={{ flex: "1 1 140px", border: `1px solid ${t.cardBorder}`, borderRadius: 12, padding: "10px 12px" }}>
               <div style={{ fontSize: 12, color: t.textMuted, fontWeight: 700 }}>6 months</div>
@@ -101,7 +101,7 @@ export default function WelcomeScreen({ go }) {
 
       <div style={{ fontSize: 16, fontWeight: 700, color: t.text, margin: "24px 0 10px" }}>A simple study plan</div>
       <Card style={{ padding: "16px 18px" }}>
-        {(PROGRAMME.isCcn ? PLAN : PLAN_NEW).map((p, i) => (
+        {(PROGRAMME.features.learning && PROGRAMME.features.osce ? PLAN : PLAN_NEW).map((p, i) => (
           <div key={i} style={{ display: "flex", gap: 10, marginBottom: i < PLAN.length - 1 ? 10 : 0 }}>
             <CheckCircle2 size={17} color={t.emerald} style={{ flexShrink: 0, marginTop: 3 }} />
             <div style={{ fontSize: 14, color: t.text, lineHeight: 1.6 }}><Bold text={p} /></div>
