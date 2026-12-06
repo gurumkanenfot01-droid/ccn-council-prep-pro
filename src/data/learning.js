@@ -22,6 +22,7 @@ import { ASTHMA_ICU_LESSON } from "./lessons/asthmaIcu.js";
 import { BLS_LESSON } from "./lessons/blsExplained.js";
 import { BURNS_LESSON } from "./lessons/burnsExplained.js";
 import { ABG_LESSON } from "./lessons/abgExplained.js";
+import { HAEM_LESSON, PAEDS_EMERG_LESSON, AKI_LESSON, MEDSURG_EMERG_LESSON } from "./lessons/gapLessons.js";
 import { SHOCK_LESSON } from "./lessons/shockExplained.js";
 import { SEPSIS_LESSON } from "./lessons/sepsisExplained.js";
 import { UNCONSCIOUS_LESSON } from "./lessons/unconsciousExplained.js";
@@ -72,8 +73,8 @@ export const LEARNING_MODULES = [
     featured: true,
     title: "Lectures Explained Line by Line",
     icon: "🧑‍🏫",
-    description: "BLS, shock, sepsis, the unconscious patient, burns, asthma and ABG: every line explained in simple words, with diagrams, nursing roles and exam questions. Start with the curriculum map.",
-    lessons: [CURRICULUM_LESSON, BLS_LESSON, SHOCK_LESSON, SEPSIS_LESSON, UNCONSCIOUS_LESSON, BURNS_LESSON, ASTHMA_ICU_LESSON, ABG_LESSON],
+    description: "BLS, shock, sepsis, unconscious patient, burns, asthma, ABG, AKI and dialysis, transfusion, sickle cell, DIC, paediatric and other emergencies: every line explained in simple words, with diagrams, nursing roles and exam questions. Start with the curriculum map.",
+    lessons: [CURRICULUM_LESSON, BLS_LESSON, SHOCK_LESSON, SEPSIS_LESSON, UNCONSCIOUS_LESSON, BURNS_LESSON, ASTHMA_ICU_LESSON, ABG_LESSON, AKI_LESSON, HAEM_LESSON, PAEDS_EMERG_LESSON, MEDSURG_EMERG_LESSON],
   },
   {
     id: "course-notes-explained",
