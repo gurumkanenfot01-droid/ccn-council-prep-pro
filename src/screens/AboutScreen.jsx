@@ -17,7 +17,7 @@ const CREDENTIALS = [
 ];
 const DEVELOPER_PLACE = "Kanke, Plateau State · Jos";
 const CONTACT_EMAIL = "gurumkanenfot01@gmail.com";
-const WHATSAPP = "2349031853995";
+const WHATSAPP = "2347073813109";
 
 // Same mark as the logo: graduation cap over a heartbeat line.
 function LogoMark({ size = 72 }) {

@@ -5,7 +5,7 @@ import { supabase } from "../lib/supabase.js";
 
 const CLASS_TEMPLATE = {
   title: "One-Week Private Preparation Class: new batch open",
-  body: "Critical Care, Perioperative, Anaesthesia and Nephrology Nursing. Daily timed mocks, full curriculum, council-style past questions, answers and explanations. Free Test Run! WhatsApp +234 903 185 3995 to join.",
+  body: "Critical Care, Perioperative, Anaesthesia and Nephrology Nursing. Daily timed mocks, full curriculum, council-style past questions, answers and explanations. Free Test Run! WhatsApp +234 707 381 3109 to join.",
 };
 
 const REFERRAL_TEMPLATE = {
