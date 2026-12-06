@@ -71,7 +71,9 @@ export default function AuthScreen({ t, signOutNotice }) {
       } else if (mode === "signup") {
         const { data, error } = await supabase.auth.signUp({
           email, password,
-          options: { data: { name: fullName.trim(), school: school.trim() } },
+          // Confirmation link returns to the site they signed up on (each
+          // programme has its own site; the address must be in Supabase's Redirect URLs).
+          options: { data: { name: fullName.trim(), school: school.trim() }, emailRedirectTo: window.location.origin },
         });
         if (error) throw error;
         // With email confirmation on, Supabase answers a sign-up for an existing
@@ -104,7 +106,7 @@ export default function AuthScreen({ t, signOutNotice }) {
     setNotice("");
     setBusy(true);
     try {
-      const { error } = await supabase.auth.resend({ type: "signup", email: unconfirmedEmail });
+      const { error } = await supabase.auth.resend({ type: "signup", email: unconfirmedEmail, options: { emailRedirectTo: window.location.origin } });
       if (error) throw error;
       setNotice("Confirmation email resent — check your inbox (and spam folder).");
     } catch (err) {
