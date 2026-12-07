@@ -2306,9 +2306,9 @@ export default function App() {
                 {view === "topics" && <TopicsScreen />}
                 {view === "calculators" && <CalculatorsScreen />}
                 {view === "learning" && (
-                  <PaywallGate title="Learning" description="Step-by-step lessons with key numbers, tables and self-tests are part of the subscription." go={go}>
-                    <LearningScreen />
-                  </PaywallGate>
+                  // Free-trial students can open the first lessons of every section;
+                  // LearningScreen locks the rest itself.
+                  <LearningScreen go={go} />
                 )}
                 {view === "admin-overview" && isAdmin && <AdminOverviewScreen />}
                 {view === "admin-review" && isAdmin && <AdminReviewScreen />}
