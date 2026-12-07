@@ -91,9 +91,9 @@ export default function SubscribeScreen() {
             <div style={{ fontSize: 13, fontWeight: 700, color: t.text }}>You're on the free preview</div>
           </div>
           <div style={{ fontSize: 12.5, color: t.textMuted, lineHeight: 1.5 }}>
-            {PROGRAMME.isCcn ? "Mixed Revision" : "Mixed · All Categories"}, Daily Challenge, Weak Topics review, the first 2 lessons in every Learning section, and your Bookmarks/Wrong Answers are free —
-            up to <strong>{freeTrialLimit} questions total</strong>. You have <strong>{freeTrialRemaining}</strong> left.
-            Subscribe to unlock everything else, with no limit.
+            Try any topic, Pre-Council questions, Mock Papers and the Daily Challenge free —
+            up to <strong>{freeTrialLimit} questions total</strong> — plus the first 2 lessons in every Learning section.
+            You have <strong>{freeTrialRemaining}</strong> questions left. Subscribe for unlimited questions, every lesson, OSCE and Viva.
           </div>
         </Card>
       )}
