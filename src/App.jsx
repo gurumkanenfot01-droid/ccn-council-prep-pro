@@ -665,7 +665,7 @@ function SetupScreen({ go, startQuiz, presetCategory }) {
       {onFreeTrial && (
         <Card style={{ padding: 14, marginBottom: 16, background: t.emeraldSoft, border: `1px solid ${t.emerald}` }}>
           <div style={{ fontSize: 13.5, fontWeight: 700, color: t.text }}>
-            Free trial: {FREE_CATEGORIES.join(", ")} is free ({freeTrialRemaining} questions left).
+            Free trial: {FREE_CATEGORIES.map(freeCategoryLabel).join(", ")} is free ({freeTrialRemaining} questions left).
           </div>
           <div style={{ fontSize: 12.5, color: t.textMuted, marginTop: 4 }}>
             Topics with a 🔒 need a subscription. The Daily Challenge is free too.
@@ -704,7 +704,7 @@ function SetupScreen({ go, startQuiz, presetCategory }) {
           <div className="f-mono" style={{ fontSize: 12, color: t.textFaint }}>{weakOnly ? weakIds.length : poolSize} available</div>
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: topicList.length > 1 ? 12 : 14 }}>
-          <Chip active={category === "All" && !weakOnly} onClick={() => { if (onFreeTrial) { go("subscribe"); return; } setCategory("All"); setWeakOnly(false); }}>{onFreeTrial ? "🔒 " : "📚 "}Mixed &middot; All Categories</Chip>
+          <Chip active={category === "All" && !weakOnly} onClick={() => { if (onFreeTrial && !isFreeCategory("All")) { go("subscribe"); return; } setCategory("All"); setWeakOnly(false); }}>{onFreeTrial && !isFreeCategory("All") ? "🔒 " : "📚 "}Mixed &middot; All Categories</Chip>
           {CATEGORY_LIST.map(c => {
             const locked = onFreeTrial && !isFreeCategory(c.name);
             return (
@@ -1768,7 +1768,11 @@ NAV_MORE.splice(0, NAV_MORE.length, ...NAV_MORE.filter(n => viewEnabled(n.id)));
 // Free-preview allowlist: categories/labels a non-subscriber can still quiz on.
 // "Weak Topics"/"Bookmarks"/"Wrong Answers"/"Retake" pull from a user's own prior
 // history, so they stay free regardless of what category that content came from.
-const FREE_CATEGORIES = ["Mixed Revision"];
+// Critical Care has a "Mixed Revision" category for the free trial. Other
+// programmes' banks are organised by course, so their free trial is the mixed
+// "All Categories" pool (still capped at FREE_TRIAL_LIMIT questions).
+const FREE_CATEGORIES = PROGRAMME.isCcn ? ["Mixed Revision"] : ["All"];
+const freeCategoryLabel = c => (c === "All" ? "Mixed · All Categories" : c);
 const FREE_QUIZ_LABELS = ["Daily Challenge", "Weak Topics", "Bookmarks", "Wrong Answers", "Retake"];
 // Lifetime cap on free-preview questions for brand-new (post-cutoff), unsubscribed
 // members — see startQuiz().
