@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { GraduationCap, ChevronLeft, ChevronRight, CheckCircle2, Circle, Clock, Search, Lightbulb, AlertTriangle, ChevronDown, ClipboardList } from "lucide-react";
+import { GraduationCap, ChevronLeft, ChevronRight, CheckCircle2, Circle, Clock, Search, Lock, Crown, Gift, Lightbulb, AlertTriangle, ChevronDown, ClipboardList } from "lucide-react";
 import { Card, SectionHeader, EmptyState, useApp } from "../ui/kit.jsx";
 import { LEARNING_MODULES as CCN_MODULES } from "../data/learning.js";
 import { ANAES_LEARNING_MODULES } from "../data/programmes/anaesLearning.js";
@@ -213,13 +213,18 @@ function BackButton({ onClick, label }) {
   );
 }
 
-function LessonRow({ lesson, done, onClick, subtitle }) {
+// Without a subscription, the first FREE_PER_MODULE lessons of every section
+// are open so students can try Learning before paying.
+const FREE_PER_MODULE = 2;
+
+function LessonRow({ lesson, done, onClick, subtitle, locked }) {
   const { t } = useApp();
   return (
     <Card hover onClick={onClick} style={{ padding: "14px 16px", marginBottom: 10, display: "flex", alignItems: "center", gap: 12 }}>
-      {done ? <CheckCircle2 size={20} color={t.emerald} style={{ flexShrink: 0 }} /> : <Circle size={20} color={t.textFaint} style={{ flexShrink: 0 }} />}
+      {locked ? <Lock size={18} color={t.textFaint} style={{ flexShrink: 0 }} /> : done ? <CheckCircle2 size={20} color={t.emerald} style={{ flexShrink: 0 }} /> : <Circle size={20} color={t.textFaint} style={{ flexShrink: 0 }} />}
       <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ fontSize: 14.5, fontWeight: 700, color: t.text }}>{lesson.title}</div>
+        <div style={{ fontSize: 14.5, fontWeight: 700, color: locked ? t.textMuted : t.text }}>{lesson.title}</div>
+        {locked === false && <span style={{ display: "inline-block", marginTop: 4, fontSize: 10.5, fontWeight: 800, letterSpacing: 0.4, color: t.emerald, background: t.emeraldSoft, borderRadius: 5, padding: "2px 6px" }}>FREE</span>}
         <div style={{ fontSize: 12.5, color: t.textFaint, marginTop: 2, lineHeight: 1.45 }}>{subtitle || lesson.summary}</div>
       </div>
       {lesson.minutes ? <div style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 12, color: t.textFaint, flexShrink: 0 }}><Clock size={13} />{lesson.minutes} min</div> : null}
@@ -228,8 +233,11 @@ function LessonRow({ lesson, done, onClick, subtitle }) {
   );
 }
 
-export default function LearningScreen() {
-  const { t } = useApp();
+export default function LearningScreen({ go }) {
+  const { t, hasGrandfatheredAccess, isAdmin } = useApp();
+  const fullAccess = !!(isAdmin || hasGrandfatheredAccess);
+  // locked === undefined for subscribers (no badges), true/false on the free trial.
+  const lockState = (m, l) => (fullAccess ? undefined : m.lessons.indexOf(l) >= FREE_PER_MODULE);
   const [done, setDone] = useState(readDone);
   const [moduleId, setModuleId] = useState(null);
   const [lessonId, setLessonId] = useState(null);
@@ -275,12 +283,29 @@ export default function LearningScreen() {
           </div>
           <div className="f-serif" style={{ fontSize: 22, fontWeight: 700, color: t.text, lineHeight: 1.3, marginBottom: 6 }}>{lesson.title}</div>
           {lesson.summary && <div style={{ fontSize: 14, color: t.textMuted, lineHeight: 1.55, marginBottom: 18 }}>{lesson.summary}</div>}
+          {lockState(mod, lesson) ? (
+            <>
+              <div style={{ position: "relative", maxHeight: 260, overflow: "hidden" }}>
+                {lesson.blocks.slice(0, 3).map((b, k) => <Block key={k} b={b} />)}
+                <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 140, background: `linear-gradient(to bottom, transparent, ${t.card})` }} />
+              </div>
+              <div style={{ textAlign: "center", padding: "18px 8px 4px" }}>
+                <div style={{ width: 48, height: 48, borderRadius: 14, background: t.navy, display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 12px" }}><Lock size={22} color="#fff" /></div>
+                <div style={{ fontSize: 16, fontWeight: 800, color: t.text, marginBottom: 6 }}>Unlock the rest of this lesson</div>
+                <div style={{ fontSize: 13.5, color: t.textMuted, lineHeight: 1.5, marginBottom: 16 }}>The first {FREE_PER_MODULE} lessons in every section are free. Subscribe to open all {index.length} lessons, with tables, diagrams and exam questions.</div>
+                <button onClick={() => go && go("subscribe")} className="press" style={{ display: "inline-flex", alignItems: "center", gap: 8, background: t.navy, color: "#fff", border: "none", borderRadius: 12, padding: "12px 22px", fontSize: 14.5, fontWeight: 700, cursor: "pointer" }}>
+                  <Crown size={16} /> Unlock all lessons
+                </button>
+              </div>
+            </>
+          ) : (<>
           {lesson.blocks.map((b, k) => <Block key={k} b={b} />)}
           <button onClick={() => toggleDone(lesson.id)} className="press"
             style={{ width: "100%", marginTop: 10, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, padding: "12px 14px", borderRadius: 12, cursor: "pointer", fontSize: 14, fontWeight: 700,
               border: `1px solid ${isDone ? t.emerald : t.cardBorder}`, background: isDone ? t.emeraldSoft : t.bgAlt, color: isDone ? t.emerald : t.text }}>
             {isDone ? <CheckCircle2 size={17} /> : <Circle size={17} />} {isDone ? "Completed" : "Mark as completed"}
           </button>
+          </>)}
         </Card>
         <div style={{ display: "flex", gap: 10, marginTop: 14, flexWrap: "wrap" }}>
           {prev && <Card hover onClick={() => setLessonId(prev.id)} style={{ flex: "1 1 200px", padding: "12px 14px", minWidth: 0 }}>
@@ -308,7 +333,10 @@ export default function LearningScreen() {
         </div>
         <div style={{ fontSize: 13.5, color: t.textMuted, marginBottom: 6 }}>{mod.description}</div>
         <div style={{ fontSize: 12.5, color: t.textFaint, marginBottom: 16 }}>{n} of {mod.lessons.length} lessons completed</div>
-        {mod.lessons.map(l => <LessonRow key={l.id} lesson={l} done={done[l.id]} onClick={() => setLessonId(l.id)} />)}
+        {!fullAccess && mod.lessons.length > FREE_PER_MODULE && (
+          <div style={{ fontSize: 12.5, color: t.textMuted, marginBottom: 12 }}>🎁 The first {FREE_PER_MODULE} lessons are free. 🔒 lessons open with a subscription.</div>
+        )}
+        {mod.lessons.map(l => <LessonRow key={l.id} lesson={l} done={done[l.id]} locked={lockState(mod, l)} onClick={() => setLessonId(l.id)} />)}
       </div>
     );
   }
@@ -330,6 +358,16 @@ export default function LearningScreen() {
         <div style={{ fontSize: 12, color: t.textFaint, marginTop: 6 }}>{completed} of {total} lessons completed</div>
       </Card>
 
+      {!fullAccess && (
+        <Card style={{ padding: "14px 16px", marginBottom: 16, background: t.emeraldSoft, border: `1px solid ${t.emerald}` }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <Gift size={20} color={t.emerald} style={{ flexShrink: 0 }} />
+            <div style={{ flex: 1, fontSize: 13.5, color: t.text, lineHeight: 1.45 }}><strong>Try Learning free:</strong> the first {FREE_PER_MODULE} lessons in every section are open. Subscribe to unlock all {total} lessons.</div>
+          </div>
+          <button onClick={() => go && go("subscribe")} className="press" style={{ marginTop: 10, background: t.navy, color: "#fff", border: "none", borderRadius: 10, padding: "9px 14px", fontSize: 13, fontWeight: 700, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 6 }}><Crown size={14} /> See plans</button>
+        </Card>
+      )}
+
       <div style={{ position: "relative", marginBottom: 16 }}>
         <Search size={16} color={t.textFaint} style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)" }} />
         <input id="learning-search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Search lessons"
@@ -337,7 +375,7 @@ export default function LearningScreen() {
       </div>
 
       {q.length >= 2 ? (
-        results.length ? results.map(({ m, l }) => <LessonRow key={l.id} lesson={l} done={done[l.id]} onClick={() => open(m, l)} subtitle={`${m.icon} ${m.title}`} />)
+        results.length ? results.map(({ m, l }) => <LessonRow key={l.id} lesson={l} done={done[l.id]} locked={lockState(m, l)} onClick={() => open(m, l)} subtitle={`${m.icon} ${m.title}`} />)
           : <EmptyState icon={Search} text="No lessons match your search" />
       ) : (
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(230px, 1fr))", gap: 14 }}>
@@ -349,7 +387,7 @@ export default function LearningScreen() {
                 <div style={{ fontSize: 28, marginBottom: 8 }}>{m.icon}</div>
                 <div style={{ fontSize: 15.5, fontWeight: 700, color: t.text, marginBottom: 4 }}>{m.title}</div>
                 <div style={{ fontSize: 12.5, color: t.textMuted, lineHeight: 1.45, marginBottom: 10 }}>{m.description}</div>
-                <div style={{ fontSize: 12, color: t.textFaint }}>{m.lessons.length} lesson{m.lessons.length === 1 ? "" : "s"} · {n} done</div>
+                <div style={{ fontSize: 12, color: t.textFaint }}>{m.lessons.length} lesson{m.lessons.length === 1 ? "" : "s"} · {fullAccess ? `${n} done` : `${Math.min(FREE_PER_MODULE, m.lessons.length)} free`}</div>
               </Card>
             );
           })}
