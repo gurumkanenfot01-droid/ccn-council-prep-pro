@@ -2,6 +2,7 @@
 // programme's courses, plus the explained lessons already in the app that are
 // also on the anaesthesia syllabus, grouped by the NAP course they support.
 // Course codes and titles match the Anaesthesia Exam Room papers.
+import { ANAES_COURSE_LESSONS } from "./anaesLessons.js";
 import { BLS_LESSON } from "../lessons/blsExplained.js";
 import { SHOCK_LESSON } from "../lessons/shockExplained.js";
 import { SEPSIS_LESSON } from "../lessons/sepsisExplained.js";
@@ -54,28 +55,28 @@ export const ANAES_CURRICULUM_LESSON = {
 
     { type: "h", text: "Foundation courses (NAP 410–414)" },
     { type: "table", head: ["Course", "Main content", "Study it in"], rows: [
-      ["NAP 410 Applied Anatomy & Physiology I", "Body systems relevant to anaesthesia: airway, lungs, heart and circulation, nerves", "Categories: NAP 410; Learning: kidney, skin"],
-      ["NAP 411 Fundamentals of Nursing Anaesthesia ★", "The nurse anaesthetist's role and regulation, pre-anaesthetic assessment, theatre safety, monitoring, records", "Categories: NAP 411"],
-      ["NAP 412 Applied Physics, Chemistry & Radiology", "Gas laws, pressure and flow, gases and cylinders, theatre fire and electrical safety; X-rays, contrast media and imaging", "Categories: NAP 412; Learning: radiology"],
-      ["NAP 413 Applied Pharmacology I", "Principles of pharmacology, drug actions, routes and calculations", "Categories: NAP 413; Learning: pharmacology; Calculators: doses, infusions"],
-      ["NAP 414 Nursing Anaesthesia Practice ★", "Anaesthetic machine checks, airway equipment, induction, maintenance, recovery and handover", "Categories: NAP 414"],
+      ["NAP 410 Applied Anatomy & Physiology I", "Body systems relevant to anaesthesia: airway, lungs, heart and circulation, nerves", "Learning: NAP 410 lesson; Categories: NAP 410; Learning: kidney, skin"],
+      ["NAP 411 Fundamentals of Nursing Anaesthesia ★", "The nurse anaesthetist's role and regulation, pre-anaesthetic assessment, theatre safety, monitoring, records", "Learning: NAP 411 lesson; Categories: NAP 411"],
+      ["NAP 412 Applied Physics, Chemistry & Radiology", "Gas laws, pressure and flow, gases and cylinders, theatre fire and electrical safety; X-rays, contrast media and imaging", "Learning: NAP 412 lesson; Categories: NAP 412; Learning: radiology"],
+      ["NAP 413 Applied Pharmacology I", "Principles of pharmacology, drug actions, routes and calculations", "Learning: NAP 413 lesson; Categories: NAP 413; Learning: pharmacology; Calculators: doses, infusions"],
+      ["NAP 414 Nursing Anaesthesia Practice ★", "Anaesthetic machine checks, airway equipment, induction, maintenance, recovery and handover", "Learning: NAP 414 lesson; Categories: NAP 414"],
     ] },
 
     { type: "h", text: "Clinical courses (NAP 421–425)" },
     { type: "table", head: ["Course", "Main content", "Study it in"], rows: [
-      ["NAP 421 Applied Pharmacology II", "Induction agents, inhalational agents, opioids, muscle relaxants and reversal, local anaesthetics", "Categories: NAP 421; Learning: ICU pharmacology"],
-      ["NAP 422 Chemical Pathology & Haematology", "Electrolytes, acid–base, blood tests, blood groups and transfusion, clotting", "Categories: NAP 422; Learning: ABG, transfusion/DIC; Calculators: ABG"],
-      ["NAP 423 General Anaesthesia I ★", "Stages of anaesthesia, airway management, induction and maintenance, complications", "Categories: NAP 423"],
+      ["NAP 421 Applied Pharmacology II", "Induction agents, inhalational agents, opioids, muscle relaxants and reversal, local anaesthetics", "Learning: NAP 421 lesson; Categories: NAP 421; Learning: ICU pharmacology"],
+      ["NAP 422 Chemical Pathology & Haematology", "Electrolytes, acid–base, blood tests, blood groups and transfusion, clotting", "Learning: NAP 422 lesson; Categories: NAP 422; Learning: ABG, transfusion/DIC; Calculators: ABG"],
+      ["NAP 423 General Anaesthesia I ★", "Stages of anaesthesia, airway management, induction and maintenance, complications", "Learning: NAP 423 lesson; Categories: NAP 423"],
       ["NAP 424 Resuscitation & Intensive Care ★", "BLS/ALS, shock, sepsis, anaphylaxis, ventilation, fluids, ICU care", "Categories: NAP 424; Learning: Resuscitation & ICU lessons; Calculators"],
-      ["NAP 425 Anaesthesia for Special Surgery I ★", "Emergency, obstetric and paediatric anaesthesia, with the medical conditions these patients bring", "Categories: NAP 425; Learning: Surgery lessons"],
+      ["NAP 425 Anaesthesia for Special Surgery I ★", "Emergency, obstetric and paediatric anaesthesia, with the medical conditions these patients bring", "Learning: NAP 425 lesson; Categories: NAP 425; Learning: Surgery lessons"],
     ] },
 
     { type: "h", text: "Advanced courses (NAP 430–433)" },
     { type: "table", head: ["Course", "Main content", "Study it in"], rows: [
-      ["NAP 430 Applied Anatomy & Physiology II", "Further systems: kidney, liver, endocrine, nervous system", "Categories: NAP 430; Learning: kidney, liver, thyroid, diabetes"],
-      ["NAP 431 Applied Pharmacology III", "Drugs in special situations, interactions, emergency drugs", "Categories: NAP 431; Learning: pharmacology"],
-      ["NAP 432 General Anaesthesia II ★", "Difficult airway, regional anaesthesia, high-risk patients, critical incidents", "Categories: NAP 432"],
-      ["NAP 433 Anaesthesia for Special Surgery II ★", "Anaesthesia for maxillofacial and dental, ENT (shared airway), neurosurgery and head injury, and other specialties", "Categories: NAP 433; Learning: Surgery lessons"],
+      ["NAP 430 Applied Anatomy & Physiology II", "Further systems: kidney, liver, endocrine, nervous system", "Learning: NAP 430 lesson; Categories: NAP 430; Learning: kidney, liver, thyroid, diabetes"],
+      ["NAP 431 Applied Pharmacology III", "Drugs in special situations, interactions, emergency drugs", "Learning: NAP 431 lesson; Categories: NAP 431; Learning: pharmacology"],
+      ["NAP 432 General Anaesthesia II ★", "Difficult airway, regional anaesthesia, high-risk patients, critical incidents", "Learning: NAP 432 lesson; Categories: NAP 432"],
+      ["NAP 433 Anaesthesia for Special Surgery II ★", "Anaesthesia for maxillofacial and dental, ENT (shared airway), neurosurgery and head injury, and other specialties", "Learning: NAP 433 lesson; Categories: NAP 433; Learning: Surgery lessons"],
     ] },
 
     { type: "h", text: "General courses" },
@@ -103,6 +104,14 @@ export const ANAES_LEARNING_MODULES = [
     icon: "💉",
     description: "Start here: every course in your programme and where to practise it.",
     lessons: [ANAES_CURRICULUM_LESSON],
+  },
+  {
+    id: "anaes-courses-explained",
+    featured: true,
+    title: "Anaesthesia Courses Explained",
+    icon: "🧑‍🏫",
+    description: "One lesson for each NAP course: anatomy, fundamentals, physics, pharmacology, practice, chemical pathology, general anaesthesia I and II, and special surgery — every point in simple words with exam questions.",
+    lessons: ANAES_COURSE_LESSONS,
   },
   {
     id: "anaes-resus-icu",
