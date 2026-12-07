@@ -14,8 +14,8 @@ const NEW_FEATURES = { learning: false, osce: false, viva: false, examRoom: fals
 export const PROGRAMMES = {
   ccn: { name: "Critical Care Nursing", short: "CCN", icon: "🫀", features: CCN_FEATURES },
   // Anaesthesia shares the airway, resuscitation and ICU content of OSCE, Viva and ICU Topics with Critical Care
-  // (NAP 414, 423, 424). Study Notes come from the database and switch on once its notes are added.
-  anaes: { name: "Anaesthesia Nursing", short: "Anaesthesia", icon: "💉", features: { ...CCN_FEATURES, studyNotes: false } },
+  // (NAP 414, 423, 424). Its Study Notes come from supabase/seed_anaes_study_notes.sql.
+  anaes: { name: "Anaesthesia Nursing", short: "Anaesthesia", icon: "💉", features: CCN_FEATURES },
   periop: { name: "Perioperative Nursing", short: "Periop", icon: "🏥", features: { ...NEW_FEATURES, examRoom: true } },
   neph: { name: "Nephrology Nursing", short: "Nephrology", icon: "🩺", features: { ...NEW_FEATURES, examRoom: true } },
   onc: { name: "Oncology Nursing", short: "Oncology", icon: "🎗️", features: NEW_FEATURES },
