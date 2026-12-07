@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
-import { Mail, Lock, GraduationCap, ArrowRight } from "lucide-react";
+import { Mail, Lock, GraduationCap, ArrowRight, User } from "lucide-react";
+import SchoolPicker from "../ui/SchoolPicker.jsx";
+import { PROGRAMME } from "../programmes.js";
 import { Card, Button, Field } from "../ui/kit.jsx";
 import { supabase } from "../lib/supabase.js";
 
@@ -20,6 +22,10 @@ export default function AuthScreen({ t, signOutNotice }) {
   // student only types their password.
   const [rawEmail, setEmail] = useState(() => { try { return localStorage.getItem("last-login-email") || ""; } catch (e) { return ""; } });
   const [password, setPassword] = useState("");
+  // Name and school are asked at sign-up and saved with the account, so they
+  // reach the profile even when the student confirms by email on another phone.
+  const [fullName, setFullName] = useState("");
+  const [school, setSchool] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   // Explains a sign-out the student didn't ask for (wrong clock, session lost).
@@ -48,6 +54,8 @@ export default function AuthScreen({ t, signOutNotice }) {
     const email = rawEmail.trim().toLowerCase();
     setError("");
     setNotice("");
+    if (mode === "signup" && !fullName.trim()) { setError("Please enter your full name."); return; }
+    if (mode === "signup" && !school.trim()) { setError("Please tap your school, or choose \"My school isn't listed\" and type it."); return; }
     setBusy(true);
     try {
       try { localStorage.setItem("last-login-email", email); } catch (e) { /* storage blocked */ }
@@ -61,7 +69,12 @@ export default function AuthScreen({ t, signOutNotice }) {
           throw error;
         }
       } else if (mode === "signup") {
-        const { data, error } = await supabase.auth.signUp({ email, password });
+        const { data, error } = await supabase.auth.signUp({
+          email, password,
+          // Confirmation link returns to the site they signed up on (each
+          // programme has its own site; the address must be in Supabase's Redirect URLs).
+          options: { data: { name: fullName.trim(), school: school.trim() }, emailRedirectTo: window.location.origin },
+        });
         if (error) throw error;
         // With email confirmation on, Supabase answers a sign-up for an existing
         // email with a fake success (no identities) instead of an error.
@@ -93,7 +106,7 @@ export default function AuthScreen({ t, signOutNotice }) {
     setNotice("");
     setBusy(true);
     try {
-      const { error } = await supabase.auth.resend({ type: "signup", email: unconfirmedEmail });
+      const { error } = await supabase.auth.resend({ type: "signup", email: unconfirmedEmail, options: { emailRedirectTo: window.location.origin } });
       if (error) throw error;
       setNotice("Confirmation email resent — check your inbox (and spam folder).");
     } catch (err) {
@@ -110,8 +123,8 @@ export default function AuthScreen({ t, signOutNotice }) {
           <div style={{ width: 52, height: 52, borderRadius: 16, background: t.navy, display: "flex", alignItems: "center", justifyContent: "center" }}>
             <GraduationCap size={26} color="#fff" />
           </div>
-          <div className="f-serif" style={{ fontSize: 19, fontWeight: 700, color: t.text }}>CCN Council Prep</div>
-          <div style={{ fontSize: 12.5, color: t.textMuted }}>Critical Care Nursing</div>
+          <div className="f-serif" style={{ fontSize: 19, fontWeight: 700, color: t.text }}>{PROGRAMME.fullName.replace(" Pro", "")}</div>
+          <div style={{ fontSize: 12.5, color: t.textMuted }}>{PROGRAMME.name}</div>
         </div>
 
         {inAppBrowser && (
@@ -139,11 +152,13 @@ export default function AuthScreen({ t, signOutNotice }) {
           </div>
 
           <form onSubmit={submit} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+            {mode === "signup" && <Field label="Full name" icon={User} value={fullName} onChange={v => { setFullName(v); setError(""); }} autoComplete="name" />}
             <Field label="Email" icon={Mail} value={rawEmail} onChange={setEmail} type="email" autoComplete="username" />
             {mode !== "forgot" && (
               <Field label="Password" icon={Lock} value={password} onChange={setPassword} type="password"
                 autoComplete={mode === "signup" ? "new-password" : "current-password"} />
             )}
+            {mode === "signup" && <SchoolPicker value={school} onChange={v => { setSchool(v); setError(""); }} />}
 
             {error && <div style={{ fontSize: 13, color: t.red, fontWeight: 600 }}>{error}</div>}
             {notice && <div style={{ fontSize: 13, color: t.emerald, fontWeight: 600 }}>{notice}</div>}
@@ -191,7 +206,7 @@ export function LegalFooter({ t }) {
   const links = [["pricing", "Pricing"], ["terms", "Terms"], ["refund-policy", "Refund Policy"], ["privacy-policy", "Privacy"], ["contact", "Contact"]];
   return (
     <div style={{ textAlign: "center", marginTop: 18, fontSize: 12, color: t.textFaint, lineHeight: 1.6 }}>
-      <div>Online exam preparation for the Critical Care Nursing Council examination. Free preview; full access from ₦4,000 (6 months) or ₦8,000 (1 year), one-time payment via Paystack.</div>
+      <div>Online exam preparation for the {PROGRAMME.name} Council examination. Free preview; full access from ₦4,000 (6 months) or ₦8,000 (1 year), one-time payment via Paystack.</div>
       <div style={{ marginTop: 8, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "4px 12px" }}>
         {links.map(([href, label]) => (
           <a key={href} href={`/legal/${href}.html`} style={{ color: t.navy, fontWeight: 600, textDecoration: "none" }}>{label}</a>

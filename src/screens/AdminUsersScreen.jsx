@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { User, Search, Mail, ShieldCheck, Ban, RotateCcw, Trash2, Crown, XCircle, KeyRound } from "lucide-react";
 import { Card, SectionHeader, EmptyState, Button, useApp } from "../ui/kit.jsx";
+import { PROGRAMME_ID } from "../programmes.js";
 import { supabase } from "../lib/supabase.js";
+import { scopedQuery } from "../lib/dataStore.js";
 
 export default function AdminUsersScreen() {
   const { t, userId: myId } = useApp();
@@ -20,11 +22,11 @@ export default function AdminUsersScreen() {
       .select("id, name, email, role, disabled")
       .order("name");
     if (!error && data) setRows(data);
-    const { data: subRows } = await supabase
+    const { data: subRows } = await scopedQuery(scope => scope(supabase
       .from("subscriptions")
-      .select("user_id, expires_at")
+      .select("user_id, expires_at"))
       .eq("status", "active")
-      .gt("expires_at", new Date().toISOString());
+      .gt("expires_at", new Date().toISOString()));
     const latest = {};
     for (const s of subRows || []) {
       if (!latest[s.user_id] || s.expires_at > latest[s.user_id]) latest[s.user_id] = s.expires_at;
@@ -86,7 +88,7 @@ export default function AdminUsersScreen() {
     const extra = subs[row.id] ? ` It will be added on top of their current access (until ${new Date(subs[row.id]).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}).` : "";
     if (!confirm(`Grant ${label} of paid access to ${who}?${extra}`)) return;
     setBusyId(row.id);
-    const { data, error } = await supabase.rpc("admin_grant_subscription", { p_user_id: row.id, p_plan: plan });
+    const { data, error } = await supabase.rpc("admin_grant_subscription", { p_user_id: row.id, p_plan: plan, ...(PROGRAMME_ID !== "ccn" ? { p_programme: PROGRAMME_ID } : {}) });
     setBusyId(null);
     flash(error ? `Failed to grant subscription: ${error.message}` : `${who} now has paid access until ${new Date(data).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}`);
     if (!error) load();
@@ -96,7 +98,7 @@ export default function AdminUsersScreen() {
     const who = row.name || row.email;
     if (!confirm(`Remove paid access for ${who}? They will lose access to subscriber content immediately.`)) return;
     setBusyId(row.id);
-    const { error } = await supabase.rpc("admin_revoke_subscription", { p_user_id: row.id });
+    const { error } = await supabase.rpc("admin_revoke_subscription", { p_user_id: row.id, ...(PROGRAMME_ID !== "ccn" ? { p_programme: PROGRAMME_ID } : {}) });
     setBusyId(null);
     flash(error ? `Failed to revoke subscription: ${error.message}` : `Paid access removed for ${who}`);
     if (!error) load();

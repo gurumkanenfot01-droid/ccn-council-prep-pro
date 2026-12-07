@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ClipboardCheck, Copy, Check, ExternalLink, Crown, Lock, Unlock, UserRound, ArrowRight, RefreshCw } from "lucide-react";
 import { Card, SectionHeader, useApp } from "../ui/kit.jsx";
+import { PROGRAMME_ID } from "../programmes.js";
 import { supabase } from "../lib/supabase.js";
 
 // The separate Exam Room website (timed, supervised mock exams). Students sign
@@ -29,7 +30,7 @@ export default function ExamRoomScreen({ go }) {
   const { t, profile, isSubscribed } = useApp();
   const [reg, setReg] = useState(undefined); // undefined = loading, null = not registered
   const [loadError, setLoadError] = useState("");
-  const [programme, setProgramme] = useState("ccn");
+  const [programme, setProgramme] = useState(() => (PROGRAMMES.some(p => p.id === PROGRAMME_ID) ? PROGRAMME_ID : "ccn"));
   const [name, setName] = useState(profile?.name || "");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");

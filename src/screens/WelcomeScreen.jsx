@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Compass, ClipboardList, Grid3x3, GraduationCap, BookOpen, BarChart3, Award, Layers, Stethoscope, Microscope, XCircle, Sparkles, Crown, Calculator, LifeBuoy, CheckCircle2, ArrowRight } from "lucide-react";
 import { Card, SectionHeader, useApp } from "../ui/kit.jsx";
+import { PROGRAMME, viewEnabled } from "../programmes.js";
 
 // Shown once to new students (and always available from the menu as "Getting Started").
 export const WELCOME_KEY = "welcome-seen";
@@ -30,6 +31,15 @@ const PLAN = [
   "**Last 2 weeks:** Quick Revision lessons, Study Notes, Flashcards, and OSCE / Viva practice.",
 ];
 
+// Programmes without lessons or OSCE content yet get a plan built on questions only.
+const PLAN_NEW = [
+  "**Week 1–2:** take one Mock Exam in Mixed Revision to see where you stand, then open Performance to find your weakest topics.",
+  "**Every day:** answer questions on your weakest category and read every explanation.",
+  "**Every day:** do the Daily Challenge and clear your Wrong Answers list.",
+  "**Every weekend:** sit a full Mock Paper under exam time and review every explanation.",
+  "**Last 2 weeks:** Flashcards, Wrong Answers and one Mock Paper every few days.",
+];
+
 function Bold({ text }) {
   return String(text).split(/\*\*(.+?)\*\*/g).map((p, i) => (i % 2 ? <strong key={i}>{p}</strong> : p));
 }
@@ -44,16 +54,16 @@ export default function WelcomeScreen({ go }) {
       <SectionHeader icon={Compass} title="Getting Started" />
 
       <Card style={{ padding: "22px 20px", marginBottom: 16, background: t.navySoft, border: `1px solid ${t.navy}22` }}>
-        <div className="f-serif" style={{ fontSize: 21, fontWeight: 700, color: t.navy, marginBottom: 8 }}>Welcome to CCN Council Prep 👋</div>
+        <div className="f-serif" style={{ fontSize: 21, fontWeight: 700, color: t.navy, marginBottom: 8 }}>Welcome to {PROGRAMME.fullName.replace(" Pro", "")} 👋</div>
         <div style={{ fontSize: 14.5, color: t.text, lineHeight: 1.65 }}>
-          This app helps Critical Care Nursing students prepare for the council exam, the school exams, OSCE and viva.
+          This app helps {PROGRAMME.name} students prepare for the council exam and school exams.
           You get a large bank of exam-style questions with explanations, full lessons on every topic, mock papers and practical guides, all in one place on your phone.
         </div>
       </Card>
 
       <div style={{ fontSize: 16, fontWeight: 700, color: t.text, margin: "20px 0 10px" }}>What you will find</div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: 10 }}>
-        {SECTIONS.map(s => (
+        {SECTIONS.filter(x => viewEnabled(x.id)).map(s => (
           <Card key={s.id} hover onClick={() => open(s.id)} style={{ padding: "14px 16px", display: "flex", gap: 12, alignItems: "flex-start" }}>
             <div style={{ width: 36, height: 36, borderRadius: 11, background: t.navySoft, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
               <s.icon size={18} color={t.navy} />
@@ -70,7 +80,7 @@ export default function WelcomeScreen({ go }) {
       <Card style={{ padding: "16px 18px" }}>
         <div style={{ fontSize: 14, color: t.text, lineHeight: 1.65 }}>
           <div style={{ marginBottom: 8 }}><strong>Free trial:</strong> answer up to 200 questions free (Mixed Revision, Daily Challenge, Bookmarks and Wrong Answers) and read the Study Notes.</div>
-          <div style={{ marginBottom: 8 }}><strong>Subscription</strong> unlocks every category, Learning, Mock Papers, OSCE Prep, Viva / Instruments and new questions as they are added:</div>
+          <div style={{ marginBottom: 8 }}><strong>Subscription</strong> unlocks {PROGRAMME.features.osce ? "every category, Learning, Mock Papers, OSCE Prep, Viva / Instruments and new questions as they are added" : "every category, Mock Papers and new questions as they are added"}:</div>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap", margin: "4px 0 10px" }}>
             <div style={{ flex: "1 1 140px", border: `1px solid ${t.cardBorder}`, borderRadius: 12, padding: "10px 12px" }}>
               <div style={{ fontSize: 12, color: t.textMuted, fontWeight: 700 }}>6 months</div>
@@ -91,7 +101,7 @@ export default function WelcomeScreen({ go }) {
 
       <div style={{ fontSize: 16, fontWeight: 700, color: t.text, margin: "24px 0 10px" }}>A simple study plan</div>
       <Card style={{ padding: "16px 18px" }}>
-        {PLAN.map((p, i) => (
+        {(PROGRAMME.features.learning && PROGRAMME.features.osce ? PLAN : PLAN_NEW).map((p, i) => (
           <div key={i} style={{ display: "flex", gap: 10, marginBottom: i < PLAN.length - 1 ? 10 : 0 }}>
             <CheckCircle2 size={17} color={t.emerald} style={{ flexShrink: 0, marginTop: 3 }} />
             <div style={{ fontSize: 14, color: t.text, lineHeight: 1.6 }}><Bold text={p} /></div>

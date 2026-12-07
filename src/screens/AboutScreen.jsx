@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Mail, MessageCircle, ShieldCheck, MapPin, BadgeCheck, ClipboardList, Grid3x3, GraduationCap, Stethoscope, Microscope, Layers, ClipboardCheck, Heart, Info } from "lucide-react";
 import { Card, SectionHeader, useApp } from "../ui/kit.jsx";
+import { PROGRAMME } from "../programmes.js";
 import { CATEGORY_LIST, QUESTION_BANK } from "../App.jsx";
 import { LegalFooter } from "./AuthScreen.jsx";
 
@@ -84,10 +85,10 @@ export default function AboutScreen() {
       <Card style={{ padding: "26px 20px 20px", marginBottom: 16, textAlign: "center", border: "none", color: "#fff", overflow: "hidden", position: "relative",
         background: "radial-gradient(circle at 85% 0%, #1479B8 0%, #0B3C5D 45%, #061F33 100%)" }}>
         <div style={{ display: "flex", justifyContent: "center", marginBottom: 12 }}><LogoMark size={76} /></div>
-        <div style={{ fontSize: 24, fontWeight: 800, letterSpacing: -0.5 }}>CCN Prep Pro</div>
+        <div style={{ fontSize: 24, fontWeight: 800, letterSpacing: -0.5 }}>{PROGRAMME.appName}</div>
         <div style={{ fontSize: 11.5, fontWeight: 800, letterSpacing: 3, color: "#34C77B", marginTop: 4 }}>LEARNING SERVICES</div>
         <div style={{ fontSize: 14.5, lineHeight: 1.6, opacity: 0.9, maxWidth: 460, margin: "12px auto 18px" }}>
-          The study app for Critical Care Nursing students in Nigeria. Practise, learn and pass your council exam with confidence.
+          The study app for {PROGRAMME.name} students in Nigeria. Practise, learn and pass your council exam with confidence.
         </div>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
           <Stat value={qCount} label="Questions" />

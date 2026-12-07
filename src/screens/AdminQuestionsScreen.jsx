@@ -2,6 +2,16 @@ import { useEffect, useMemo, useState } from "react";
 import { ClipboardList, Plus, Pencil, Trash2, Search, Upload } from "lucide-react";
 import { Card, Button, Field, Modal, SectionHeader, EmptyState, Chip, useApp } from "../ui/kit.jsx";
 import { supabase } from "../lib/supabase.js";
+import { scopedQuery, PROGRAMME_FIELDS } from "../lib/dataStore.js";
+
+// Question ids are shared by every programme and include hidden (exam-only or
+// deactivated) rows, so a new id must come from the whole table, not just the
+// active questions shown here; otherwise a new question could overwrite one.
+async function highestQuestionId(rows) {
+  const shown = rows.reduce((m, r) => Math.max(m, r.id), 1797);
+  const { data } = await supabase.from("questions").select("id").order("id", { ascending: false }).limit(1);
+  return Math.max(shown, (data && data[0] && data[0].id) || 0);
+}
 
 const emptyForm = { id: null, topic: "", source: "", q: "", opts: ["", "", "", ""], ansIdx: 0, exp: "", category: "", categoryIcon: "📚" };
 
@@ -88,12 +98,12 @@ export default function AdminQuestionsScreen() {
     let from = 0;
     let all = [];
     while (true) {
-      const { data, error } = await supabase
+      const { data, error } = await scopedQuery(scope => scope(supabase
         .from("questions")
-        .select("id, topic, source, q, opts, ans_idx, exp, category, category_icon, is_active")
+        .select("id, topic, source, q, opts, ans_idx, exp, category, category_icon, is_active"))
         .eq("is_active", true)
         .order("id")
-        .range(from, from + pageSize - 1);
+        .range(from, from + pageSize - 1));
       if (error || !data) break;
       all = all.concat(data);
       if (data.length < pageSize) break;
@@ -114,8 +124,8 @@ export default function AdminQuestionsScreen() {
     });
   }, [rows, category, query]);
 
-  function openAdd() {
-    const nextId = rows.reduce((m, r) => Math.max(m, r.id), 1797) + 1;
+  async function openAdd() {
+    const nextId = (await highestQuestionId(rows)) + 1;
     setEditing({ ...emptyForm, id: nextId });
     setError("");
   }
@@ -148,6 +158,7 @@ export default function AdminQuestionsScreen() {
       category: editing.category,
       category_icon: editing.categoryIcon,
       is_active: true,
+      ...(isNew ? PROGRAMME_FIELDS : {}),
     });
     setSaving(false);
     if (error) { setError(error.message); return; }
@@ -172,7 +183,7 @@ export default function AdminQuestionsScreen() {
       return;
     }
     setBulkSaving(true);
-    let nextId = rows.reduce((m, r) => Math.max(m, r.id), 1797) + 1;
+    let nextId = (await highestQuestionId(rows)) + 1;
     const inserts = parsed.map(p => ({
       id: nextId++,
       topic: p.topic,
@@ -184,6 +195,7 @@ export default function AdminQuestionsScreen() {
       category: p.category,
       category_icon: p.categoryIcon,
       is_active: true,
+      ...PROGRAMME_FIELDS,
     }));
     const { error } = await supabase.from("questions").insert(inserts);
     setBulkSaving(false);

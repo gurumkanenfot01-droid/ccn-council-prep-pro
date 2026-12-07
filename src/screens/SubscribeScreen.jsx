@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { Crown, CheckCircle2, Lock, Loader2 } from "lucide-react";
 import { Card, Button, SectionHeader, useApp } from "../ui/kit.jsx";
+import { PROGRAMME } from "../programmes.js";
 import { PLANS, openPaystackCheckout, verifyPaystackPayment } from "../lib/paystack.js";
 
 const UNLOCKS = [
   "The full question bank (thousands of questions across every category)",
   "Paper 1 / Paper 2 full-length mock exams",
-  "OSCE Prep — step-by-step procedures with marks and diagrams",
-  "Viva / Instruments — labeled diagrams and identification prep",
+  ...(PROGRAMME.features.osce ? ["OSCE Prep — step-by-step procedures with marks and diagrams"] : []),
+  ...(PROGRAMME.features.viva ? ["Viva / Instruments — labeled diagrams and identification prep"] : []),
 ];
 
 function PlanCard({ id, onSubscribe, busy }) {

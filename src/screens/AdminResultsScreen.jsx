@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { BarChart3, ChevronLeft, Search } from "lucide-react";
 import { Card, SectionHeader, EmptyState, useApp } from "../ui/kit.jsx";
 import { supabase } from "../lib/supabase.js";
+import { scopedQuery } from "../lib/dataStore.js";
 
 export default function AdminResultsScreen() {
   const { t } = useApp();
@@ -26,12 +27,12 @@ export default function AdminResultsScreen() {
   async function openUser(row) {
     setSelected(row);
     setAttemptsLoading(true);
-    const { data } = await supabase
+    const { data } = await scopedQuery(scope => scope(supabase
       .from("attempts")
       .select("taken_at, total, correct, pct, time_sec, category")
-      .eq("user_id", row.user_id)
+      .eq("user_id", row.user_id))
       .order("taken_at", { ascending: false })
-      .limit(50);
+      .limit(50));
     setAttempts(data || []);
     setAttemptsLoading(false);
   }

@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { LayoutDashboard, Users, CreditCard, School, Search, Gift, Trophy } from "lucide-react";
 import { Card, SectionHeader, EmptyState, StatCard, useApp } from "../ui/kit.jsx";
+import { matchSchool } from "../data/ccnSchools.js";
 import { supabase } from "../lib/supabase.js";
+import { scopedQuery, PROGRAMME_FIELDS } from "../lib/dataStore.js";
 
 const MEDALS = ["🥇", "🥈", "🥉"];
 
@@ -20,9 +22,9 @@ export default function AdminOverviewScreen() {
       monthStart.setHours(0, 0, 0, 0);
       const [{ data: profileRows }, { data: subRows }, { data: leaderRows }] = await Promise.all([
         supabase.from("profiles").select("id, name, email, school, role, disabled, created_at, referral_code, referred_by"),
-        supabase.from("subscriptions").select("user_id, plan, status, expires_at").eq("status", "active"),
-        supabase.from("leaderboard_entries").select("name, pct, correct, total, created_at")
-          .gte("created_at", monthStart.toISOString()).order("pct", { ascending: false }).limit(3),
+        scopedQuery(scope => scope(supabase.from("subscriptions").select("user_id, plan, status, expires_at")).eq("status", "active")),
+        scopedQuery(scope => scope(supabase.from("leaderboard_entries").select("name, pct, correct, total, created_at"))
+          .gte("created_at", monthStart.toISOString()).order("pct", { ascending: false }).limit(3)),
       ]);
       setProfiles(profileRows || []);
       setSubs(subRows || []);
@@ -42,7 +44,8 @@ export default function AdminOverviewScreen() {
   const schoolBreakdown = useMemo(() => {
     const counts = new Map();
     for (const p of profiles) {
-      const school = (p.school || "").trim() || "Not set";
+      // Typed variants ("school of postbasic luth") count under the listed school.
+      const school = matchSchool(p.school) || (p.school || "").trim() || "Not set";
       counts.set(school, (counts.get(school) || 0) + 1);
     }
     return [...counts.entries()].sort((a, b) => b[1] - a[1]);
