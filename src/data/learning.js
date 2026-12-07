@@ -23,6 +23,7 @@ import { BLS_LESSON } from "./lessons/blsExplained.js";
 import { BURNS_LESSON } from "./lessons/burnsExplained.js";
 import { ABG_LESSON } from "./lessons/abgExplained.js";
 import { HAEM_LESSON, PAEDS_EMERG_LESSON, AKI_LESSON, MEDSURG_EMERG_LESSON } from "./lessons/gapLessons.js";
+import { PULMONARY_LESSON, CARDIAC_LESSON, NEURO_TEN_LESSON, CCN421_EXTRAS_LESSON, OBSTETRIC_EMERG_LESSON, PAEDS_HAEM_VIRAL_LESSON, NURSING_THEORIES_LESSON } from "./lessons/curriculumGaps2.js";
 import { SHOCK_LESSON } from "./lessons/shockExplained.js";
 import { SEPSIS_LESSON } from "./lessons/sepsisExplained.js";
 import { UNCONSCIOUS_LESSON } from "./lessons/unconsciousExplained.js";
@@ -73,8 +74,8 @@ export const LEARNING_MODULES = [
     featured: true,
     title: "Lectures Explained Line by Line",
     icon: "🧑‍🏫",
-    description: "BLS, shock, sepsis, unconscious patient, burns, asthma, ABG, AKI and dialysis, transfusion, sickle cell, DIC, paediatric and other emergencies: every line explained in simple words, with diagrams, nursing roles and exam questions. Start with the curriculum map.",
-    lessons: [CURRICULUM_LESSON, BLS_LESSON, SHOCK_LESSON, SEPSIS_LESSON, UNCONSCIOUS_LESSON, BURNS_LESSON, ASTHMA_ICU_LESSON, ABG_LESSON, AKI_LESSON, HAEM_LESSON, PAEDS_EMERG_LESSON, MEDSURG_EMERG_LESSON],
+    description: "BLS, shock, sepsis, unconscious patient, burns, asthma, ABG, AKI and dialysis, transfusion, sickle cell, DIC, paediatric and other emergencies, pulmonary and cardiac disorders, PA catheter and IABP, head injury, GBS, myasthenia, obstetric emergencies, Lassa and Ebola, nursing theories: every line explained in simple words, with diagrams, nursing roles and exam questions. Start with the curriculum map.",
+    lessons: [CURRICULUM_LESSON, BLS_LESSON, SHOCK_LESSON, SEPSIS_LESSON, UNCONSCIOUS_LESSON, BURNS_LESSON, ASTHMA_ICU_LESSON, ABG_LESSON, AKI_LESSON, HAEM_LESSON, PAEDS_EMERG_LESSON, MEDSURG_EMERG_LESSON, PULMONARY_LESSON, CARDIAC_LESSON, NEURO_TEN_LESSON, CCN421_EXTRAS_LESSON, OBSTETRIC_EMERG_LESSON, PAEDS_HAEM_VIRAL_LESSON, NURSING_THEORIES_LESSON],
   },
   {
     id: "course-notes-explained",
