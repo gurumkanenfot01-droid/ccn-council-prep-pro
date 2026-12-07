@@ -33,7 +33,7 @@ const PLAN = [
 
 // Programmes without lessons or OSCE content yet get a plan built on questions only.
 const PLAN_NEW = [
-  "**Week 1–2:** take one Mock Exam in Mixed Revision to see where you stand, then open Performance to find your weakest topics.",
+  "**Week 1–2:** take one Mock Exam in Mixed · All Categories to see where you stand, then open Performance to find your weakest topics.",
   "**Every day:** answer questions on your weakest category and read every explanation.",
   "**Every day:** do the Daily Challenge and clear your Wrong Answers list.",
   "**Every weekend:** sit a full Mock Paper under exam time and review every explanation.",
@@ -79,7 +79,7 @@ export default function WelcomeScreen({ go }) {
       <div style={{ fontSize: 16, fontWeight: 700, color: t.text, margin: "24px 0 10px" }}>Free trial and subscription</div>
       <Card style={{ padding: "16px 18px" }}>
         <div style={{ fontSize: 14, color: t.text, lineHeight: 1.65 }}>
-          <div style={{ marginBottom: 8 }}><strong>Free trial:</strong> answer up to 200 questions free (Mixed Revision, Daily Challenge, Bookmarks and Wrong Answers), read the Study Notes, and open the first 2 lessons in every Learning section.</div>
+          <div style={{ marginBottom: 8 }}><strong>Free trial:</strong> answer up to 200 questions free ({PROGRAMME.isCcn ? "Mixed Revision" : "Mixed · All Categories"}, Daily Challenge, Bookmarks and Wrong Answers), read the Study Notes, and open the first 2 lessons in every Learning section.</div>
           <div style={{ marginBottom: 8 }}><strong>Subscription</strong> unlocks {PROGRAMME.features.osce ? "every category, Learning, Mock Papers, OSCE Prep, Viva / Instruments and new questions as they are added" : "every category, Mock Papers and new questions as they are added"}:</div>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap", margin: "4px 0 10px" }}>
             <div style={{ flex: "1 1 140px", border: `1px solid ${t.cardBorder}`, borderRadius: 12, padding: "10px 12px" }}>

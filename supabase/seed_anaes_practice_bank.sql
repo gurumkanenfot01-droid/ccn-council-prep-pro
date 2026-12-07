@@ -17,24 +17,24 @@ begin;
 
 update public.questions
    set programme = 'anaes'
- where source like 'Anaesthesia Nursing Mock — Day %'
+ where source like 'Anaesthesia Nursing Mock%'
    and programme <> 'anaes';
 
 insert into public.questions (id, topic, source, q, opts, ans_idx, exp, category, category_icon, is_active, is_legacy, programme)
 select (select coalesce(max(id), 0) from public.questions) + row_number() over (order by d.first_id),
-       d.topic, 'Anaesthesia Nursing — Practice Bank', d.q, d.opts, d.ans_idx, d.exp, d.category, '💉', true, false, 'anaes'
+       d.topic, 'Anaesthesia Nursing Practice Bank', d.q, d.opts, d.ans_idx, d.exp, d.category, '💉', true, false, 'anaes'
   from (
     -- one copy per distinct question text, keeping the earliest version
     select distinct on (x.q) x.id as first_id, x.topic, x.q, x.opts, x.ans_idx, x.exp, x.category
       from public.questions x
-     where x.source like 'Anaesthesia Nursing Mock — Day %'
+     where x.source like 'Anaesthesia Nursing Mock%'
        and jsonb_typeof(x.opts) = 'array' and jsonb_array_length(x.opts) = 4
        and x.ans_idx between 0 and 3
      order by x.q, x.id
   ) d
  where not exists (
    select 1 from public.questions y
-    where y.programme = 'anaes' and y.source = 'Anaesthesia Nursing — Practice Bank' and y.q = d.q
+    where y.programme = 'anaes' and y.source = 'Anaesthesia Nursing Practice Bank' and y.q = d.q
  );
 
 -- What the Anaesthesia app will show, by course
