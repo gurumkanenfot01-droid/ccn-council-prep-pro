@@ -640,12 +640,12 @@ function FeatureCard({ icon: Icon, title, text, grad, onClick }) {
 }
 function SetupScreen({ go, startQuiz, presetCategory }) {
   const { t, wrongBank, isAdmin, hasGrandfatheredAccess, freeTrialRemaining } = useApp();
-  // Free-trial students can only start free categories, so start them on one
-  // instead of "All Categories" (which sent them straight to Subscribe).
+  // Free-trial students can try any topic; the questions count against their
+  // free allowance (FREE_TRIAL_LIMIT), enforced in startQuiz.
   const onFreeTrial = !isAdmin && !hasGrandfatheredAccess;
-  const isFreeCategory = c => FREE_CATEGORIES.includes(c);
+  const isFreeCategory = () => true;
   const [count, setCount] = useState(onFreeTrial ? 20 : 50);
-  const [category, setCategory] = useState(presetCategory || (onFreeTrial ? FREE_CATEGORIES[0] : "All"));
+  const [category, setCategory] = useState(presetCategory || "All");
   const [topic, setTopic] = useState("All");
   const [weakOnly, setWeakOnly] = useState(false);
   const presets = [20, 50, 100, 150, 200, 250];
@@ -665,10 +665,10 @@ function SetupScreen({ go, startQuiz, presetCategory }) {
       {onFreeTrial && (
         <Card style={{ padding: 14, marginBottom: 16, background: t.emeraldSoft, border: `1px solid ${t.emerald}` }}>
           <div style={{ fontSize: 13.5, fontWeight: 700, color: t.text }}>
-            Free trial: {FREE_CATEGORIES.map(freeCategoryLabel).join(", ")} is free ({freeTrialRemaining} questions left).
+            Free trial: try any topic — {freeTrialRemaining} of {FREE_TRIAL_LIMIT} free questions left.
           </div>
           <div style={{ fontSize: 12.5, color: t.textMuted, marginTop: 4 }}>
-            Topics with a 🔒 need a subscription. The Daily Challenge is free too.
+            Every question you answer counts towards your free allowance. Subscribe for unlimited questions.
           </div>
         </Card>
       )}
@@ -1772,7 +1772,6 @@ NAV_MORE.splice(0, NAV_MORE.length, ...NAV_MORE.filter(n => viewEnabled(n.id)));
 // programmes' banks are organised by course, so their free trial is the mixed
 // "All Categories" pool (still capped at FREE_TRIAL_LIMIT questions).
 const FREE_CATEGORIES = PROGRAMME.isCcn ? ["Mixed Revision"] : ["All"];
-const freeCategoryLabel = c => (c === "All" ? "Mixed · All Categories" : c);
 const FREE_QUIZ_LABELS = ["Daily Challenge", "Weak Topics", "Bookmarks", "Wrong Answers", "Retake"];
 // Lifetime cap on free-preview questions for brand-new (post-cutoff), unsubscribed
 // members — see startQuiz().
@@ -2058,10 +2057,12 @@ export default function App() {
 
   function startQuiz({ count, category, idPool, seedOverride, dailyKey }) {
     const isAdminAccount = profile.role === "admin";
+    // The always-free quiz types (used below for early members' access).
     const poolIsFree = Array.isArray(idPool) && idPool.length > 0 &&
       idPool.every(id => { const q = QUESTION_BANK.find(qq => qq.id === id); return q && FREE_CATEGORIES.includes(q.category); });
     const isFreePreview = FREE_QUIZ_LABELS.includes(category) || FREE_CATEGORIES.includes(category) || poolIsFree;
-    if (!isAdminAccount && !hasGrandfatheredAccess && !isFreePreview) { go("subscribe"); return; }
+    // Free trial: any topic, Pre-Council question or mock paper can be tried;
+    // every question counts against the FREE_TRIAL_LIMIT allowance.
     if (!isAdminAccount && !hasGrandfatheredAccess) {
       if (freeTrialRemaining <= 0) { go("subscribe"); return; }
       count = Math.min(count, freeTrialRemaining);
@@ -2271,9 +2272,8 @@ export default function App() {
                 {view === "setup" && <SetupScreen go={go} startQuiz={startQuiz} presetCategory={viewParams.category} />}
                 {view === "categories" && <CategoriesScreen go={go} startQuiz={startQuiz} />}
                 {view === "papers" && (
-                  <PaywallGate title="Mock Papers" description="Full-length Paper 1 / Paper 2 mock exams are part of the subscription." go={go}>
-                    <PapersScreen go={go} startQuiz={startQuiz} />
-                  </PaywallGate>
+                  // Open on the free trial too; startQuiz caps it to the free questions left.
+                  <PapersScreen go={go} startQuiz={startQuiz} />
                 )}
                 {view === "notes" && <NotesScreen />}
                 {view === "performance" && <PerformanceScreen />}
