@@ -1,0 +1,62 @@
+// Learning for the Perioperative Nursing site: the programme map, new theatre
+// nursing lessons (periopLessons.js), and existing Anaesthesia and Critical
+// Care lessons that are also on the perioperative syllabus.
+import { PERIOP_CURRICULUM_LESSON, PERIOP_COURSE_LESSONS } from "./periopLessons.js";
+import { NAP410_430_LESSON, NAP413_431_LESSON, NAP414_LESSON, NAP421_LESSON, NAP422_LESSON, NAP423_LESSON, NAP432_LESSON, NAP425_LESSON, NAP433_LESSON } from "./anaesLessons.js";
+import { PULMONARY_LESSON, CARDIAC_LESSON, CCN421_EXTRAS_LESSON, OBSTETRIC_EMERG_LESSON, NURSING_THEORIES_LESSON } from "../lessons/curriculumGaps2.js";
+import { BLS_LESSON } from "../lessons/blsExplained.js";
+import { SHOCK_LESSON } from "../lessons/shockExplained.js";
+import { SEPSIS_LESSON } from "../lessons/sepsisExplained.js";
+import { ANAPHYLAXIS_LESSON } from "../lessons/anaphylaxisExplained.js";
+import { CVP_LESSON, FLUIDS_LESSON, JUSTICE_LESSON } from "../lessons/cvpFluids.js";
+import { HAEM_LESSON } from "../lessons/gapLessons.js";
+import { ICU_PHARM_LESSON } from "../lessons/icuPharmacology.js";
+import { ANTIMICROBIAL_SURG_LESSON } from "../lessons/antimicrobialSurgery.js";
+import { POSTOP_LESSON } from "../lessons/postopComplications.js";
+import { CHEST_INJURY_LESSON } from "../lessons/chestInjuryLecture.js";
+import { THORACOTOMY_LESSON } from "../lessons/thoracotomyIcu.js";
+import { HTN_SURGERY_LESSON } from "../lessons/htnSurgery.js";
+import { BOWEL_LESSON } from "../lessons/bowelObstruction.js";
+import { BURNS_LESSON } from "../lessons/burnsExplained.js";
+import { FRACTURE_TETANUS_LESSON } from "../lessons/fracturesTetanusOrtho.js";
+import { UROLOGY_LESSON } from "../lessons/urologyIcu.js";
+import { URO_TRAUMA_LESSON } from "../lessons/urologicalTrauma.js";
+import { RENAL_TX_LESSON } from "../lessons/renalSurgeryTransplant.js";
+import { DIABETES_LESSON } from "../lessons/diabetesIcu.js";
+import { THYROID_LESSON } from "../lessons/thyroidDisease.js";
+import { SURG_NUTRITION_LESSON } from "../lessons/surgicalNutrition.js";
+import { SKIN_LESSON } from "../lessons/skinAnatomy.js";
+import { RADIOLOGY_LESSON } from "../lessons/radiologyIcu.js";
+import { RESEARCH_HYP_LIT_LESSON } from "../lessons/researchHypothesisLiterature.js";
+import { RESEARCH_ETHICS_REF_LESSON } from "../lessons/researchEthicsReferences.js";
+import { ETHICS_LEGAL_LESSON } from "../lessons/ethicsLegalExplained.js";
+import { ICT_LESSON } from "../lessons/ictExplained.js";
+import { EMOTIONS_LESSON } from "../lessons/emotionsBehaviour.js";
+import { NURSING_PROCESS_LESSON } from "../lessons/nursingProcessPlanning.js";
+import { SNL_LESSON, DELEGATION_LESSON } from "../lessons/snlDelegation.js";
+import { BARRIER_LESSON, CONFLICT_LESSON } from "../lessons/barrierConflict.js";
+
+const SHARED = "Shared with the Critical Care and Anaesthesia courses and on your syllabus too.";
+
+export const PERIOP_LEARNING_MODULES = [
+  { id: "periop-programme", featured: true, title: "Perioperative Nursing Programme", icon: "🏥",
+    description: "Start here: every course in your programme and where to practise it.", lessons: [PERIOP_CURRICULUM_LESSON] },
+  { id: "periop-courses-explained", featured: true, title: "Theatre Nursing Explained", icon: "🧑‍🏫",
+    description: "Principles and practice, sterilisation, PACU, general surgery, orthopaedic/maxillofacial/eye/ENT, obstetric and gynaecological, specialty surgery, and occupational health — every point in simple words with exam questions.",
+    lessons: PERIOP_COURSE_LESSONS },
+  { id: "periop-anaesthesia", featured: true, title: "Anaesthesia for Theatre Nurses (PAN 412, 414)", icon: "💉",
+    description: `Anaesthetic drugs, machine and airway, general and regional anaesthesia, RSI, difficult airway, special surgery. ${SHARED}`,
+    lessons: [NAP414_LESSON, NAP421_LESSON, NAP413_431_LESSON, NAP423_LESSON, NAP432_LESSON, NAP425_LESSON, NAP433_LESSON] },
+  { id: "periop-surgical", title: "Surgical Patients", icon: "🩺",
+    description: `Post-operative complications and the surgical conditions you will nurse. ${SHARED}`,
+    lessons: [POSTOP_LESSON, BOWEL_LESSON, HTN_SURGERY_LESSON, CHEST_INJURY_LESSON, THORACOTOMY_LESSON, FRACTURE_TETANUS_LESSON, BURNS_LESSON, UROLOGY_LESSON, URO_TRAUMA_LESSON, RENAL_TX_LESSON, THYROID_LESSON, DIABETES_LESSON, SURG_NUTRITION_LESSON, OBSTETRIC_EMERG_LESSON] },
+  { id: "periop-emergencies", title: "Emergencies in Theatre", icon: "🚨",
+    description: `Resuscitation, shock, sepsis, anaphylaxis, fluids, blood transfusion, chest and heart problems, emergency procedures. ${SHARED}`,
+    lessons: [BLS_LESSON, SHOCK_LESSON, ANAPHYLAXIS_LESSON, SEPSIS_LESSON, FLUIDS_LESSON, CVP_LESSON, HAEM_LESSON, PULMONARY_LESSON, CARDIAC_LESSON, CCN421_EXTRAS_LESSON, ICU_PHARM_LESSON] },
+  { id: "periop-sciences", title: "Basic Sciences & Infection (PON 411, GSM 402)", icon: "🔬",
+    description: `Anatomy and physiology, chemical pathology, skin, radiology, antibiotics and barrier nursing. ${SHARED}`,
+    lessons: [NAP410_430_LESSON, NAP422_LESSON, SKIN_LESSON, RADIOLOGY_LESSON, ANTIMICROBIAL_SURG_LESSON, BARRIER_LESSON] },
+  { id: "periop-general", title: "General Courses", icon: "📚",
+    description: `Nursing process and theories, management, research, ethics and law, computers and behavioural science. ${SHARED}`,
+    lessons: [NURSING_PROCESS_LESSON, NURSING_THEORIES_LESSON, SNL_LESSON, DELEGATION_LESSON, CONFLICT_LESSON, RESEARCH_HYP_LIT_LESSON, RESEARCH_ETHICS_REF_LESSON, ETHICS_LEGAL_LESSON, JUSTICE_LESSON, ICT_LESSON, EMOTIONS_LESSON] },
+];
