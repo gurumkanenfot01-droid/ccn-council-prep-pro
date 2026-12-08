@@ -66,7 +66,7 @@ export const CURRICULUM_LESSON = {
       ["V Neurology", "Head injury; raised ICP and ICP monitoring; the unconscious patient; GCS; Babinski sign; deep tendon reflexes; brain death; ischaemic and haemorrhagic stroke; subdural and epidural haematomas; Monro–Kellie doctrine; drains; Licox (brain oxygen) monitoring; meningeal signs; status epilepticus; Guillain–Barré syndrome; myasthenia gravis; tetanus; seizures and convulsions in ICU"],
       ["Delirium & TENS", "Delirium in ICU: types, severity, risk groups, NANDA diagnoses, assessment tools for ventilated patients (e.g. CAM-ICU), non-drug and drug treatment, older patients; toxic epidermal necrolysis (TENS) and its nursing diagnoses"],
     ]),
-    studyIn("Lectures Explained: asthma, shock, unconscious patient, ABG, AKI and dialysis; Course Notes Explained: IPPV, weaning, CVP, chest injury, renal transplant, delirium; library: respiratory and cardiac modules; Calculators: infusions, MAP, GCS, urine output; OSCE stations."),
+    studyIn("Lectures Explained: pulmonary disorders/ARDS/BiPAP, cardiac disorders/PA catheter/IABP, head injury/GBS/myasthenia/TEN, asthma, shock, unconscious patient, ABG, AKI and dialysis; Course Notes Explained: IPPV, weaning, CVP, chest injury, renal transplant, delirium; library: respiratory and cardiac modules; Calculators: infusions, MAP, GCS, urine output; OSCE stations."),
     { type: "tip", text: "The booklet prints \"Toxic Epidural Necrosis Syndrome\"; the condition meant is **toxic epidermal necrolysis (TEN)**, a severe drug reaction where the skin peels off." },
 
     { type: "h", text: "CCN 413 · Principles & Practice of Critical Care Nursing (15 h, 1 unit)" },
@@ -77,7 +77,7 @@ export const CURRICULUM_LESSON = {
       ["IV Nursing process", "Definition, history, purpose, characteristics, phases; assessment (data types, methods, sources); nursing diagnosis; outcome identification (SMART); planning and priorities; implementation; evaluation"],
       ["V Quality assurance & audit", "Quality assurance and standard setting; nursing audit (types, steps, committee); risk management (concepts, common risks, elements, hospital programmes); incident reporting"],
     ]),
-    studyIn("Course Notes Explained: Nursing process, planning and evaluation; library: asepsis and barrier nursing."),
+    studyIn("Lectures Explained: Nursing theories; Course Notes Explained: Standardized nursing language, Nursing process; library: asepsis and barrier nursing."),
 
     { type: "h", text: "CCN 414 · Applied Pharmacology (15 h, 1 unit)" },
     unitTable([
@@ -144,7 +144,7 @@ export const CURRICULUM_LESSON = {
       ["II Traumatic conditions", "Blunt aortic trauma; emergency procedures and the nurse's role — diagnostic peritoneal lavage, chest tube insertion, underwater seal drainage, intraventricular pressure monitor, bladder scanning, central line placement, pericardiocentesis"],
       ["III Hospital-acquired infection", "Definition; chain of transmission; risk factors and causes; sepsis in the critically ill; prevention and asepsis; VAP bundle; preventing line sepsis; barrier nursing"],
     ]),
-    studyIn("Lectures Explained: sepsis, burns, unconscious patient, other medical-surgical emergencies (pancreatitis, ACS, necrotising fasciitis, golden hour, hypothermia, stress ulcer, pressure ulcers); Course Notes Explained: urology, urological trauma, chest injury, barrier nursing; Calculators: burns (Parkland)."),
+    studyIn("Lectures Explained: sepsis, burns, unconscious patient, family stress/adrenal crisis/obese patient/infection control/emergency procedures, other medical-surgical emergencies (pancreatitis, ACS, necrotising fasciitis, golden hour, hypothermia, stress ulcer, pressure ulcers); Course Notes Explained: urology, urological trauma, chest injury, barrier nursing; Calculators: burns (Parkland)."),
 
     { type: "h", text: "CCN 422 · Neonatology / Paediatrics ★ (75 h: 30 lectures + 45 practical, 3 units)" },
     unitTable([
@@ -155,7 +155,7 @@ export const CURRICULUM_LESSON = {
       ["V Paediatric medical emergencies", "Airway obstruction; croup; epiglottitis; asthma; seizures and convulsions; meningitis; neonatal distress and sepsis; severe neonatal jaundice; fever; SIDS; poisoning; discharge advice"],
       ["VI Haematological & viral", "Sickle cell anaemia and crisis; leukaemia; DIC; HIV/AIDS in children; Lassa fever; Ebola"],
     ]),
-    studyIn("Lectures Explained: paediatric emergencies, transfusion/sickle cell/DIC, BLS (infant CPR); Course Notes Explained: paediatric emergency drugs, severe malnutrition; Calculators: paediatric doses, fluids."),
+    studyIn("Lectures Explained: paediatric emergencies, leukaemia/HIV/Lassa/Ebola/SIDS, transfusion/sickle cell/DIC, BLS (infant CPR); Course Notes Explained: paediatric emergency drugs, severe malnutrition; Calculators: paediatric doses, fluids."),
 
     { type: "h", text: "CCN 423 · Obstetrics & Gynaecology (30 h, 2 units)" },
     unitTable([
@@ -163,7 +163,7 @@ export const CURRICULUM_LESSON = {
       ["II Labour", "Placenta praevia; placental abruption; premature rupture of membranes; cervical incompetence; eclampsia; DIC"],
       ["III Delivery", "Rhesus incompatibility; postnatal infections; postpartum emergencies (causes, features, management, complications)"],
     ]),
-    studyIn("Library: pre-eclampsia/eclampsia and postpartum emergencies topics; Lectures Explained: transfusion and DIC."),
+    studyIn("Lectures Explained: Obstetric emergencies, transfusion and DIC; library: pre-eclampsia/eclampsia and postpartum emergencies topics."),
 
     { type: "h", text: "CCN 424 · Ethico-Legal Issues (30 h, 2 units)" },
     unitTable([
