@@ -3,10 +3,11 @@ import { GraduationCap, ChevronLeft, ChevronRight, CheckCircle2, Circle, Clock, 
 import { Card, SectionHeader, EmptyState, useApp } from "../ui/kit.jsx";
 import { LEARNING_MODULES as CCN_MODULES } from "../data/learning.js";
 import { ANAES_LEARNING_MODULES } from "../data/programmes/anaesLearning.js";
+import { PERIOP_LEARNING_MODULES } from "../data/programmes/periopLearning.js";
 import { PROGRAMME } from "../programmes.js";
 
 // Each programme's Learning content. Only Critical Care has the big note library.
-const LEARNING_MODULES = { ccn: CCN_MODULES, anaes: ANAES_LEARNING_MODULES }[PROGRAMME.id] || [];
+const LEARNING_MODULES = { ccn: CCN_MODULES, anaes: ANAES_LEARNING_MODULES, periop: PERIOP_LEARNING_MODULES }[PROGRAMME.id] || [];
 import { FIGURES } from "../data/learningFigures.jsx";
 
 // "Completed" ticks are kept on this device.

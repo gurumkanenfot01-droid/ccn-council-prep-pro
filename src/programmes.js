@@ -16,7 +16,8 @@ export const PROGRAMMES = {
   // Anaesthesia shares the airway, resuscitation and ICU content of OSCE, Viva and ICU Topics with Critical Care
   // (NAP 414, 423, 424). Its Study Notes come from supabase/seed_anaes_study_notes.sql.
   anaes: { name: "Anaesthesia Nursing", short: "Anaesthesia", icon: "💉", features: CCN_FEATURES },
-  periop: { name: "Perioperative Nursing", short: "Periop", icon: "🏥", features: { ...NEW_FEATURES, examRoom: true } },
+  // Perioperative: same screens as Critical Care; its Study Notes come from supabase/seed_periop_study_notes.sql.
+  periop: { name: "Perioperative Nursing", short: "Perioperative", icon: "🏥", features: CCN_FEATURES },
   neph: { name: "Nephrology Nursing", short: "Nephrology", icon: "🩺", features: { ...NEW_FEATURES, examRoom: true } },
   onc: { name: "Oncology Nursing", short: "Oncology", icon: "🎗️", features: NEW_FEATURES },
   gen: { name: "General Nursing", short: "General Nursing", icon: "👩‍⚕️", features: NEW_FEATURES },
