@@ -2,6 +2,7 @@
 // nursing lessons (periopLessons.js), and existing Anaesthesia and Critical
 // Care lessons that are also on the perioperative syllabus.
 import { PERIOP_CURRICULUM_LESSON, PERIOP_COURSE_LESSONS } from "./periopLessons.js";
+import { PERIOP_CLASS_NOTES_LESSONS } from "./periopClassNotes.js";
 import { NAP410_430_LESSON, NAP413_431_LESSON, NAP414_LESSON, NAP421_LESSON, NAP422_LESSON, NAP423_LESSON, NAP432_LESSON, NAP425_LESSON, NAP433_LESSON } from "./anaesLessons.js";
 import { PULMONARY_LESSON, CARDIAC_LESSON, CCN421_EXTRAS_LESSON, OBSTETRIC_EMERG_LESSON, NURSING_THEORIES_LESSON } from "../lessons/curriculumGaps2.js";
 import { BLS_LESSON } from "../lessons/blsExplained.js";
@@ -44,6 +45,9 @@ export const PERIOP_LEARNING_MODULES = [
   { id: "periop-courses-explained", featured: true, title: "Theatre Nursing Explained", icon: "🧑‍🏫",
     description: "Principles and practice, sterilisation, PACU, general surgery, orthopaedic/maxillofacial/eye/ENT, obstetric and gynaecological, specialty surgery, and occupational health — every point in simple words with exam questions.",
     lessons: PERIOP_COURSE_LESSONS },
+  { id: "periop-class-notes", featured: true, title: "Class Notes Explained", icon: "📝",
+    description: "ENT, gynaecological and obstetric surgery, neurosurgery, paediatric surgery and spina bifida, cleft lip/palate and the eye, orthopaedics, colour coding and ergonomics, written from your class notes. Practise them in Categories.",
+    lessons: PERIOP_CLASS_NOTES_LESSONS },
   { id: "periop-anaesthesia", featured: true, title: "Anaesthesia for Theatre Nurses (PAN 412, 414)", icon: "💉",
     description: `Anaesthetic drugs, machine and airway, general and regional anaesthesia, RSI, difficult airway, special surgery. ${SHARED}`,
     lessons: [NAP414_LESSON, NAP421_LESSON, NAP413_431_LESSON, NAP423_LESSON, NAP432_LESSON, NAP425_LESSON, NAP433_LESSON] },
