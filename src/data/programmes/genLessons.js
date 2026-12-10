@@ -18,6 +18,7 @@ export const GEN_MAP_LESSON = L("programme-map", "Your General Nursing & Midwife
     ["GNS 314 · Mental Health Nursing", "GNS 314", "Mental disorders, communication, psychiatric emergencies"],
     ["GNS 315 · Emergency & Disaster Nursing", "GNS 315", "Triage, resuscitation, disaster management"],
     ["GST 310 · Management, Ethics & Professional Practice", "GST 310, GNS 224/311 research", "Ethics, law, management, teaching, research basics, entrepreneurship"],
+    ["GST 110–321 · General Studies", "GST 110, 111, 112, 113, 120, 220, 320, 321; GNS 127, 216", "English, physics, chemistry, sociology, psychology, communication, biostatistics, health economics, entrepreneurship (lessons in Curriculum Courses Explained)"],
     ["Midwifery · … (Midwifery Section)", "GNS 215, 226 (Reproductive Health I–II) and midwifery", "Pregnancy, labour, newborn, complications, emergencies, family planning"],
   ] },
   { type: "tip", text: "**How to use it:** read the lesson, do a 20-question Mock Exam in that category, read every explanation, then clear your Wrong Answers the next day." },

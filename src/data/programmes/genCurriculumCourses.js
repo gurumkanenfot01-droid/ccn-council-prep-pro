@@ -1,0 +1,616 @@
+// General Nursing: lessons for curriculum courses that had no notes in the app
+// (Basic Nursing Curriculum, NMCN 2016). Written in simple words with tables,
+// key facts and exam questions with model answers.
+
+const L = (id, title, summary, minutes, blocks) => ({ id: "gen-" + id, title, summary, minutes, blocks });
+
+export const GEN_DISASTER_LESSON = L("disaster-nursing", "Emergency and disaster nursing (GNS 315)",
+  "Types of disaster, the disaster management cycle, mass-casualty triage (START and colour tags), the nurse's role in each phase and psychological first aid.", 14, [
+  { type: "p", text: "A **disaster** is a sudden event that seriously disrupts a community and causes human, material or environmental losses beyond the community's ability to cope with its own resources. An **emergency** can be handled with local resources; a disaster needs outside help." },
+  { type: "h", text: "1 · Types of disaster" },
+  { type: "table", head: ["Type", "Examples (Nigeria and worldwide)"], rows: [
+    ["Natural", "Floods, drought, windstorms, earthquakes, epidemics (cholera, Lassa fever, meningitis)"],
+    ["Man-made (technological)", "Fire outbreaks, building collapse, road and air crashes, tanker explosions, chemical spills"],
+    ["Complex / conflict", "Insurgency, communal clashes, terrorism, displacement of people (IDP camps)"],
+  ] },
+  { type: "h", text: "2 · The disaster management cycle" },
+  { type: "steps", items: [
+    "**Mitigation (prevention):** reduce the risk — building codes, drainage to prevent floods, immunisation, health education",
+    "**Preparedness:** plans, training, drills, stockpiles, early warning systems, a hospital major-incident plan",
+    "**Response:** rescue, triage, treatment, evacuation, shelter, water and sanitation, surveillance for outbreaks",
+    "**Recovery (rehabilitation):** rebuilding, restoring services, counselling, follow-up of the injured and bereaved",
+  ] },
+  { type: "h", text: "3 · Mass-casualty triage" },
+  { type: "p", text: "**Triage** means sorting casualties by how urgently they need care, to do the **greatest good for the greatest number**. In mass casualties the **START** method (Simple Triage And Rapid Treatment) is widely used." },
+  { type: "table", head: ["Colour tag", "Priority", "Who"], rows: [
+    ["Red", "Immediate (P1)", "Life-threatening but treatable: RR > 30, no radial pulse/capillary refill > 2 s, cannot obey commands"],
+    ["Yellow", "Delayed (P2)", "Serious but stable; can wait a few hours (e.g. closed fractures)"],
+    ["Green", "Minor (P3)", "Walking wounded"],
+    ["Black", "Dead or expectant", "Not breathing after the airway is opened"],
+  ] },
+  { type: "steps", items: [
+    "Can the person walk? → **Green**",
+    "Not breathing? Open the airway → still not breathing = **Black**; breathing now = **Red**",
+    "Breathing > 30/min → **Red**",
+    "No radial pulse or capillary refill > 2 seconds → **Red** (control bleeding)",
+    "Cannot follow simple commands → **Red**; otherwise **Yellow**",
+  ] },
+  { type: "h", text: "4 · The nurse's role" },
+  { type: "list", items: [
+    "**Before:** take part in planning and drills, keep supplies ready, educate the community, know your role in the hospital plan",
+    "**During:** triage, first aid and resuscitation, control bleeding, infection control, record and tag casualties, communicate with the command team",
+    "**After:** continuing care, prevent outbreaks (safe water, sanitation, immunisation), psychological support, evaluation of the response",
+  ] },
+  { type: "tip", text: "**Psychological first aid:** look (for safety and needs), listen (calmly, without forcing talk), link (to services and loved ones). Watch for post-traumatic stress disorder later." },
+  { type: "key", items: [
+    ["Disaster", "Event beyond the community's capacity to cope"],
+    ["Triage aim", "Greatest good for the greatest number"],
+    ["Red tag", "Immediate: RR > 30, no radial pulse, not obeying commands"],
+    ["Cycle", "Mitigation → preparedness → response → recovery"],
+    ["Nigerian agencies", "NEMA (national) and SEMA (state); NCDC for outbreaks"],
+  ] },
+  { type: "qa", items: [
+    ["Define triage and state its aim in a disaster.", "Sorting casualties by urgency of need; to do the greatest good for the greatest number with limited resources."],
+    ["List the phases of the disaster management cycle.", "Mitigation, preparedness, response and recovery."],
+    ["Give four roles of the nurse in disaster preparedness.", "Planning, training and drills, stockpiling supplies, community education and knowing the hospital major-incident plan."],
+  ] },
+]);
+
+export const GEN_COMMUNICATION_LESSON = L("communication-counselling", "Interpersonal communication and counselling (GNS 127)",
+  "The communication process, verbal and non-verbal communication, barriers, therapeutic techniques, the nurse–patient relationship and the counselling process.", 13, [
+  { type: "p", text: "**Communication** is the exchange of information, ideas and feelings between people. In nursing it is the tool for assessment, teaching, comfort and teamwork." },
+  { type: "h", text: "1 · The communication process" },
+  { type: "steps", items: [
+    "**Sender** (source) has an idea",
+    "**Encoding** into words, signs or pictures",
+    "**Message** sent through a **channel** (spoken, written, electronic, touch)",
+    "**Receiver** decodes and interprets it",
+    "**Feedback** shows whether the message was understood",
+  ] },
+  { type: "table", head: ["Verbal", "Non-verbal"], rows: [
+    ["Spoken and written words", "Facial expression, eye contact, posture, gestures"],
+    ["Tone, pace and clarity matter", "Touch, distance (proxemics), silence, appearance"],
+    ["Use simple words, avoid jargon", "Non-verbal cues often carry more of the feeling than the words"],
+  ] },
+  { type: "h", text: "2 · Barriers to communication" },
+  { type: "list", items: [
+    "**Physical:** noise, poor lighting, distance, pain, hearing or speech problems",
+    "**Language and culture:** different language, jargon, cultural meanings of gestures and touch",
+    "**Psychological:** anxiety, anger, prejudice, low self-esteem",
+    "**Nurse-related:** hurrying, false reassurance, giving advice too quickly, changing the subject",
+  ] },
+  { type: "h", text: "3 · Therapeutic communication techniques" },
+  { type: "table", head: ["Technique", "Example"], rows: [
+    ["Active listening", "Eye contact, nodding, \"I see, go on\""],
+    ["Open-ended questions", "\"How have you been feeling since the operation?\""],
+    ["Reflecting", "\"You feel worried about going home.\""],
+    ["Clarifying", "\"What do you mean when you say you can't cope?\""],
+    ["Summarising", "\"So far you have told me…\""],
+    ["Using silence", "Giving the patient time to think and speak"],
+    ["Providing information", "Honest, simple explanations"],
+  ] },
+  { type: "warn", text: "**Non-therapeutic responses:** false reassurance (\"Everything will be fine\"), giving personal opinions, \"why\" questions that sound accusing, judging, arguing, and changing the subject." },
+  { type: "h", text: "4 · Phases of the nurse–patient relationship (Peplau)" },
+  { type: "steps", items: [
+    "**Orientation:** introduce yourself, build trust, agree goals and confidentiality",
+    "**Working (identification and exploitation):** the patient explores problems and uses the help offered",
+    "**Termination (resolution):** review progress, prepare for discharge and end the relationship",
+  ] },
+  { type: "h", text: "5 · Counselling" },
+  { type: "p", text: "**Counselling** is a helping process in which a trained person helps a client understand a problem, explore options and make his or her own decisions. The counsellor does not decide for the client." },
+  { type: "list", items: [
+    "Qualities of a counsellor: **empathy**, genuineness, **unconditional positive regard** (Carl Rogers), respect, confidentiality, patience",
+    "Steps (GATHER, used in family planning): **G**reet, **A**sk, **T**ell, **H**elp choose, **E**xplain, **R**eturn visit",
+    "Common uses: HIV testing (pre- and post-test), family planning, bereavement, chronic illness, substance use",
+  ] },
+  { type: "key", items: [
+    ["Empathy", "Understanding the client's feelings from their point of view (not pity)"],
+    ["Sympathy", "Feeling sorry for someone — less helpful in counselling"],
+    ["Feedback", "Shows the message was received and understood"],
+    ["Rogers' core conditions", "Empathy, genuineness, unconditional positive regard"],
+  ] },
+  { type: "qa", items: [
+    ["Differentiate empathy from sympathy.", "Empathy is understanding and sharing the client's feelings from their view while staying objective; sympathy is feeling pity or sorrow for them, which can make the helper lose objectivity."],
+    ["List five barriers to effective communication.", "Noise, language differences, pain or illness, anxiety, use of jargon, hurrying, cultural differences."],
+  ] },
+]);
+
+export const GEN_BIOSTATISTICS_LESSON = L("biostatistics", "Biostatistics for nurses (GNS 216)",
+  "Types of data and variables, sampling, presenting data, measures of central tendency and spread, the normal curve, vital statistics and basic tests of significance.", 15, [
+  { type: "p", text: "**Biostatistics** is the use of statistical methods in health and biology: collecting, organising, presenting, analysing and interpreting health data." },
+  { type: "h", text: "1 · Types of data" },
+  { type: "table", head: ["Type", "Meaning", "Example"], rows: [
+    ["Qualitative — nominal", "Categories with no order", "Blood group, sex, religion"],
+    ["Qualitative — ordinal", "Categories with an order", "Pain mild/moderate/severe, education level"],
+    ["Quantitative — discrete", "Whole-number counts", "Number of children, pulse rate"],
+    ["Quantitative — continuous", "Any value on a scale", "Weight, height, temperature, Hb"],
+  ] },
+  { type: "p", text: "**Primary data** are collected by the researcher (questionnaire, interview, observation). **Secondary data** already exist (hospital records, census, NDHS)." },
+  { type: "h", text: "2 · Sampling" },
+  { type: "list", items: [
+    "**Population:** all the people of interest; **sample:** the part actually studied",
+    "**Probability sampling** (each member has a known chance): simple random, systematic (every kth), stratified, cluster",
+    "**Non-probability sampling:** convenience, purposive, quota, snowball (results are less generalisable)",
+  ] },
+  { type: "h", text: "3 · Presenting data" },
+  { type: "list", items: [
+    "Frequency tables",
+    "**Bar chart** (categories), **pie chart** (parts of a whole), **histogram** (continuous data, bars touch), frequency polygon, line graph (trends over time)",
+  ] },
+  { type: "h", text: "4 · Measures of central tendency and dispersion" },
+  { type: "table", head: ["Measure", "How to find it", "Example: 3, 5, 5, 7, 10"], rows: [
+    ["Mean", "Sum ÷ number of values", "30 ÷ 5 = 6"],
+    ["Median", "Middle value when arranged in order", "5"],
+    ["Mode", "Most frequent value", "5"],
+    ["Range", "Highest − lowest", "10 − 3 = 7"],
+  ] },
+  { type: "p", text: "**Standard deviation** shows how spread out values are around the mean. In a **normal (bell-shaped) distribution**, mean = median = mode, and about **68%** of values lie within 1 SD, **95%** within 2 SD and **99.7%** within 3 SD of the mean. The median is preferred when data are skewed." },
+  { type: "h", text: "5 · Vital statistics" },
+  { type: "table", head: ["Rate", "Formula"], rows: [
+    ["Crude birth rate", "Live births in the year ÷ mid-year population × 1,000"],
+    ["Crude death rate", "Deaths in the year ÷ mid-year population × 1,000"],
+    ["Infant mortality rate", "Deaths under 1 year ÷ live births × 1,000"],
+    ["Maternal mortality ratio", "Maternal deaths ÷ live births × 100,000"],
+    ["Incidence", "New cases in a period ÷ population at risk"],
+    ["Prevalence", "All existing cases at a time ÷ total population"],
+  ] },
+  { type: "h", text: "6 · Testing hypotheses" },
+  { type: "list", items: [
+    "**Null hypothesis (H₀):** no difference or relationship; **alternative (H₁):** there is one",
+    "**p < 0.05** is usually taken as statistically significant (less than 5% probability the result happened by chance)",
+    "**Type I error:** rejecting a true H₀ (false positive); **Type II error:** accepting a false H₀ (false negative)",
+    "Common tests: **chi-square** (categorical data), **t-test** (compare two means), **correlation** (relationship between two variables)",
+  ] },
+  { type: "key", items: [
+    ["Mean", "Average; affected by extreme values"],
+    ["Median", "Middle value; best for skewed data"],
+    ["Mode", "Most frequent value"],
+    ["Significance", "p < 0.05"],
+  ] },
+  { type: "qa", items: [
+    ["Find the mean, median and mode of 2, 4, 4, 6, 9.", "Mean 25 ÷ 5 = 5; median 4; mode 4."],
+    ["Differentiate incidence from prevalence.", "Incidence counts new cases in a period among those at risk; prevalence counts all existing cases (new and old) at a point in time."],
+  ] },
+]);
+
+export const GEN_TEACHING_LESSON = L("principles-of-teaching", "Principles and practice of teaching (GST 310)",
+  "Principles of learning, learning domains, teaching methods and aids, writing objectives, the lesson plan and planning a health talk.", 13, [
+  { type: "p", text: "Nurses teach patients, families, communities and students. **Teaching** is a planned activity to help someone learn; **learning** is a relatively permanent change in knowledge, skills or attitude resulting from experience." },
+  { type: "h", text: "1 · Domains of learning (Bloom)" },
+  { type: "table", head: ["Domain", "Concerned with", "Nursing example"], rows: [
+    ["Cognitive", "Knowledge and thinking", "Explaining the signs of hypoglycaemia"],
+    ["Psychomotor", "Physical skills", "Teaching insulin injection technique"],
+    ["Affective", "Attitudes, values, feelings", "Accepting a colostomy; motivating to stop smoking"],
+  ] },
+  { type: "p", text: "Bloom's cognitive levels (lowest to highest): remember, understand, apply, analyse, evaluate, create." },
+  { type: "h", text: "2 · Principles of adult learning (Knowles' andragogy)" },
+  { type: "list", items: [
+    "Adults are self-directed and bring experience",
+    "They learn what is relevant to their life and problems",
+    "They want to apply learning immediately",
+    "Readiness to learn is linked to need (e.g. a new diagnosis)",
+  ] },
+  { type: "h", text: "3 · Teaching methods" },
+  { type: "table", head: ["Method", "Best for"], rows: [
+    ["Lecture", "Large groups, giving information"],
+    ["Discussion / group work", "Attitudes, sharing experience"],
+    ["Demonstration and return demonstration", "Skills (e.g. ORS preparation, breastfeeding positions)"],
+    ["Role play and simulation", "Communication skills, emergencies"],
+    ["Case study and problem-based learning", "Clinical reasoning"],
+    ["Clinical teaching and bedside teaching", "Real patients, skills and judgement"],
+  ] },
+  { type: "p", text: "**Teaching aids** include chalkboard/whiteboard, flip charts, posters, models, real objects, slides and videos. Choose aids that suit the audience, are visible, simple and culturally acceptable." },
+  { type: "h", text: "4 · Writing objectives" },
+  { type: "p", text: "Objectives should be **SMART** and use **action verbs** (state, list, demonstrate, explain), not vague words like \"know\" or \"understand\". Example: \"By the end of the session, mothers will demonstrate correct preparation of ORS.\"" },
+  { type: "h", text: "5 · The lesson plan / health talk plan" },
+  { type: "steps", items: [
+    "Topic, target audience, date, time, venue and duration",
+    "Assessment of learners' needs and previous knowledge",
+    "Objectives (general and specific)",
+    "Introduction (greeting, attention getter, link to previous knowledge)",
+    "Content with method and teaching aids for each part",
+    "Learner activities and questions",
+    "Summary and conclusion",
+    "Evaluation (questions, return demonstration) and references",
+  ] },
+  { type: "tip", text: "**Evaluation** of teaching can be formative (during, to improve) or summative (at the end, to judge results). Return demonstration is the best evaluation of a skill." },
+  { type: "qa", items: [
+    ["Name the three domains of learning with an example each.", "Cognitive (knowing signs of dehydration), psychomotor (giving an injection), affective (accepting a diagnosis or changing an attitude)."],
+    ["List the parts of a lesson plan.", "Topic, audience, time/venue, objectives, introduction, content with methods and aids, learner activity, summary, evaluation and references."],
+  ] },
+]);
+
+export const GEN_ENTREPRENEURSHIP_LESSON = L("entrepreneurship", "Entrepreneurship in nursing (GST 321)",
+  "Meaning and history of entrepreneurship, qualities of an entrepreneur, types (small business, social, intrapreneurship), business opportunities for nurses, the business plan and sources of finance.", 12, [
+  { type: "p", text: "**Entrepreneurship** is the process of creating something new of value by devoting time and effort, taking financial, psychological and social risks, and receiving rewards of money and personal satisfaction (Hisrich and Peters). An **entrepreneur** sees an opportunity and brings together resources to use it." },
+  { type: "h", text: "1 · History and key thinkers" },
+  { type: "table", head: ["Thinker", "Idea"], rows: [
+    ["Richard Cantillon (18th century)", "First described the entrepreneur as a risk-bearer"],
+    ["Adam Smith (1776)", "Capital formation and the 'invisible hand'; gave little role to the entrepreneur"],
+    ["Joseph Schumpeter (1934)", "The entrepreneur as innovator; 'creative destruction'"],
+    ["David McClelland", "Need for achievement (n-Ach) drives entrepreneurs"],
+    ["Gifford Pinchot (1985)", "'Intrapreneurs' — entrepreneurs inside organisations"],
+  ] },
+  { type: "h", text: "2 · Qualities of an entrepreneur" },
+  { type: "list", items: [
+    "Vision and focus; goal setting (SMART)",
+    "Initiative, creativity and innovation",
+    "Willingness to take calculated risks and learn from failure",
+    "Self-motivation, hard work and perseverance",
+    "Time management, good human relations and emotional stability",
+  ] },
+  { type: "h", text: "3 · Types of entrepreneurship" },
+  { type: "table", head: ["Type", "Description"], rows: [
+    ["Small business", "Local businesses (shops, clinics, pharmacies) supporting the owner's family"],
+    ["Scalable start-up", "Aims at rapid growth, often with venture capital"],
+    ["Large company", "Innovation inside big firms (new products)"],
+    ["Social entrepreneurship", "Business methods used to solve social or health problems"],
+    ["Intrapreneurship", "Employees acting entrepreneurially within their organisation"],
+  ] },
+  { type: "h", text: "4 · Opportunities for nurses" },
+  { type: "list", items: [
+    "Home nursing and home health care services; elderly care",
+    "Private maternity and clinics (with NMCN/state registration)",
+    "Health education and consultancy, first aid training, school health",
+    "Sale of medical equipment and supplies; health apps and e-learning",
+    "Nutrition and wellness services; laboratory/diagnostic partnerships",
+  ] },
+  { type: "h", text: "5 · Starting a business" },
+  { type: "steps", items: [
+    "Identify an opportunity and assess feasibility (market survey, SWOT)",
+    "Write a **business plan**: executive summary, description, market analysis, marketing plan, operations, management, financial plan",
+    "Register the business (CAC) and obtain licences/permits",
+    "Raise finance: personal savings, family, cooperatives, bank loans, microfinance, government schemes, investors",
+    "Start, keep records, monitor and grow",
+  ] },
+  { type: "tip", text: "**Role in the economy:** entrepreneurs create jobs, mobilise savings (capital formation), introduce innovations, reduce poverty and promote balanced regional development." },
+  { type: "qa", items: [
+    ["List five qualities of a successful entrepreneur.", "Vision, risk-taking, creativity, self-motivation, hard work, time management, good human relations."],
+    ["Name four business opportunities for a nurse.", "Home nursing service, private clinic/maternity, health education consultancy, sale of medical supplies."],
+  ] },
+]);
+
+export const GEN_PSYCHOLOGY_LESSON = L("psychology", "Psychology for nurses (GST 120)",
+  "Schools of psychology, learning theories, motivation (Maslow), personality and Freud's structures, defence mechanisms, stress and coping, and stages of development.", 14, [
+  { type: "p", text: "**Psychology** is the scientific study of behaviour and mental processes. It helps the nurse understand patients' feelings, reactions to illness, learning and motivation." },
+  { type: "h", text: "1 · Schools of psychology" },
+  { type: "table", head: ["School", "Key people", "Main idea"], rows: [
+    ["Psychoanalytic", "Sigmund Freud", "Behaviour comes from unconscious drives and early childhood"],
+    ["Behaviourism", "Pavlov, Watson, Skinner", "Behaviour is learned through conditioning"],
+    ["Humanistic", "Maslow, Carl Rogers", "Free will, personal growth, self-actualisation"],
+    ["Cognitive", "Piaget", "How people think, remember and solve problems"],
+    ["Gestalt", "Wertheimer, Köhler", "The whole is more than the sum of its parts; insight learning"],
+  ] },
+  { type: "h", text: "2 · Learning theories" },
+  { type: "list", items: [
+    "**Classical conditioning (Pavlov):** a neutral stimulus (bell) paired with food comes to cause salivation",
+    "**Operant conditioning (Skinner):** behaviour followed by reward is repeated; positive reinforcement adds a reward, negative reinforcement removes something unpleasant, punishment reduces behaviour",
+    "**Social learning (Bandura):** learning by observing and imitating models",
+    "**Insight learning (Köhler):** sudden understanding of a problem",
+  ] },
+  { type: "h", text: "3 · Motivation — Maslow's hierarchy of needs" },
+  { type: "steps", items: [
+    "Physiological: air, food, water, sleep, elimination",
+    "Safety and security",
+    "Love and belonging",
+    "Self-esteem",
+    "Self-actualisation (reaching one's full potential)",
+  ] },
+  { type: "h", text: "4 · Personality" },
+  { type: "p", text: "Freud described the **id** (pleasure principle, instincts), **ego** (reality principle, balances) and **superego** (conscience, morals). His psychosexual stages are **oral, anal, phallic, latency and genital**. **Erikson** described eight psychosocial stages from trust vs mistrust (infancy) to integrity vs despair (old age)." },
+  { type: "table", head: ["Defence mechanism", "Example"], rows: [
+    ["Denial", "Refusing to believe a cancer diagnosis"],
+    ["Projection", "Blaming others for one's own feelings"],
+    ["Displacement", "Shouting at a relative after being angry with the doctor"],
+    ["Regression", "An adult patient behaving like a child"],
+    ["Rationalisation", "Giving acceptable excuses for behaviour"],
+    ["Sublimation", "Turning aggression into sport"],
+  ] },
+  { type: "h", text: "5 · Stress and coping" },
+  { type: "p", text: "**Selye's General Adaptation Syndrome:** alarm reaction → resistance → exhaustion. Coping may be **problem-focused** (acting on the cause) or **emotion-focused** (managing feelings). The nurse supports coping through information, support and relaxation." },
+  { type: "key", items: [
+    ["Psychology", "Study of behaviour and mental processes"],
+    ["Id / ego / superego", "Instinct / reality / conscience"],
+    ["Positive reinforcement", "Adding a reward to increase behaviour"],
+    ["Maslow", "Physiological needs first; self-actualisation last"],
+  ] },
+  { type: "qa", items: [
+    ["Explain Maslow's hierarchy and its use in nursing.", "Needs are met from basic (physiological, safety) to higher (love, esteem, self-actualisation); nurses use it to set priorities — e.g. airway and pain before teaching."],
+    ["Differentiate classical from operant conditioning.", "Classical: learning by association of two stimuli (Pavlov). Operant: learning from the consequences of behaviour — reinforcement or punishment (Skinner)."],
+  ] },
+]);
+
+export const GEN_SOCIOLOGY_LESSON = L("sociology", "Sociology and medical sociology (GST 113, GST 220)",
+  "Basic concepts (society, culture, socialisation, social institutions), the family, social stratification, the sick role, illness behaviour and the influence of culture on health in Nigeria.", 13, [
+  { type: "p", text: "**Sociology** is the scientific study of society, social relationships and human groups. **Medical sociology** studies how social factors influence health, illness and health care." },
+  { type: "h", text: "1 · Basic concepts" },
+  { type: "table", head: ["Concept", "Meaning"], rows: [
+    ["Society", "A group of people sharing a territory and culture, interacting together"],
+    ["Culture", "The total way of life: beliefs, values, norms, language, customs and material things"],
+    ["Socialisation", "The process by which people learn the culture of their society (family is the primary agent)"],
+    ["Norms and values", "Rules of behaviour and shared ideas of what is good"],
+    ["Social institutions", "Family, religion, education, economy, government, health"],
+    ["Social stratification", "Ranking of people into layers by wealth, power, prestige (class)"],
+    ["Social change", "Changes in culture and social structure over time (urbanisation, technology)"],
+  ] },
+  { type: "h", text: "2 · The family" },
+  { type: "list", items: [
+    "**Nuclear family:** parents and their children; **extended family:** includes grandparents, uncles, cousins (common in Nigeria)",
+    "Marriage forms: **monogamy** (one spouse), **polygamy** — **polygyny** (one man, several wives) and **polyandry** (one woman, several husbands)",
+    "Functions: reproduction, socialisation, economic support, emotional support and care of the sick",
+  ] },
+  { type: "h", text: "3 · Health and illness in society" },
+  { type: "p", text: "**Parsons' sick role:** the sick person is exempt from normal duties and not blamed for the illness, but must want to get well and seek and cooperate with competent help." },
+  { type: "list", items: [
+    "**Disease** is the biological abnormality; **illness** is the person's experience; **sickness** is the social role",
+    "**Illness behaviour** (Mechanic): how people notice symptoms and decide to seek care — affected by culture, education, cost and beliefs",
+    "Social determinants of health: income, education, housing, water and sanitation, gender, employment",
+    "Cultural beliefs (e.g. supernatural causes of illness, food taboos in pregnancy) affect use of health services; the nurse respects culture while correcting harmful practices",
+  ] },
+  { type: "tip", text: "**Traditional and orthodox medicine:** many Nigerians use both. Ask about herbal remedies and traditional practices without judging, and work with traditional birth attendants and community leaders." },
+  { type: "qa", items: [
+    ["Define socialisation and name three agents.", "The process of learning one's culture; agents include the family, school, peer group, religion and mass media."],
+    ["State the rights and duties of the sick role.", "Rights: exemption from normal duties and not being blamed. Duties: to want to recover and to seek and cooperate with competent help."],
+  ] },
+]);
+
+export const GEN_HEALTH_ECONOMICS_LESSON = L("health-economics", "Health economics (GST 320)",
+  "Basic economic concepts applied to health, demand and supply for health care, health financing in Nigeria (NHIS/NHIA), and economic evaluation (cost-benefit, cost-effectiveness).", 11, [
+  { type: "p", text: "**Economics** studies how people use **scarce resources** to meet **unlimited wants**. **Health economics** applies this to health and health care: how resources are allocated, how services are paid for and how to get the best health for the money spent." },
+  { type: "h", text: "1 · Key concepts" },
+  { type: "table", head: ["Concept", "Meaning"], rows: [
+    ["Scarcity", "Resources are limited compared with needs"],
+    ["Opportunity cost", "The value of the next best option given up when a choice is made"],
+    ["Demand", "Quantity of care people are willing and able to pay for at a given price"],
+    ["Supply", "Quantity of services providers are willing to offer at a given price"],
+    ["Efficiency", "Getting the most output (health) for the resources used"],
+    ["Equity", "Fair distribution of health resources according to need"],
+  ] },
+  { type: "h", text: "2 · Why health care is a special market" },
+  { type: "list", items: [
+    "Need is unpredictable (illness happens suddenly)",
+    "Information is unequal: the provider knows more than the patient",
+    "Externalities: one person's immunisation protects others",
+    "Some services are public goods (health education, vector control)",
+  ] },
+  { type: "h", text: "3 · Health financing" },
+  { type: "list", items: [
+    "**Out-of-pocket payment** — the main source in Nigeria; can cause catastrophic spending and poverty",
+    "**Government budget (tax)** — Abuja Declaration (2001) target: 15% of the national budget to health",
+    "**Health insurance** — National Health Insurance Authority (NHIA, formerly NHIS) and state schemes; community-based health insurance",
+    "Donors and NGOs; private employers",
+  ] },
+  { type: "h", text: "4 · Economic evaluation" },
+  { type: "table", head: ["Method", "Compares costs with"], rows: [
+    ["Cost-benefit analysis", "Benefits valued in money"],
+    ["Cost-effectiveness analysis", "Health outcomes in natural units (cost per life saved, per case prevented)"],
+    ["Cost-utility analysis", "Quality-adjusted life years (QALYs) or DALYs"],
+    ["Cost-minimisation", "The cheaper of two options with equal outcomes"],
+  ] },
+  { type: "qa", items: [
+    ["Define opportunity cost with a nursing example.", "The benefit lost from the next best alternative; e.g. using the ward budget to buy a new monitor means the money cannot be used to employ an extra nurse."],
+    ["List four sources of health financing in Nigeria.", "Out-of-pocket payments, government budget, health insurance (NHIA and state schemes), donors/NGOs."],
+  ] },
+]);
+
+export const GEN_HOME_HEALTH_LESSON = L("home-health-care", "Home health care nursing (GNS 323)",
+  "Meaning and history of home health care, the home visit and bag technique, the home care team, care of older adults, polypharmacy, advance directives, ethics and documentation.", 12, [
+  { type: "p", text: "**Home health care** is health care given to individuals and families in their own homes to promote health, help recovery, maintain independence or give comfort at the end of life. It is **client-centred** and involves the family." },
+  { type: "h", text: "1 · Background" },
+  { type: "list", items: [
+    "Demand is rising because of an **ageing population**, more **chronic diseases**, early hospital discharge and the high cost of hospital care",
+    "Lillian Wald founded the Henry Street Settlement (1893) and developed public health/visiting nursing",
+    "Common services: nursing care, physiotherapy, occupational therapy, speech therapy, medical social work, home health aides",
+  ] },
+  { type: "h", text: "2 · The home visit" },
+  { type: "steps", items: [
+    "**Pre-visit:** review records, set objectives, contact the family, prepare the bag",
+    "**Entry:** greet, introduce, explain purpose, build trust",
+    "**During:** assess the client, home and family; give care; teach; involve the family",
+    "**Ending:** summarise, plan the next visit, leave contact numbers",
+    "**Post-visit:** document (including homebound status), report and plan",
+  ] },
+  { type: "tip", text: "**Bag technique:** place the bag on a clean surface (newspaper), wash hands before opening, take out what is needed, keep used items separate, and wash hands before closing — so infection is not carried between homes." },
+  { type: "h", text: "3 · The older adult at home" },
+  { type: "table", head: ["System", "Normal ageing change", "Nursing point"], rows: [
+    ["Skin", "Thinner, drier, less elastic", "Prevent tears and pressure injuries"],
+    ["Musculoskeletal", "Less bone and muscle mass", "Fall prevention, safe home"],
+    ["Cardiovascular", "Stiffer vessels, higher systolic BP", "Monitor BP, watch postural drop"],
+    ["Respiratory", "Weaker muscles, less lung function", "Breathing exercises, vaccines"],
+    ["Senses", "Presbyopia, cataract, presbycusis", "Good light, clear speech"],
+  ] },
+  { type: "warn", text: "**Polypharmacy and the prescribing cascade:** a side effect of one drug treated as a new illness with another drug. Review all medicines (including herbal), discourage self-medication and use pill organisers." },
+  { type: "h", text: "4 · Ethics and legal issues" },
+  { type: "list", items: [
+    "**Autonomy** (the client's right to decide), **beneficence** (do good), **non-maleficence** (do no harm), **justice** (fairness)",
+    "**Advance directive:** written instructions for future care if the person cannot decide",
+    "**Living will:** states wishes about life-sustaining treatment (e.g. CPR, ventilation)",
+    "**Durable power of attorney for health care:** names a person to decide for the client",
+  ] },
+  { type: "qa", items: [
+    ["Explain the bag technique.", "Place the bag on a clean barrier, wash hands before opening, remove needed items, keep used items out of the bag, wash hands before closing, to prevent cross-infection between homes."],
+    ["List four members of the home health care team.", "Nurse, physiotherapist, occupational therapist, speech therapist, medical social worker, home health aide, doctor."],
+  ] },
+]);
+
+export const GEN_SEMINAR_LESSON = L("seminar-term-papers", "Seminar presentation and writing term papers (GNS 217, 228, 316)",
+  "Choosing a topic, structure of a term paper or seminar paper, literature search, referencing (APA), presenting with slides, answering questions and avoiding plagiarism.", 10, [
+  { type: "p", text: "A **seminar** is a small group session where a student presents a prepared paper on a topic and leads discussion. A **term paper** is a written assignment on a topic, based on reading and evidence." },
+  { type: "h", text: "1 · Structure of a seminar / term paper" },
+  { type: "steps", items: [
+    "Title page (title, name, matriculation number, course, date)",
+    "Abstract or introduction (background, purpose)",
+    "Objectives",
+    "Body (main content in clear headings), with nursing implications",
+    "Summary and conclusion; recommendations",
+    "References (APA style is common in nursing)",
+  ] },
+  { type: "h", text: "2 · Literature search" },
+  { type: "list", items: [
+    "Use textbooks, journals, government and WHO documents; online databases (PubMed, CINAHL, Google Scholar, AJOL)",
+    "Prefer recent (last 5–10 years) and credible sources",
+    "Take notes in your own words and record full reference details as you read",
+  ] },
+  { type: "h", text: "3 · Referencing (APA 7th edition basics)" },
+  { type: "table", head: ["Type", "Example"], rows: [
+    ["In-text", "(Adeyemi, 2022) or Adeyemi (2022) stated…"],
+    ["Journal article", "Adeyemi, T. (2022). Title of article. Journal Name, 12(3), 45–52."],
+    ["Book", "Okoro, A. (2020). Title of book (2nd ed.). Publisher."],
+  ] },
+  { type: "warn", text: "**Plagiarism** is presenting another person's words or ideas as your own. Avoid it by quoting with quotation marks and citations, paraphrasing in your own words and always citing sources." },
+  { type: "h", text: "4 · Presenting a seminar" },
+  { type: "list", items: [
+    "Rehearse and keep to time; arrive early to test equipment",
+    "Slides: few words per slide, large font, clear pictures, no reading word for word",
+    "Speak clearly, keep eye contact, use notes as prompts",
+    "Invite questions; answer honestly — if unsure, say you will find out",
+    "Moderator/chairperson introduces the speaker, keeps time and summarises discussion",
+  ] },
+  { type: "qa", items: [
+    ["What is plagiarism and how can it be avoided?", "Using another's work as your own; avoid it by citing sources, paraphrasing properly and quoting with references."],
+    ["List the components of a seminar paper.", "Title page, introduction, objectives, body, nursing implications, summary/conclusion, recommendations and references."],
+  ] },
+]);
+
+export const GEN_ENGLISH_LESSON = L("use-of-english", "Use of English for nurses (GST 110)",
+  "Parts of speech, sentence types, common errors, comprehension and summary, letter and report writing, and nursing documentation in clear English.", 11, [
+  { type: "p", text: "Good English helps nurses document clearly, teach patients, write reports and pass examinations. Errors in records can cause harm and legal problems." },
+  { type: "h", text: "1 · Parts of speech" },
+  { type: "table", head: ["Part", "Function", "Example"], rows: [
+    ["Noun", "Names a person, place, thing or idea", "patient, ward, pain"],
+    ["Pronoun", "Replaces a noun", "she, it, they"],
+    ["Verb", "Shows action or state", "administer, is"],
+    ["Adjective", "Describes a noun", "severe pain"],
+    ["Adverb", "Describes a verb, adjective or adverb", "breathing rapidly"],
+    ["Preposition", "Shows relationship", "in, on, under"],
+    ["Conjunction", "Joins words or clauses", "and, but, because"],
+    ["Interjection", "Expresses emotion", "Oh! Ouch!"],
+  ] },
+  { type: "h", text: "2 · Sentences" },
+  { type: "list", items: [
+    "**Simple:** one main clause — \"The patient slept well.\"",
+    "**Compound:** two main clauses joined — \"She ate breakfast, but she vomited later.\"",
+    "**Complex:** main clause + subordinate clause — \"Because his BP was high, the doctor was called.\"",
+    "**Subject–verb agreement:** \"The list of drugs **is** on the table\" (subject is *list*)",
+  ] },
+  { type: "h", text: "3 · Common errors" },
+  { type: "table", head: ["Wrong", "Correct"], rows: [
+    ["Patient was admitted yesterday at ward 3", "The patient was admitted to Ward 3 yesterday"],
+    ["He is having fever since Monday", "He has had a fever since Monday"],
+    ["Discuss about the care", "Discuss the care"],
+    ["Their/there/they're confused", "their (belongs to them), there (place), they're (they are)"],
+    ["Advise (noun)", "Advice is the noun; advise is the verb"],
+  ] },
+  { type: "h", text: "4 · Writing" },
+  { type: "list", items: [
+    "**Formal letter:** sender's address, date, recipient's address, salutation (Dear Sir/Madam), heading, body, closing (Yours faithfully), name and signature",
+    "**Report:** title, introduction, body (facts in order), conclusion, recommendations, name, signature and date",
+    "**Summary:** read carefully, pick main points, write in your own words in the stated number of words",
+    "**Nursing notes:** objective, accurate, brief, dated, timed and signed; use only approved abbreviations; write in ink; correct errors with a single line and initials",
+  ] },
+  { type: "qa", items: [
+    ["Correct: \"The nurse and the doctor was present.\"", "\"The nurse and the doctor **were** present\" — a compound subject joined by 'and' takes a plural verb."],
+    ["List four qualities of good nursing documentation.", "Accurate, objective, legible, brief, timely, dated, timed and signed."],
+  ] },
+]);
+
+export const GEN_PHYSICS_LESSON = L("applied-physics", "Applied physics in nursing (GST 111)",
+  "Units, force and levers in body mechanics, pressure (blood pressure, IV infusions, suction), heat and temperature, light, sound and electricity safety in nursing.", 12, [
+  { type: "p", text: "Physics explains many nursing procedures: how IV fluids flow, how suction works, why we use body mechanics, how thermometers and BP machines work and how to stay safe with electricity." },
+  { type: "h", text: "1 · Units (SI)" },
+  { type: "table", head: ["Quantity", "SI unit"], rows: [
+    ["Length", "metre (m)"],
+    ["Mass", "kilogram (kg)"],
+    ["Time", "second (s)"],
+    ["Temperature", "kelvin (K); in practice °C"],
+    ["Force", "newton (N)"],
+    ["Pressure", "pascal (Pa); BP in mmHg (1 kPa ≈ 7.5 mmHg)"],
+    ["Energy", "joule (J)"],
+  ] },
+  { type: "h", text: "2 · Force, gravity and levers (body mechanics)" },
+  { type: "list", items: [
+    "**Centre of gravity:** keep the load close to your body and your base of support wide (feet apart) for stability",
+    "Bend the knees, not the back; use the strong leg muscles",
+    "**Levers:** the forearm is a third-class lever (effort between fulcrum and load), so lifting with the arms extended needs much more force",
+    "Friction: reduce it with slide sheets to move patients; increase it with non-slip shoes",
+  ] },
+  { type: "h", text: "3 · Pressure in nursing" },
+  { type: "list", items: [
+    "**Pressure = force ÷ area:** a small area gives high pressure — explains pressure ulcers over bony points and why sharp needles enter easily",
+    "**IV infusion:** fluid flows by gravity; raising the bag increases pressure and flow (about 1 m above the vein is usual)",
+    "**Suction:** works by creating a pressure lower than atmospheric",
+    "**Pascal's principle:** pressure in a fluid is transmitted equally in all directions (e.g. water beds, hydraulic beds)",
+    "**Siphon:** used in gastric lavage and underwater-seal drainage — the bottle is kept below the chest",
+  ] },
+  { type: "h", text: "4 · Heat and temperature" },
+  { type: "table", head: ["Method of heat transfer", "Nursing example"], rows: [
+    ["Conduction (direct contact)", "Ice packs, hot water bottles (risk of burns)"],
+    ["Convection (moving air or fluid)", "Fans for fever, warm air blankets"],
+    ["Radiation (rays)", "Radiant warmer for newborns, heat loss from uncovered skin"],
+    ["Evaporation", "Tepid sponging, sweating"],
+  ] },
+  { type: "p", text: "Conversion: **°F = (°C × 9/5) + 32**; **°C = (°F − 32) × 5/9**. Example: 37 °C = 98.6 °F." },
+  { type: "h", text: "5 · Light, sound and electricity" },
+  { type: "list", items: [
+    "Lenses: **concave** corrects myopia; **convex** corrects hypermetropia",
+    "Sound: ultrasound uses high-frequency sound waves; noise above about 85 dB damages hearing",
+    "Electricity: check cables and plugs, keep liquids away, use earthed equipment, never handle with wet hands; patients with pacemakers need care with diathermy and MRI",
+  ] },
+  { type: "qa", items: [
+    ["Why should a nurse stand with feet apart when lifting?", "It widens the base of support and keeps the centre of gravity within it, giving stability and reducing back strain."],
+    ["Explain why an underwater-seal drainage bottle must stay below the patient's chest.", "So that fluid and air drain by gravity and the water seal is not siphoned back into the chest."],
+  ] },
+]);
+
+export const GEN_CHEMISTRY_LESSON = L("applied-chemistry", "Applied chemistry in nursing (GST 112)",
+  "Matter, elements and compounds, acids, bases and pH, solutions and concentrations, osmosis and tonicity, electrolytes, and chemistry of disinfectants and drugs.", 12, [
+  { type: "p", text: "Chemistry helps nurses understand body fluids, drugs, IV solutions, disinfectants and laboratory results." },
+  { type: "h", text: "1 · Basic terms" },
+  { type: "table", head: ["Term", "Meaning", "Example"], rows: [
+    ["Element", "Pure substance of one type of atom", "Oxygen (O), sodium (Na)"],
+    ["Compound", "Two or more elements chemically combined", "Water (H₂O), sodium chloride (NaCl)"],
+    ["Mixture", "Substances mixed without chemical bonding", "Air, normal saline"],
+    ["Ion", "Charged atom: cation (+), anion (−)", "Na⁺, K⁺, Cl⁻, HCO₃⁻"],
+  ] },
+  { type: "h", text: "2 · Acids, bases and pH" },
+  { type: "list", items: [
+    "pH scale 0–14: below 7 is **acidic**, 7 is **neutral**, above 7 is **alkaline (basic)**",
+    "**Normal blood pH 7.35–7.45**; below 7.35 = acidosis; above 7.45 = alkalosis",
+    "Gastric juice is very acidic (pH about 1.5–3.5); urine is usually slightly acidic (about 4.5–8)",
+    "**Buffers** resist changes in pH — the bicarbonate/carbonic acid system is the main blood buffer; lungs remove CO₂ and kidneys excrete H⁺",
+    "**Neutralisation:** acid + base → salt + water (e.g. antacids neutralise stomach acid)",
+  ] },
+  { type: "h", text: "3 · Solutions and concentration" },
+  { type: "list", items: [
+    "**Solute** dissolves in a **solvent** (water in the body) to form a **solution**",
+    "Percentage: **0.9% NaCl = 0.9 g in 100 ml (9 g per litre)**; 5% dextrose = 5 g in 100 ml",
+    "Units: mg/ml, mmol/L (electrolytes), mEq/L",
+  ] },
+  { type: "h", text: "4 · Osmosis and tonicity" },
+  { type: "table", head: ["Solution", "Effect on cells", "Example"], rows: [
+    ["Isotonic", "No net water movement", "0.9% saline, Ringer's lactate"],
+    ["Hypotonic", "Water moves into cells (they swell, may burst)", "0.45% saline"],
+    ["Hypertonic", "Water moves out of cells (they shrink)", "3% saline, 10% and 50% dextrose"],
+  ] },
+  { type: "p", text: "**Osmosis** is movement of water through a semi-permeable membrane from low to high solute concentration. **Diffusion** is movement of particles from high to low concentration (e.g. O₂ and CO₂ in the lungs)." },
+  { type: "h", text: "5 · Chemistry in infection control and drugs" },
+  { type: "list", items: [
+    "**Chlorine** (bleach, sodium hypochlorite) — 0.5% for spills and decontamination; corrodes metal",
+    "**Alcohols** (70% ethanol/isopropyl) — skin antisepsis, hand rub",
+    "**Hydrogen peroxide** — oxidising agent",
+    "**Chlorhexidine** and **povidone-iodine** — skin antiseptics",
+    "Oxygen supports combustion — no naked flames or smoking near oxygen",
+  ] },
+  { type: "qa", items: [
+    ["How many grams of sodium chloride are in 1 litre of normal saline?", "9 g (0.9 g per 100 ml)."],
+    ["What happens to red blood cells placed in a hypotonic solution?", "Water enters by osmosis; they swell and may burst (haemolysis)."],
+  ] },
+]);
+
+export const GEN_COURSES_MODULE = {
+  id: "gen-curriculum-courses", featured: true, title: "Curriculum Courses Explained", icon: "🗂️",
+  description: "Emergency and disaster nursing, communication and counselling, biostatistics, teaching, entrepreneurship, psychology, sociology, health economics, home health care, seminar writing, English, physics and chemistry — the curriculum courses explained in simple words.",
+  lessons: [GEN_DISASTER_LESSON, GEN_COMMUNICATION_LESSON, GEN_BIOSTATISTICS_LESSON, GEN_TEACHING_LESSON, GEN_HOME_HEALTH_LESSON,
+    GEN_ENTREPRENEURSHIP_LESSON, GEN_PSYCHOLOGY_LESSON, GEN_SOCIOLOGY_LESSON, GEN_HEALTH_ECONOMICS_LESSON, GEN_SEMINAR_LESSON,
+    GEN_ENGLISH_LESSON, GEN_PHYSICS_LESSON, GEN_CHEMISTRY_LESSON],
+};
