@@ -2,6 +2,7 @@
 // lessons plus Critical Care lessons that are also on their syllabus.
 import { GEN_LEARNING_MODULES } from "./genLessons.js";
 import { MID_LEARNING_MODULES } from "./midLessons.js";
+import { GEN_CLASS_NOTES_MODULE } from "./genClassNotes.js";
 import { NURSING_THEORIES_LESSON, OBSTETRIC_EMERG_LESSON } from "../lessons/curriculumGaps2.js";
 import { BLS_LESSON } from "../lessons/blsExplained.js";
 import { SHOCK_LESSON } from "../lessons/shockExplained.js";
@@ -34,7 +35,8 @@ const MID_SECTION = MID_LEARNING_MODULES.find(m => m.id === "mid-core");
 export const GEN_ALL_MODULES = [
   ...GEN_LEARNING_MODULES,
   { ...MID_SECTION, title: "Midwifery Section", icon: "🤰", featured: true,
-    description: "Reproductive anatomy, antenatal care, labour, puerperium and breastfeeding, the newborn, complications, obstetric emergencies, family planning, drugs and the midwife's role." },
+    description: "Reproductive anatomy, antenatal care, labour, puerperium and breastfeeding, the newborn, complications, obstetric emergencies, family planning, drugs, maternal nutrition, the Labour Care Guide and the midwife's role." },
+  GEN_CLASS_NOTES_MODULE,
   { id: "gen-emergencies", title: "Emergencies & Acute Care", icon: "🚨",
     description: `Resuscitation, shock, sepsis, anaphylaxis, fluids and blood. ${SHARED}`,
     lessons: [BLS_LESSON, SHOCK_LESSON, SEPSIS_LESSON, ANAPHYLAXIS_LESSON, FLUIDS_LESSON, HAEM_LESSON, OBSTETRIC_EMERG_LESSON] },

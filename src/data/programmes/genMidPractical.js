@@ -129,9 +129,319 @@ export const GEN_OSCE = [
       [1, "Record on the card and register and give the next appointment (10 weeks)", "Ensures completion of the schedule."],
     ]],
   ]),
+  station(FOUND, { slug: "gen-occupied-bed", title: "Changing an occupied bed", category: "Basic care",
+    source: "NMCN General Nursing examination May 2021, procedure station 1 (style)",
+    scenario: "Mr B is on complete bed rest. Change his bed linen while he remains in bed." }, [
+    ["Preparation", [
+      [0.25, "Explain the purpose and procedure to the client", "Gains cooperation."],
+      [0.25, "Perform hand hygiene and gather clean linen in the order of use", "Prevents cross-infection and saves time."],
+      [0.25, "Close the door or curtain and screen the bed", "Privacy and dignity."],
+      [0.25, "Put the client's belongings safely in the locker", "Prevents loss or damage."],
+    ]],
+    ["First side", [
+      [0.5, "Move the pillow to one side and help the client turn towards the far side; leave the top sheet covering them", "The client stays covered and safe."],
+      [0.5, "Loosen the bottom linen on the near side and fanfold (roll) the soiled linen close to the client's back", "Soiled linen is contained."],
+      [0.25, "Wipe the mattress with a damp cloth and dry it", "Cleanliness."],
+      [0.5, "Place the clean bottom sheet with the centre fold near the client's back; tuck in at the head with a mitred corner, then at the foot and along the side", "Mitred corners keep the sheet tight and smooth."],
+      [0.5, "Place the mackintosh and draw sheet and tuck them in together", "Protects the mattress."],
+    ]],
+    ["Second side", [
+      [0.5, "Help the client roll over the folded linen to the clean side; readjust the pillow and top sheet; move to the other side", "Safe turning."],
+      [0.5, "Remove the soiled linen into the linen bag without shaking it or holding it against your uniform", "Prevents spreading microorganisms."],
+      [0.5, "Pull the clean linen through, pull taut, tuck in and mitre the corners; tuck in the mackintosh and draw sheet", "Wrinkles cause pressure injuries."],
+    ]],
+    ["Completion", [
+      [0.5, "Return the client to the centre of the bed, change the pillow case and top linen, leave a toe pleat", "Comfort and freedom of foot movement."],
+      [0.25, "Put the bed in the low position, raise side rails if needed and place the call bell within reach", "Safety."],
+      [0.25, "Dispose of linen correctly, perform hand hygiene and document", "Infection control and records."],
+    ]],
+  ]),
+  station(FOUND, { slug: "gen-oral-care-unconscious", title: "Oral care for an unconscious patient", category: "Basic care",
+    source: "NMCN General Nursing examination May 2021, procedure station 3 (style)",
+    scenario: "Mrs C is unconscious after a stroke. Give her oral (mouth) care." }, [
+    ["Preparation", [
+      [0.5, "Introduce yourself, tell the patient what you are going to do (hearing may be intact) and provide privacy", "Respect and dignity."],
+      [0.5, "Position her on her side (or head turned to the side) with the head of the bed slightly raised", "Lets fluid drain out of the mouth and prevents aspiration."],
+      [0.5, "Wash hands and put on gloves", "Infection control."],
+      [0.5, "Place a mackintosh or towel under the chin and a kidney dish under the cheek", "Protects bedding and collects fluid."],
+    ]],
+    ["Procedure", [
+      [0.5, "Open the mouth gently with a padded tongue depressor; never put your fingers in an unconscious patient's mouth", "She may bite involuntarily."],
+      [0.5, "Inspect the teeth, gums, tongue and mucosa with a torch; note bleeding, ulcers, coating or dryness", "Baseline assessment."],
+      [1, "Clean the teeth from gum to crown, then the gums, cheeks, palate and tongue from inside outwards using moistened swabs, one swab per stroke", "Removes debris without pushing it to the back of the throat."],
+      [0.5, "Use only a small amount of fluid and suction the mouth as needed", "Prevents aspiration."],
+      [0.5, "Apply petroleum jelly or lip balm to the lips", "Prevents cracking."],
+    ]],
+    ["Completion", [
+      [0.5, "Return her to a comfortable lateral position, raise side rails and lower the bed", "Safety."],
+      [0.5, "Discard swabs and gloves, wash hands", "Infection control."],
+      [0.5, "Document the condition of the mouth and the care given; repeat at least every 2–4 hours", "Unconscious patients mouth-breathe and their mouths dry quickly."],
+    ]],
+  ]),
+  station(PHARM, { slug: "gen-intradermal-injection", title: "Administering an intradermal injection (e.g. Mantoux test)", category: "Medication",
+    source: "NMCN General Nursing examination May 2021, procedure station 5 (style)",
+    scenario: "Mrs D needs a tuberculin (Mantoux) skin test. Give the intradermal injection." }, [
+    ["Preparation", [
+      [0.5, "Verify the order and check the drug, dose and expiry date", "The rights of medication."],
+      [0.5, "Draw up the dose (usually 0.1 ml) aseptically in a 1 ml (tuberculin) syringe with a 25–27 G needle", "Small, precise volume."],
+      [0.5, "Explain the procedure, perform hand hygiene and put on gloves", "Consent and infection control."],
+      [0.5, "Select the site: inner (ventral) forearm, about a hand's width below the elbow, free of hair and lesions", "Easy to read and to see reactions."],
+      [0.5, "Clean the site with an alcohol swab and allow it to dry", "Wet alcohol can interfere with the reaction."],
+    ]],
+    ["Procedure", [
+      [0.5, "Stretch the skin taut and insert the needle bevel up at an angle of 5–15° until the bevel is just under the epidermis", "The drug must stay in the dermis."],
+      [1, "Inject slowly until a small pale bleb (wheal) forms", "A wheal confirms intradermal placement."],
+      [0.5, "Withdraw the needle; do not massage the site", "Massaging disperses the drug and spoils the result."],
+      [0.5, "Circle the site with a pen and tell the patient not to scratch or wash it hard", "Makes reading possible."],
+    ]],
+    ["Completion", [
+      [0.5, "Observe for adverse reactions; dispose of sharps immediately without recapping", "Safety."],
+      [0.5, "Document drug, site and time; for the Mantoux test, read the induration (not redness) after 48–72 hours", "The result is read in mm of induration."],
+    ]],
+  ]),
+  station(INF, { slug: "gen-sterile-gloves-ppe", title: "Donning and removing sterile gloves and PPE", category: "Infection control",
+    source: "NMCN General Nursing examination May 2021, stations 7 & 8 (style)",
+    scenario: "Put on and remove a pair of sterile gloves correctly, then explain the order for putting on and removing full PPE." }, [
+    ["Sterile gloves – putting on", [
+      [0.5, "Remove jewellery and wrist watch; wash hands for at least 20 seconds and dry", "Reduces contamination."],
+      [0.5, "Open the outer pack and place the inner wrapper on a clean, dry surface at waist level; open it touching only the outer edges", "Keeps the gloves sterile."],
+      [1, "Pick up the first glove by its folded cuff (inside surface) and pull it on, touching only the inside", "The bare hand must touch only the inside of the glove."],
+      [1, "Slide the gloved fingers under the cuff of the second glove (outside surface) and pull it on; adjust fingers, touching sterile to sterile only", "Gloved hand touches only the sterile outside."],
+    ]],
+    ["Sterile gloves – removing", [
+      [1, "Grasp the outside of one glove at the wrist and peel it off inside out; hold it in the gloved hand", "Contaminated surfaces stay inside."],
+      [1, "Slide an ungloved finger under the cuff of the remaining glove and peel it off over the first glove", "Bare skin touches only the clean inside."],
+      [0.5, "Discard and perform hand hygiene", "Gloves are not a substitute for hand hygiene."],
+    ]],
+    ["Full PPE", [
+      [1, "Putting on: gown → mask/respirator → goggles or face shield → gloves", "Gloves go on last so they cover the gown cuffs."],
+      [1, "Removing: gloves → goggles/face shield → gown → mask/respirator (outside the room), then hand hygiene", "The most contaminated items come off first; the respirator is removed last, outside the room."],
+    ]],
+  ]),
+  station(FOUND, { slug: "gen-bedpan", title: "Assisting a patient with a bedpan", category: "Elimination",
+    source: "NMCN General Nursing examination May 2021, procedure station 9 (style)",
+    scenario: "Mrs E is on bed rest and wants to pass stool. Help her to use the bedpan." }, [
+    ["Preparation", [
+      [0.25, "Greet the patient and explain what you will do", "Reduces embarrassment."],
+      [0.25, "Wash hands and put on gloves; screen the bed and close windows", "Infection control and privacy."],
+      [0.5, "Warm a metal bedpan with warm water and dry it; place toilet paper in the pan", "A cold pan is uncomfortable; paper makes cleaning easier."],
+      [0.5, "Place a mackintosh and draw sheet under the buttocks", "Protects the bed."],
+    ]],
+    ["Placing the bedpan", [
+      [0.5, "Lower the bed, ask the patient to lie on her back with knees bent and feet flat", "Safe position for lifting the hips."],
+      [1, "Ask her to raise her hips (support the lower back with one hand) and slide the bedpan under with the wide end towards the back; if she cannot lift, roll her to the side, place the pan against the buttocks and roll her back", "Correct placement prevents spillage and skin injury."],
+      [0.5, "Raise the head of the bed about 30–45° (if not contraindicated)", "A natural sitting position helps defecation."],
+      [0.5, "Cover her, place toilet paper and the call bell within reach and give privacy, checking back in a few minutes", "Dignity and safety."],
+    ]],
+    ["Removing the bedpan", [
+      [0.5, "With clean gloves, lower the head of the bed, hold the pan steady and remove it as she raises her hips or rolls", "Prevents spillage."],
+      [0.5, "Clean the perineal area from front to back (help her if needed) and let her wash her hands", "Hygiene and prevention of UTI."],
+      [0.5, "Observe the contents (colour, amount, consistency, blood, odour) before emptying; collect a specimen if ordered", "Important assessment data."],
+      [0.5, "Empty and clean the pan, remove gloves, wash hands, leave her comfortable and document", "Infection control and records."],
+    ]],
+  ]),
+  station(MED, { slug: "gen-oxygen", title: "Oxygen administration by nasal cannula", category: "Respiratory",
+    source: "Class OSCE guide (procedure station 1)",
+    scenario: "Mrs F has an asthmatic attack. Administer oxygen by nasal cannula as prescribed." }, [
+    ["Preparation", [
+      [0.5, "Verify the prescription: method, flow rate (e.g. 2–4 L/min) or target saturation", "Oxygen is a drug."],
+      [0.5, "Place a 'No smoking – oxygen in use' sign; remove sources of sparks or flames", "Oxygen strongly supports combustion."],
+      [0.5, "Wash hands, explain the procedure and obtain consent", "Cooperation and infection control."],
+      [0.5, "Sit the patient up in semi- or high-Fowler's position", "Improves lung expansion."],
+    ]],
+    ["Procedure", [
+      [0.5, "Attach the cannula to the humidifier/flowmeter and set the prescribed flow; check that oxygen flows", "Correct dose."],
+      [0.5, "Insert the prongs into the nostrils, curve pointing down; loop tubing over the ears and adjust under the chin", "Comfort and secure fit."],
+      [0.5, "Check SpO₂, respiratory rate, colour and pulse before and after starting", "Evaluates the response."],
+    ]],
+    ["Ongoing care", [
+      [0.5, "Inspect nostrils, cheeks and ears for pressure areas and dryness at least every 4 hours; give mouth care", "Prevents skin breakdown and dry mucosa."],
+      [0.5, "Monitor for signs of hypoxia and oxygen toxicity; in COPD aim for SpO₂ 88–92%", "Too much oxygen can depress breathing in CO₂ retainers."],
+      [0.5, "Wash hands and document flow rate, method, observations and response", "Records."],
+    ]],
+  ]),
+  station(FOUND, { slug: "gen-tepid-sponging", title: "Tepid sponging of a febrile patient", category: "Basic care",
+    source: "Class OSCE practicals",
+    scenario: "Master G has a temperature of 39.8 °C. Give tepid sponging." }, [
+    ["Preparation", [
+      [0.5, "Explain the procedure, gain consent, screen the bed and close windows", "Privacy and prevents chills."],
+      [0.5, "Wash hands; take and record the baseline temperature", "Allows evaluation."],
+      [0.5, "Prepare tepid water (about 27–32 °C; test with a bath thermometer or the elbow)", "Cold water causes shivering, which raises temperature."],
+      [0.5, "Undress the patient, keep the genital area covered and place a bath towel underneath", "Dignity and protects bedding."],
+    ]],
+    ["Procedure", [
+      [0.5, "Sponge the face, leaving drops of water to evaporate; place a cool wet flannel on the forehead", "Evaporation removes heat."],
+      [1, "Sponge the arms, chest, abdomen and legs with long gentle strokes, leaving the skin damp; place cool compresses in the axillae and groins", "Large superficial vessels lie in the axillae and groins."],
+      [0.5, "Turn the patient and sponge the back and buttocks", "Covers a large surface area."],
+      [0.5, "Change the water when it warms; stop if the patient shivers or looks pale/cyanosed", "Shivering generates heat."],
+    ]],
+    ["Completion", [
+      [0.5, "Dry lightly, dress in light clothing and cover with a sheet only", "Avoids overheating again."],
+      [0.5, "Give oral fluids and any prescribed antipyretic", "Fever increases fluid loss."],
+      [0.5, "Recheck temperature after 30 minutes, record and report; repeat if needed", "Evaluates the effect."],
+    ]],
+  ]),
+  station(MED, { slug: "gen-urine-testing", title: "Ward urine testing (urinalysis with reagent strip)", category: "Elimination",
+    source: "Class OSCE practicals",
+    scenario: "Test this urine specimen and report your findings." }, [
+    ["Preparation", [
+      [0.5, "Check requirements: fresh urine in a clean container, reagent strips within expiry, gloves, colour chart, urinometer, litmus paper", "Accurate results need fresh urine and valid strips."],
+      [0.5, "Wash hands and put on gloves", "Infection control."],
+    ]],
+    ["Physical examination", [
+      [1, "Observe the colour, clarity, deposits and odour", "E.g. cloudy urine suggests infection; tea-coloured urine suggests bilirubin."],
+      [0.5, "Measure the volume", "Shows output."],
+      [1, "Measure specific gravity with a urinometer (normal 1.010–1.030)", "Shows concentration."],
+      [0.5, "Test the reaction with litmus: blue → red = acid; red → blue = alkaline", "Normal urine is slightly acidic."],
+    ]],
+    ["Reagent strip test", [
+      [0.5, "Remove one strip and close the bottle immediately", "Moisture spoils the strips."],
+      [1, "Dip the strip briefly in the urine, tap off the excess and hold it horizontally", "Prevents mixing of reagents."],
+      [1, "Read each pad against the colour chart at the stated time (protein, glucose, ketones, blood, pH, SG, leucocytes, nitrites)", "Reading too early or late gives false results."],
+    ]],
+    ["Completion", [
+      [0.5, "Discard the strip and urine properly, clean equipment, wash hands", "Infection control."],
+      [1, "Document and report abnormal findings (e.g. protein in a pregnant woman, glucose, ketones)", "Abnormal results need action."],
+    ]],
+  ]),
+  station(MED, { slug: "gen-ear-irrigation", title: "Ear irrigation (syringing)", category: "ENT",
+    source: "NMCN 2019 / class OSCE practicals",
+    scenario: "Mr H has impacted wax in the left ear that has been softened with oil drops for 3 days. Irrigate the ear." }, [
+    ["Preparation", [
+      [0.5, "Confirm the order; ask about ear surgery, perforation or discharge (contraindications)", "Irrigation through a perforation can cause infection."],
+      [0.5, "Explain, gain consent, screen, wash hands and put on gloves", "Cooperation and infection control."],
+      [0.5, "Seat the patient with the head tilted towards the affected side; cover the shoulder with a towel and ask him to hold the receiver under the ear", "Fluid drains into the receiver."],
+      [0.5, "Warm the solution to body temperature (about 37 °C)", "Cold or hot fluid causes dizziness and nausea."],
+    ]],
+    ["Procedure", [
+      [0.5, "Inspect the ear with an otoscope", "Confirms wax and an intact drum."],
+      [1, "Straighten the canal by pulling the pinna upwards and backwards (downwards and backwards in young children)", "Allows fluid to reach the wax."],
+      [1, "Direct a gentle steady stream along the roof of the canal; let fluid flow out freely; stop if pain or dizziness occurs", "Fluid gets behind the wax without hitting the drum."],
+      [0.5, "Re-inspect and repeat as needed; dry the outer ear", "Confirms clearance."],
+    ]],
+    ["Completion", [
+      [0.5, "Ask the patient to lie on the treated side for a few minutes to drain", "Removes remaining fluid."],
+      [0.5, "Observe the returned fluid, clean equipment, wash hands", "Assessment and infection control."],
+      [0.5, "Document the result and the patient's response", "Records."],
+    ]],
+  ]),
+  station(MED, { slug: "gen-tracheostomy-care", title: "Tracheostomy care and suctioning", category: "Respiratory",
+    source: "Class OSCE guide (procedure station 5)",
+    scenario: "Mr I has a tracheostomy with an inner cannula. Suction the tube and give tracheostomy care." }, [
+    ["Preparation", [
+      [0.25, "Introduce yourself, confirm identity, explain and provide privacy", "The patient cannot speak; give a way to communicate."],
+      [0.25, "Wash hands; place in semi-Fowler's position", "Lung expansion."],
+      [0.5, "Set up a sterile field: saline, cleaning solution, brush, suction catheters, dressing and ties; check the suction works (adults 80–150 mmHg)", "Preparation for asepsis."],
+    ]],
+    ["Suctioning", [
+      [0.5, "Pre-oxygenate if needed; put on sterile glove(s)", "Prevents hypoxia."],
+      [1, "Insert the catheter without suction until resistance or cough, withdraw slightly, then apply intermittent suction while rotating and withdrawing; no more than 10–15 seconds", "Limits hypoxia and mucosal damage."],
+      [0.5, "Allow rest and reoxygenation between passes; note amount, colour and consistency of secretions", "Assessment."],
+    ]],
+    ["Inner cannula and stoma care", [
+      [0.5, "Unlock and remove the inner cannula along its curve; soak, clean with a brush and sterile saline, inspect against the light, rinse and reinsert and lock (or replace a disposable one)", "Keeps the airway clear."],
+      [0.5, "Clean around the stoma with saline-moistened gauze, one wipe per gauze, from the stoma outwards", "Prevents infection."],
+      [0.5, "Apply a pre-cut (keyhole) tracheostomy dressing under the flange; never cut ordinary gauze", "Loose fibres can be inhaled."],
+      [0.5, "Change ties with an assistant holding the tube; one finger should fit under the ties", "Prevents accidental decannulation."],
+    ]],
+    ["Completion", [
+      [0.25, "Make the patient comfortable with the call bell and a communication board within reach; keep a spare tube and tracheal dilator at the bedside", "Emergency readiness."],
+      [0.25, "Dispose of waste, wash hands and document", "Records."],
+    ]],
+  ]),
+  station(MED, { slug: "gen-enema", title: "Administering a cleansing enema", category: "Elimination",
+    source: "Class OSCE guide (procedure station 11) / NMCN 2019",
+    scenario: "Mrs J is to have a soap and water enema before a procedure. Administer it." }, [
+    ["Preparation", [
+      [0.5, "Check the order; explain the procedure and gain consent; screen", "Dignity."],
+      [0.5, "Prepare the solution at about 40 °C (test on the wrist); usual adult volume 500–1000 ml", "Too hot burns the mucosa; too cold causes cramps."],
+      [0.5, "Wash hands, put on gloves, place a mackintosh under the buttocks, bedpan or commode at hand", "Protects bedding."],
+      [0.5, "Position in left lateral (Sims') with the right knee flexed", "Follows the anatomy of the rectum and sigmoid colon."],
+    ]],
+    ["Procedure", [
+      [0.5, "Expel air from the tubing; lubricate the tip", "Air causes distension and cramps."],
+      [1, "Ask her to breathe out slowly and insert the tube gently about 7.5–10 cm towards the umbilicus", "Relaxes the anal sphincter."],
+      [1, "Hold the can 30–45 cm above the anus and run fluid slowly; lower it or pause if cramping", "Slow flow reduces discomfort."],
+      [0.5, "Withdraw the tube and ask her to retain the fluid for 5–10 minutes if possible", "Better results."],
+    ]],
+    ["Completion", [
+      [0.5, "Help her to the bedpan, commode or toilet; keep the call bell at hand", "Safety."],
+      [0.5, "Observe the result (colour, amount, consistency); clean and make comfortable", "Assessment."],
+      [0.5, "Wash hands and document the result", "Records."],
+    ]],
+  ]),
+  station(MED, { slug: "gen-colostomy-care", title: "Care of a colostomy (changing the bag)", category: "Elimination",
+    source: "NMCN 2019 OSCE checklist (style)",
+    scenario: "Mr K has a sigmoid colostomy. Change his colostomy bag and teach him stoma care." }, [
+    OPEN,
+    ["Procedure", [
+      [0.5, "Put on gloves; place a protective pad; remove the old bag gently from top to bottom, supporting the skin", "Prevents skin stripping."],
+      [0.5, "Empty/discard the bag; note the amount and nature of the effluent", "Assessment."],
+      [1, "Clean the stoma and skin with warm water and dry gently (no soap with oils, no alcohol)", "Stoma tissue is delicate; residue stops the bag sticking."],
+      [1, "Inspect the stoma: normally moist and pink-red; report pale, dusky/black, retracted, prolapsed stoma or sore skin", "Early detection of ischaemia and complications."],
+      [1, "Measure the stoma and cut the flange about 2–3 mm larger than the stoma; apply and press for 30 seconds", "Too large exposes skin to faeces; too small injures the stoma."],
+    ]],
+    ["Teaching", [
+      [1, "Teach diet (regular meals, fluids, avoid excess gas-forming food), when to empty (one-third to half full), and signs to report", "Promotes independence and body image."],
+    ]],
+    CLOSE,
+  ]),
+  station(FOUND, { slug: "gen-recovery-position", title: "Putting an unconscious patient in the recovery position", category: "Emergency",
+    source: "NMCN 2019 OSCE checklist (style)",
+    scenario: "Mr L is unconscious but breathing normally. Place him in the recovery position." }, [
+    ["Assessment", [
+      [0.5, "Check the scene is safe, check responsiveness, call for help", "Safety first."],
+      [1, "Open the airway (head tilt–chin lift) and check breathing for up to 10 seconds", "If not breathing normally, start CPR instead."],
+    ]],
+    ["Procedure", [
+      [1, "Kneel beside him, remove glasses and bulky items; place the near arm at right angles with the palm up", "Prepares for a safe roll."],
+      [1, "Bring the far arm across the chest and hold the back of the hand against the near cheek", "Supports the head during the roll."],
+      [1, "With the other hand, lift the far knee so the foot is flat on the ground, then pull on the knee to roll him towards you", "Uses the leg as a lever."],
+      [1, "Adjust the upper leg so hip and knee are at right angles; tilt the head back to keep the airway open", "A stable position with an open airway; fluid drains from the mouth."],
+    ]],
+    ["After", [
+      [1, "Monitor breathing continuously; turn to the other side after 30 minutes; document and hand over", "Prevents pressure on the lower arm and detects deterioration."],
+    ]],
+  ]),
+  station(MED, { slug: "gen-eye-irrigation", title: "Eye irrigation (chemical splash)", category: "Emergency",
+    source: "NMCN 2019 OSCE checklist (style)",
+    scenario: "Mrs M had a chemical splashed into her right eye. Irrigate the eye." }, [
+    ["Preparation", [
+      [0.5, "Act immediately; explain, gain consent, wash hands, put on gloves", "Chemical burns need urgent irrigation."],
+      [0.5, "Instil a local anaesthetic eye drop if prescribed and available (do not delay irrigation)", "Allows the eye to be held open."],
+      [0.5, "Position with the head tilted towards the affected side; towel and receiver at the cheek", "Fluid runs away from the other eye."],
+    ]],
+    ["Procedure", [
+      [1, "Hold the lids open and irrigate with normal saline (or clean water) from the inner canthus to the outer canthus", "Prevents contaminating the other eye or tear duct."],
+      [1, "Keep the nozzle 2–3 cm from the eye; ask her to look in all directions; evert the lids to wash the fornices", "Removes trapped particles."],
+      [1, "Continue for at least 15–30 minutes (or until pH is neutral if tested)", "Alkali burns need prolonged irrigation."],
+    ]],
+    ["Completion", [
+      [0.5, "Dry the face, cover the eye with a pad if ordered and refer to the eye doctor", "Further assessment."],
+      [0.5, "Document the chemical, duration, fluid used and response", "Records."],
+    ]],
+  ]),
+  station(MED, { slug: "gen-sputum-specimen", title: "Collecting a sputum specimen", category: "Respiratory",
+    source: "NMCN 2019 OSCE checklist (style)",
+    scenario: "Mr N has had a cough for 3 weeks. Collect a sputum specimen for AFB." }, [
+    ["Preparation", [
+      [0.5, "Check the request, label the sterile container (name, number, date, test)", "Prevents mix-ups."],
+      [0.5, "Explain that sputum comes from deep in the chest, not saliva; collect early morning before eating if possible", "Early morning samples are richest."],
+      [0.5, "Collect in a well-ventilated area or outdoors, away from others; wear a respirator mask", "TB is airborne."],
+    ]],
+    ["Procedure", [
+      [0.5, "Ask him to rinse the mouth with water (no antiseptic)", "Reduces food and mouth bacteria; antiseptic kills organisms."],
+      [1, "Ask him to take 2–3 deep breaths, then cough deeply and spit into the container without touching the inside", "Produces a true sputum sample."],
+      [0.5, "Collect at least 2–5 ml; close the lid tightly", "Enough for testing; prevents spills."],
+    ]],
+    ["Completion", [
+      [0.5, "Send to the laboratory promptly with the request form", "Delay alters results."],
+      [0.5, "Wash hands, document colour, amount and consistency", "Records."],
+    ]],
+  ]),
 ];
 
-const ANC = "Midwifery · Antenatal Care", LAB = "Midwifery · Labour & Delivery", NB = "Midwifery · Care of the Newborn", EMG = "Midwifery · Obstetric Emergencies", PUER = "Midwifery · Puerperium & Breastfeeding";
+const ANC = "Midwifery · Antenatal Care", FP = "Midwifery · Family Planning & Reproductive Health", LAB = "Midwifery · Labour & Delivery", NB = "Midwifery · Care of the Newborn", EMG = "Midwifery · Obstetric Emergencies", PUER = "Midwifery · Puerperium & Breastfeeding";
 
 export const MID_OSCE = [
   station(ANC, { slug: "mid-abdominal-exam", title: "Antenatal abdominal examination", category: "Midwifery · Antenatal",
@@ -242,6 +552,152 @@ export const MID_OSCE = [
       [1, "Danger signs: baby not feeding, fever, red painful breast", "Early treatment of mastitis."],
     ]],
     CLOSE,
+  ]),
+  station(EMG, { slug: "mid-nasg", title: "Application and removal of the non-pneumatic anti-shock garment (NASG)", category: "Midwifery · Emergencies",
+    source: "NMCN-style procedure checklist (class OSCE practicals)",
+    scenario: "Mrs M had a postpartum haemorrhage and is going into shock. Apply the non-pneumatic anti-shock garment, then explain and demonstrate how it is removed. Report as you go along.",
+  }, [
+    ["Preparation", [
+      [0.5, "Greet the woman, introduce yourself, explain the procedure and obtain consent", "Even in an emergency, a brief explanation reassures her and respects her rights."],
+      [1, "State the indication: obstetric haemorrhage with shock, e.g. PPH, APH, post-abortion bleeding, ruptured ectopic, while awaiting definitive treatment or transfer", "The NASG is a first-aid device that buys time; it does not replace oxytocics, fluids, blood or surgery."],
+      [1, "State the mechanism: circumferential pressure on the legs, pelvis and abdomen pushes blood from the lower body to the heart, brain and lungs and reduces blood flow to the pelvis and uterus", "Auto-transfusion of up to about 30% of blood volume to vital organs, and less bleeding from the uterus."],
+      [1, "State the contraindications: pregnancy with a live viable baby, bleeding above the diaphragm, mitral stenosis, heart failure or pulmonary hypertension", "Pressure on a pregnant uterus reduces blood flow to a live baby; bleeding above the diaphragm would be made worse; heart disease may be worsened by the extra return of blood."],
+      [0.5, "Wear gloves and apron; check the garment is complete and clean, open it flat and place the woman on it with the top segment (6) at the level of the lowest rib", "Correct position ensures the pressure ball sits over the umbilicus."],
+      [0.5, "Explain it is applied on a flat surface and can be applied by one person, one segment at a time, both legs at once if two people are available", "Speed matters; one trained person can apply it."],
+    ]],
+    ["Application (segments 1 → 6)", [
+      [1, "Segment 1: wrap and secure tightly around each ankle; check for a firm grip (fold segment 1 into 2 if she is short)", "Starting at the ankles pushes blood upwards towards the heart."],
+      [1, "Segment 2: around each calf; Segment 3: around each thigh, leaving the knees free so she can bend her legs", "Free knees allow movement and prevent discomfort."],
+      [1, "Segment 4: around the pelvis, lower edge at the level of the pubic bone", "Compresses the pelvic vessels."],
+      [2, "Segment 5: around the abdomen with the pressure ball directly over the umbilicus; then secure segment 6 over it", "The ball compresses the abdominal aorta and uterus, reducing pelvic blood flow."],
+      [1, "Check tightness: it should be firm, two fingers should just fit under the edge, and the Velcro makes a crackling sound when pulled", "Too loose is ineffective; too tight can cause breathing difficulty."],
+      [1, "Monitor pulse, BP, breathing, urine output and bleeding every 15 minutes; continue resuscitation (IV fluids, oxytocics, blood) and arrange definitive care", "The NASG supports, but does not treat, the cause of bleeding."],
+    ]],
+    ["Removal", [
+      [1, "State the removal criteria: bleeding controlled (less than 50 ml/hour), pulse below 100 and systolic BP above 100 mmHg for at least 2 hours", "Removing it too early can bring back shock."],
+      [1, "Remove one segment at a time starting at the ankles (1, then 2, 3, 4, then 5 and 6 together), checking pulse and BP 15 minutes after each segment", "Gradual removal allows the circulation to adjust."],
+      [1, "If pulse rises by 20 or more, or systolic BP falls by 20 mmHg or more after a segment is removed, reapply the whole garment and seek help", "This signals ongoing bleeding; reassess for the cause."],
+      [0.5, "Wait about 15 minutes after the last segment before letting her sit up", "Prevents postural hypotension."],
+    ]],
+    ["Completion", [
+      [0.5, "Reassure and thank the woman, make her comfortable", "Good communication reduces fear."],
+      [0.5, "Remove gloves, wash hands, decontaminate the garment (it is reusable) and tidy up", "Infection prevention and readiness for the next emergency."],
+      [0.5, "Document time of application, observations and time of removal of each segment", "Records allow continuity and are legal evidence."],
+    ]],
+  ]),
+  station(LAB, { slug: "mid-breech-mechanism", title: "Mechanism of labour: breech presentation (right sacro-anterior)", category: "Midwifery · Labour",
+    source: "Midwifery procedure checklist (class OSCE practicals)",
+    scenario: "Using the pelvis and doll provided, demonstrate the mechanism of labour for a right sacro-anterior (RSA) breech. Report as you carry out the procedure." }, [
+    ["Preparation", [
+      [0.5, "Position the pelvis correctly (as the mother lies)", "Shows you can relate the model to the woman."],
+      [0.5, "Handle the doll correctly", "Correct handling is part of the marks."],
+      [0.5, "Pick the doll and position it well, flexing the breech correctly (complete flexion)", "Shows the attitude of the fetus before you start."],
+    ]],
+    ["Describe the presentation", [
+      [4, "Lie longitudinal; attitude complete flexion; presentation breech; position right sacro-anterior; denominator sacrum", "The denominator for breech is the sacrum."],
+      [1.5, "Presenting part: the anterior (right) buttock; engaging diameter: bitrochanteric 10 cm, entering the right oblique diameter of the brim", "The sacrum points to the right ilio-pectineal eminence."],
+    ]],
+    ["Buttocks", [
+      [0.5, "Descent with increasing compaction as the limbs flex more", "Contractions and retraction push the breech down."],
+      [0.5, "The anterior buttock reaches the pelvic floor first and rotates 1/8 of a circle forward to lie under the symphysis pubis", "Internal rotation of the buttocks."],
+      [1, "The anterior buttock escapes under the symphysis, the posterior buttock sweeps the perineum and the buttocks are born by lateral flexion", "Lateral flexion of the body follows the curve of Carus."],
+      [0.5, "Restitution: the anterior buttock turns slightly to the mother's right side", "The body untwists in line with the shoulders."],
+    ]],
+    ["Shoulders", [
+      [0.5, "The shoulders enter the pelvis in the same (right) oblique diameter", "The bisacromial diameter follows the bitrochanteric."],
+      [2, "The anterior shoulder reaches the pelvic floor, rotates 1/8 forward, escapes under the symphysis; the posterior shoulder sweeps the perineum and the shoulders are born", "Internal rotation and delivery of the shoulders."],
+    ]],
+    ["Head", [
+      [0.5, "The head enters the pelvis with the sagittal suture in the transverse diameter of the brim", "The head follows the shoulders."],
+      [1, "The occiput reaches the pelvic floor first and rotates forward to lie under the symphysis pubis", "This internal rotation is essential; the back now faces up (external rotation of the body)."],
+      [0.5, "The chin, face and sinciput sweep the perineum and the head is born by flexion", "Controlled flexion (e.g. Mauriceau-Smellie-Veit) prevents a rapid, damaging delivery of the head."],
+      [1, "Movement of the doll through the pelvis and your report are coordinated throughout", "Examiners mark the link between what you say and what you show."],
+    ]],
+  ]),
+  station(FP, { slug: "mid-jadelle-removal", title: "Removal of Jadelle implant", category: "Midwifery · Family planning",
+    source: "NMCN Professional Examination for Midwives, March 2017 (station 5) style checklist",
+    scenario: "Mrs O had a Jadelle implant inserted 4 years ago and now wants it removed. Remove the implant." }, [
+    ["Preparation", [
+      [0.25, "Explain the procedure to the examiner and gain permission to proceed", "Professional conduct."],
+      [0.25, "Ask the client why she wants it removed", "Side effects, wish to conceive or end of the 5-year life all guide counselling."],
+      [0.25, "Explain the removal procedure and what to expect (local anaesthetic, small cut, slight pressure)", "Reduces anxiety and obtains informed consent."],
+      [0.5, "Cover the procedure table or arm support with a clean, dry cloth and position her arm on it", "Provides a clean, stable working area."],
+      [0.5, "Ensure all instruments are present and in good condition (scalpel, curved mosquito forceps, antiseptic, local anaesthetic, syringe, gauze, plaster)", "Prevents interruptions mid-procedure."],
+      [0.5, "Palpate and locate both rods; mark the end of each rod near the insertion site with a marker", "Confirms both rods are present and plans the incision."],
+      [0.5, "Arrange supplies so they are easily accessible", "Efficiency and asepsis."],
+    ]],
+    ["Asepsis and anaesthesia", [
+      [0.5, "Wash hands thoroughly with soap and water, dry with a clean cloth and put on sterile gloves", "Prevents infection."],
+      [0.5, "Clean the removal site with antiseptic using sponge-holding forceps, from the incision site outwards in a circular motion", "Cleaning from clean to less clean avoids bringing germs to the incision."],
+      [0.5, "Inject local anaesthetic (e.g. 1% lidocaine) under the ends of the rods", "Lifts the rod ends and makes the procedure painless."],
+    ]],
+    ["Removal", [
+      [0.5, "Check the anaesthetic has worked, then make a small (about 2 mm) transverse incision near the marked ends with the scalpel", "A small incision heals with minimal scarring."],
+      [1.5, "Push each rod towards the incision, grasp with curved mosquito forceps and pull the rods out one after the other; confirm both are complete", "Both rods must be removed; count and show them to the client."],
+      [0.5, "Clean around the incision with antiseptic", "Reduces infection."],
+      [0.5, "Hold the edges of the incision together with gauze for 10–15 seconds to reduce bleeding, then cover with a sterile plaster or butterfly strip and a pressure bandage", "Haemostasis and wound protection."],
+    ]],
+    ["Counselling and completion", [
+      [0.25, "Discuss a new contraceptive method if she wishes (a new implant can be inserted through the same incision)", "Fertility returns quickly after removal."],
+      [0.25, "Give wound care instructions: keep dry for 2 days, remove pressure bandage after 24–48 hours, return if signs of infection", "Prevents complications."],
+      [0.25, "Dispose of sharps and waste, wash hands, document, and tidy the work field for the next candidate", "Safety and record-keeping."],
+    ]],
+  ]),
+  station(NB, { slug: "mid-newborn-exam", title: "Physical examination of the newborn", category: "Midwifery · Newborn",
+    source: "NMCN Professional Examination for Midwives, September 2019 (station 7) and class checklist",
+    scenario: "Conduct a physical examination on this newborn baby and report your findings as you go along." }, [
+    ["Preparation", [
+      [0.5, "Greet the mother, explain the procedure and seek her consent; provide privacy", "The mother is part of the examination and should hear the findings."],
+      [0.5, "State the purpose: to assess the baby's transition to extra-uterine life and to detect congenital anomalies and disease early", "Shows understanding of why it is done (within the first 24 hours, and before discharge)."],
+      [0.5, "Wash, dry and warm your hands; place the baby on a warm, flat surface; expose one area at a time", "Prevents hypothermia and infection."],
+      [0.5, "Examine systematically from head to toe; listen to the heart and chest while the baby is quiet", "A crying baby makes auscultation difficult."],
+    ]],
+    ["General and head", [
+      [0.5, "General: posture (flexed limbs), colour (tongue and lips pink, no cyanosis), jaundice (jaundice within 24 hours suggests haemolysis), activity and cry", "Overall wellbeing first."],
+      [0.5, "Head: moulding, caput succedaneum (crosses suture lines) versus cephalhaematoma (limited by sutures), injuries; measure head circumference (33–35 cm at term)", "Distinguishes normal birth changes from abnormalities."],
+      [0.5, "Fontanelles: anterior and posterior soft and flat (not bulging or sunken); sutures", "Bulging suggests raised pressure; sunken suggests dehydration."],
+      [0.5, "Eyes: discharge, swelling, redness, size; ears: position (low-set ears suggest a chromosomal problem); nose: patency", "Identifies infection and syndromes such as Down syndrome."],
+      [0.5, "Mouth with a good light: cleft lip and palate, tongue-tie, natal teeth", "Clefts affect feeding."],
+    ]],
+    ["Chest, abdomen and limbs", [
+      [0.5, "Chest: shape, breast swelling, nipples; respiratory rate 40–60/min without grunting or recession; heart rate 120–160/min", "Persistent HR below 100 or above 160 needs review."],
+      [0.5, "Abdomen and cord: shape, distension, cord clamp secure, no oozing, 3 vessels (2 arteries, 1 vein)", "A single umbilical artery is linked to other anomalies."],
+      [0.5, "Arms and hands move freely; count fingers, look for webbing or extra digits and single palmar crease", "A single palmar crease may suggest Down syndrome."],
+      [0.5, "Legs and feet: count toes, look for talipes; check hips for dislocation (Barlow and Ortolani)", "Early treatment of hip dysplasia prevents lifelong disability."],
+    ]],
+    ["Back, genitalia and anus", [
+      [0.5, "Turn the baby and inspect the spine for defects (spina bifida, dimples, tufts of hair)", "Neural tube defects need early referral."],
+      [0.5, "Genitalia: female (vaginal opening, discharge); male (testes descended, position of the urethral meatus for hypospadias)", "Detects ambiguous genitalia, undescended testes and hypospadias."],
+      [0.5, "Anus: check patency and whether meconium has been passed", "Imperforate anus needs urgent surgery."],
+    ]],
+    ["Completion", [
+      [0.25, "Measure the length (and weight if not done); assess tone and reflexes (Moro, rooting, sucking, grasp)", "Neurological wellbeing."],
+      [0.25, "Dress the baby, hand over to the mother and thank her; explain the findings", "Warmth and reassurance."],
+      [0.5, "Wash hands, record findings and report any abnormality", "Documentation and continuity."],
+    ]],
+  ]),
+  station(FP, { slug: "mid-fp-health-talk", title: "Health education on family planning methods", category: "Midwifery · Family planning",
+    source: "NMCN Professional Examination for Midwives, September 2019 (station 5) style checklist",
+    scenario: "Health educate this postnatal client on family planning methods." }, [
+    ["Introduction", [
+      [0.5, "Greet and introduce yourself to the client; ensure privacy and comfort", "Builds trust; family planning is a sensitive subject."],
+    ]],
+    ["Introduce the methods", [
+      [0.5, "Natural methods: abstinence, symptothermal and ovulation (Billings) methods, lactational amenorrhoea (exclusive breastfeeding)", "LAM works only if the baby is under 6 months, exclusively breastfed and her periods have not returned."],
+      [0.5, "Artificial methods: barrier (condoms), combined and progestogen-only pills, injectables, implants, IUCD, and surgical (tubal ligation, vasectomy)", "Shows the full range so she can make an informed choice."],
+    ]],
+    ["Explain each method", [
+      [0.5, "How it works (action)", "For example, implants and injectables mainly stop ovulation and thicken cervical mucus."],
+      [0.5, "Advantages", "For example, implants last 3–5 years and fertility returns quickly after removal."],
+      [0.5, "Disadvantages and side effects", "For example, irregular bleeding with progestogen methods; condoms must be used every time."],
+      [0.5, "Contraindications", "Breastfeeding women should avoid combined (oestrogen) pills before 6 months; progestogen-only methods and IUCD are suitable postpartum."],
+      [0.5, "Effectiveness", "Implants and IUCD are more than 99% effective; condoms and natural methods depend on correct use."],
+    ]],
+    ["Precautions and understanding", [
+      [0.5, "Inform her of precautions and warning signs for each method (e.g. heavy bleeding, severe abdominal pain, missed pills)", "Safety and correct use."],
+      [0.5, "Allow her to ask questions and answer them correctly", "Two-way communication."],
+      [0.5, "Ask her questions to check her understanding and help her choose a method; arrange follow-up", "Confirms learning and supports her decision."],
+    ]],
   ]),
 ];
 
