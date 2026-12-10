@@ -41,10 +41,10 @@ export default function MidwiferyScreen({ go, startQuiz }) {
         </div>
       </Card>
 
-      <Row icon={GraduationCap} title="Midwifery lessons" text="Anatomy, antenatal care, labour, puerperium, newborn, complications, emergencies, family planning, drugs" color="#1FA866" onClick={() => go("learning", { module: "mid-core" })} />
+      <Row icon={GraduationCap} title="Midwifery lessons" text="Anatomy, antenatal care, labour, puerperium, newborn, complications, emergencies, family planning, drugs, maternal nutrition, Labour Care Guide" color="#1FA866" onClick={() => go("learning", { module: "mid-core" })} />
       <Row icon={PlayCircle} title={`Practise all midwifery (${all.length})`} text="A 20-question mixed midwifery quiz" color="#C2417A"
         onClick={() => all.length ? startQuiz({ count: Math.min(20, all.length), category: "Midwifery (all topics)", idPool: all.map(q => q.id) }) : window.alert("Midwifery questions are being added. Please check back soon.")} />
-      <Row icon={Stethoscope} title="Midwifery OSCE stations" text="Abdominal examination, delivery, partograph, newborn resuscitation, PPH, breastfeeding" color="#8E4BC2" onClick={() => go("osce")} />
+      <Row icon={Stethoscope} title="Midwifery OSCE stations" text="Abdominal exam, delivery, partograph, resuscitation, PPH, breastfeeding, NASG, breech mechanism, Jadelle removal, newborn exam, family planning talk" color="#8E4BC2" onClick={() => go("osce")} />
       <Row icon={Microscope} title="Midwifery equipment (viva)" text="Pinard, delivery pack, vacuum extractor, bag and mask, IUD and more" color="#1479B8" onClick={() => go("viva")} />
       <Row icon={Layers} title="Midwifery topics" text="Drugs in midwifery and the numbers to know" color="#B8660B" onClick={() => go("topics")} />
 

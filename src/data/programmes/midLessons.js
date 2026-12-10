@@ -1,5 +1,6 @@
 // Midwifery: Learning lessons for the Midwifery site.
 
+import { MID_MATERNAL_NUTRITION_LESSON, MID_LCG_LESSON } from "./genClassNotes.js";
 const L = (id, title, summary, minutes, blocks) => ({ id: "mid-" + id, title, summary, minutes, blocks });
 
 export const MID_MAP_LESSON = L("programme-map", "Your Midwifery programme at a glance",
@@ -288,7 +289,7 @@ export const MID_PHARM_LESSON = L("pharmacology", "Drugs in midwifery",
   { type: "qa", items: [["Why is ergometrine avoided in pre-eclampsia?", "It causes vasoconstriction and can raise blood pressure dangerously."], ["What dose of oxytocin is given in AMTSL?", "10 IU intramuscularly within one minute of birth."]] },
 ]);
 
-const MID_CORE = [MID_ANATOMY_LESSON, MID_ANTENATAL_LESSON, MID_LABOUR_LESSON, MID_PUERPERIUM_LESSON, MID_NEWBORN_LESSON, MID_COMPLICATIONS_LESSON, MID_EMERGENCIES_LESSON, MID_FP_LESSON, MID_PHARM_LESSON, MID_PROFESSIONAL_LESSON];
+const MID_CORE = [MID_ANATOMY_LESSON, MID_ANTENATAL_LESSON, MID_LABOUR_LESSON, MID_PUERPERIUM_LESSON, MID_NEWBORN_LESSON, MID_COMPLICATIONS_LESSON, MID_EMERGENCIES_LESSON, MID_FP_LESSON, MID_PHARM_LESSON, MID_PROFESSIONAL_LESSON, MID_MATERNAL_NUTRITION_LESSON, MID_LCG_LESSON];
 
 export const MID_LEARNING_MODULES = [
   { id: "mid-programme", featured: true, title: "Midwifery Programme", icon: "🤰", description: "Start here: every subject area and where to practise it.", lessons: [MID_MAP_LESSON] },

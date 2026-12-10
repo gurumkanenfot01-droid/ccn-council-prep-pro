@@ -131,7 +131,7 @@ export const GEN_OSCE = [
   ]),
 ];
 
-const ANC = "Midwifery · Antenatal Care", LAB = "Midwifery · Labour & Delivery", NB = "Midwifery · Care of the Newborn", EMG = "Midwifery · Obstetric Emergencies", PUER = "Midwifery · Puerperium & Breastfeeding";
+const ANC = "Midwifery · Antenatal Care", FP = "Midwifery · Family Planning & Reproductive Health", LAB = "Midwifery · Labour & Delivery", NB = "Midwifery · Care of the Newborn", EMG = "Midwifery · Obstetric Emergencies", PUER = "Midwifery · Puerperium & Breastfeeding";
 
 export const MID_OSCE = [
   station(ANC, { slug: "mid-abdominal-exam", title: "Antenatal abdominal examination", category: "Midwifery · Antenatal",
@@ -242,6 +242,152 @@ export const MID_OSCE = [
       [1, "Danger signs: baby not feeding, fever, red painful breast", "Early treatment of mastitis."],
     ]],
     CLOSE,
+  ]),
+  station(EMG, { slug: "mid-nasg", title: "Application and removal of the non-pneumatic anti-shock garment (NASG)", category: "Midwifery · Emergencies",
+    source: "NMCN-style procedure checklist (class OSCE practicals)",
+    scenario: "Mrs M had a postpartum haemorrhage and is going into shock. Apply the non-pneumatic anti-shock garment, then explain and demonstrate how it is removed. Report as you go along.",
+  }, [
+    ["Preparation", [
+      [0.5, "Greet the woman, introduce yourself, explain the procedure and obtain consent", "Even in an emergency, a brief explanation reassures her and respects her rights."],
+      [1, "State the indication: obstetric haemorrhage with shock, e.g. PPH, APH, post-abortion bleeding, ruptured ectopic, while awaiting definitive treatment or transfer", "The NASG is a first-aid device that buys time; it does not replace oxytocics, fluids, blood or surgery."],
+      [1, "State the mechanism: circumferential pressure on the legs, pelvis and abdomen pushes blood from the lower body to the heart, brain and lungs and reduces blood flow to the pelvis and uterus", "Auto-transfusion of up to about 30% of blood volume to vital organs, and less bleeding from the uterus."],
+      [1, "State the contraindications: pregnancy with a live viable baby, bleeding above the diaphragm, mitral stenosis, heart failure or pulmonary hypertension", "Pressure on a pregnant uterus reduces blood flow to a live baby; bleeding above the diaphragm would be made worse; heart disease may be worsened by the extra return of blood."],
+      [0.5, "Wear gloves and apron; check the garment is complete and clean, open it flat and place the woman on it with the top segment (6) at the level of the lowest rib", "Correct position ensures the pressure ball sits over the umbilicus."],
+      [0.5, "Explain it is applied on a flat surface and can be applied by one person, one segment at a time, both legs at once if two people are available", "Speed matters; one trained person can apply it."],
+    ]],
+    ["Application (segments 1 → 6)", [
+      [1, "Segment 1: wrap and secure tightly around each ankle; check for a firm grip (fold segment 1 into 2 if she is short)", "Starting at the ankles pushes blood upwards towards the heart."],
+      [1, "Segment 2: around each calf; Segment 3: around each thigh, leaving the knees free so she can bend her legs", "Free knees allow movement and prevent discomfort."],
+      [1, "Segment 4: around the pelvis, lower edge at the level of the pubic bone", "Compresses the pelvic vessels."],
+      [2, "Segment 5: around the abdomen with the pressure ball directly over the umbilicus; then secure segment 6 over it", "The ball compresses the abdominal aorta and uterus, reducing pelvic blood flow."],
+      [1, "Check tightness: it should be firm, two fingers should just fit under the edge, and the Velcro makes a crackling sound when pulled", "Too loose is ineffective; too tight can cause breathing difficulty."],
+      [1, "Monitor pulse, BP, breathing, urine output and bleeding every 15 minutes; continue resuscitation (IV fluids, oxytocics, blood) and arrange definitive care", "The NASG supports, but does not treat, the cause of bleeding."],
+    ]],
+    ["Removal", [
+      [1, "State the removal criteria: bleeding controlled (less than 50 ml/hour), pulse below 100 and systolic BP above 100 mmHg for at least 2 hours", "Removing it too early can bring back shock."],
+      [1, "Remove one segment at a time starting at the ankles (1, then 2, 3, 4, then 5 and 6 together), checking pulse and BP 15 minutes after each segment", "Gradual removal allows the circulation to adjust."],
+      [1, "If pulse rises by 20 or more, or systolic BP falls by 20 mmHg or more after a segment is removed, reapply the whole garment and seek help", "This signals ongoing bleeding; reassess for the cause."],
+      [0.5, "Wait about 15 minutes after the last segment before letting her sit up", "Prevents postural hypotension."],
+    ]],
+    ["Completion", [
+      [0.5, "Reassure and thank the woman, make her comfortable", "Good communication reduces fear."],
+      [0.5, "Remove gloves, wash hands, decontaminate the garment (it is reusable) and tidy up", "Infection prevention and readiness for the next emergency."],
+      [0.5, "Document time of application, observations and time of removal of each segment", "Records allow continuity and are legal evidence."],
+    ]],
+  ]),
+  station(LAB, { slug: "mid-breech-mechanism", title: "Mechanism of labour: breech presentation (right sacro-anterior)", category: "Midwifery · Labour",
+    source: "Midwifery procedure checklist (class OSCE practicals)",
+    scenario: "Using the pelvis and doll provided, demonstrate the mechanism of labour for a right sacro-anterior (RSA) breech. Report as you carry out the procedure." }, [
+    ["Preparation", [
+      [0.5, "Position the pelvis correctly (as the mother lies)", "Shows you can relate the model to the woman."],
+      [0.5, "Handle the doll correctly", "Correct handling is part of the marks."],
+      [0.5, "Pick the doll and position it well, flexing the breech correctly (complete flexion)", "Shows the attitude of the fetus before you start."],
+    ]],
+    ["Describe the presentation", [
+      [4, "Lie longitudinal; attitude complete flexion; presentation breech; position right sacro-anterior; denominator sacrum", "The denominator for breech is the sacrum."],
+      [1.5, "Presenting part: the anterior (right) buttock; engaging diameter: bitrochanteric 10 cm, entering the right oblique diameter of the brim", "The sacrum points to the right ilio-pectineal eminence."],
+    ]],
+    ["Buttocks", [
+      [0.5, "Descent with increasing compaction as the limbs flex more", "Contractions and retraction push the breech down."],
+      [0.5, "The anterior buttock reaches the pelvic floor first and rotates 1/8 of a circle forward to lie under the symphysis pubis", "Internal rotation of the buttocks."],
+      [1, "The anterior buttock escapes under the symphysis, the posterior buttock sweeps the perineum and the buttocks are born by lateral flexion", "Lateral flexion of the body follows the curve of Carus."],
+      [0.5, "Restitution: the anterior buttock turns slightly to the mother's right side", "The body untwists in line with the shoulders."],
+    ]],
+    ["Shoulders", [
+      [0.5, "The shoulders enter the pelvis in the same (right) oblique diameter", "The bisacromial diameter follows the bitrochanteric."],
+      [2, "The anterior shoulder reaches the pelvic floor, rotates 1/8 forward, escapes under the symphysis; the posterior shoulder sweeps the perineum and the shoulders are born", "Internal rotation and delivery of the shoulders."],
+    ]],
+    ["Head", [
+      [0.5, "The head enters the pelvis with the sagittal suture in the transverse diameter of the brim", "The head follows the shoulders."],
+      [1, "The occiput reaches the pelvic floor first and rotates forward to lie under the symphysis pubis", "This internal rotation is essential; the back now faces up (external rotation of the body)."],
+      [0.5, "The chin, face and sinciput sweep the perineum and the head is born by flexion", "Controlled flexion (e.g. Mauriceau-Smellie-Veit) prevents a rapid, damaging delivery of the head."],
+      [1, "Movement of the doll through the pelvis and your report are coordinated throughout", "Examiners mark the link between what you say and what you show."],
+    ]],
+  ]),
+  station(FP, { slug: "mid-jadelle-removal", title: "Removal of Jadelle implant", category: "Midwifery · Family planning",
+    source: "NMCN Professional Examination for Midwives, March 2017 (station 5) style checklist",
+    scenario: "Mrs O had a Jadelle implant inserted 4 years ago and now wants it removed. Remove the implant." }, [
+    ["Preparation", [
+      [0.25, "Explain the procedure to the examiner and gain permission to proceed", "Professional conduct."],
+      [0.25, "Ask the client why she wants it removed", "Side effects, wish to conceive or end of the 5-year life all guide counselling."],
+      [0.25, "Explain the removal procedure and what to expect (local anaesthetic, small cut, slight pressure)", "Reduces anxiety and obtains informed consent."],
+      [0.5, "Cover the procedure table or arm support with a clean, dry cloth and position her arm on it", "Provides a clean, stable working area."],
+      [0.5, "Ensure all instruments are present and in good condition (scalpel, curved mosquito forceps, antiseptic, local anaesthetic, syringe, gauze, plaster)", "Prevents interruptions mid-procedure."],
+      [0.5, "Palpate and locate both rods; mark the end of each rod near the insertion site with a marker", "Confirms both rods are present and plans the incision."],
+      [0.5, "Arrange supplies so they are easily accessible", "Efficiency and asepsis."],
+    ]],
+    ["Asepsis and anaesthesia", [
+      [0.5, "Wash hands thoroughly with soap and water, dry with a clean cloth and put on sterile gloves", "Prevents infection."],
+      [0.5, "Clean the removal site with antiseptic using sponge-holding forceps, from the incision site outwards in a circular motion", "Cleaning from clean to less clean avoids bringing germs to the incision."],
+      [0.5, "Inject local anaesthetic (e.g. 1% lidocaine) under the ends of the rods", "Lifts the rod ends and makes the procedure painless."],
+    ]],
+    ["Removal", [
+      [0.5, "Check the anaesthetic has worked, then make a small (about 2 mm) transverse incision near the marked ends with the scalpel", "A small incision heals with minimal scarring."],
+      [1.5, "Push each rod towards the incision, grasp with curved mosquito forceps and pull the rods out one after the other; confirm both are complete", "Both rods must be removed; count and show them to the client."],
+      [0.5, "Clean around the incision with antiseptic", "Reduces infection."],
+      [0.5, "Hold the edges of the incision together with gauze for 10–15 seconds to reduce bleeding, then cover with a sterile plaster or butterfly strip and a pressure bandage", "Haemostasis and wound protection."],
+    ]],
+    ["Counselling and completion", [
+      [0.25, "Discuss a new contraceptive method if she wishes (a new implant can be inserted through the same incision)", "Fertility returns quickly after removal."],
+      [0.25, "Give wound care instructions: keep dry for 2 days, remove pressure bandage after 24–48 hours, return if signs of infection", "Prevents complications."],
+      [0.25, "Dispose of sharps and waste, wash hands, document, and tidy the work field for the next candidate", "Safety and record-keeping."],
+    ]],
+  ]),
+  station(NB, { slug: "mid-newborn-exam", title: "Physical examination of the newborn", category: "Midwifery · Newborn",
+    source: "NMCN Professional Examination for Midwives, September 2019 (station 7) and class checklist",
+    scenario: "Conduct a physical examination on this newborn baby and report your findings as you go along." }, [
+    ["Preparation", [
+      [0.5, "Greet the mother, explain the procedure and seek her consent; provide privacy", "The mother is part of the examination and should hear the findings."],
+      [0.5, "State the purpose: to assess the baby's transition to extra-uterine life and to detect congenital anomalies and disease early", "Shows understanding of why it is done (within the first 24 hours, and before discharge)."],
+      [0.5, "Wash, dry and warm your hands; place the baby on a warm, flat surface; expose one area at a time", "Prevents hypothermia and infection."],
+      [0.5, "Examine systematically from head to toe; listen to the heart and chest while the baby is quiet", "A crying baby makes auscultation difficult."],
+    ]],
+    ["General and head", [
+      [0.5, "General: posture (flexed limbs), colour (tongue and lips pink, no cyanosis), jaundice (jaundice within 24 hours suggests haemolysis), activity and cry", "Overall wellbeing first."],
+      [0.5, "Head: moulding, caput succedaneum (crosses suture lines) versus cephalhaematoma (limited by sutures), injuries; measure head circumference (33–35 cm at term)", "Distinguishes normal birth changes from abnormalities."],
+      [0.5, "Fontanelles: anterior and posterior soft and flat (not bulging or sunken); sutures", "Bulging suggests raised pressure; sunken suggests dehydration."],
+      [0.5, "Eyes: discharge, swelling, redness, size; ears: position (low-set ears suggest a chromosomal problem); nose: patency", "Identifies infection and syndromes such as Down syndrome."],
+      [0.5, "Mouth with a good light: cleft lip and palate, tongue-tie, natal teeth", "Clefts affect feeding."],
+    ]],
+    ["Chest, abdomen and limbs", [
+      [0.5, "Chest: shape, breast swelling, nipples; respiratory rate 40–60/min without grunting or recession; heart rate 120–160/min", "Persistent HR below 100 or above 160 needs review."],
+      [0.5, "Abdomen and cord: shape, distension, cord clamp secure, no oozing, 3 vessels (2 arteries, 1 vein)", "A single umbilical artery is linked to other anomalies."],
+      [0.5, "Arms and hands move freely; count fingers, look for webbing or extra digits and single palmar crease", "A single palmar crease may suggest Down syndrome."],
+      [0.5, "Legs and feet: count toes, look for talipes; check hips for dislocation (Barlow and Ortolani)", "Early treatment of hip dysplasia prevents lifelong disability."],
+    ]],
+    ["Back, genitalia and anus", [
+      [0.5, "Turn the baby and inspect the spine for defects (spina bifida, dimples, tufts of hair)", "Neural tube defects need early referral."],
+      [0.5, "Genitalia: female (vaginal opening, discharge); male (testes descended, position of the urethral meatus for hypospadias)", "Detects ambiguous genitalia, undescended testes and hypospadias."],
+      [0.5, "Anus: check patency and whether meconium has been passed", "Imperforate anus needs urgent surgery."],
+    ]],
+    ["Completion", [
+      [0.25, "Measure the length (and weight if not done); assess tone and reflexes (Moro, rooting, sucking, grasp)", "Neurological wellbeing."],
+      [0.25, "Dress the baby, hand over to the mother and thank her; explain the findings", "Warmth and reassurance."],
+      [0.5, "Wash hands, record findings and report any abnormality", "Documentation and continuity."],
+    ]],
+  ]),
+  station(FP, { slug: "mid-fp-health-talk", title: "Health education on family planning methods", category: "Midwifery · Family planning",
+    source: "NMCN Professional Examination for Midwives, September 2019 (station 5) style checklist",
+    scenario: "Health educate this postnatal client on family planning methods." }, [
+    ["Introduction", [
+      [0.5, "Greet and introduce yourself to the client; ensure privacy and comfort", "Builds trust; family planning is a sensitive subject."],
+    ]],
+    ["Introduce the methods", [
+      [0.5, "Natural methods: abstinence, symptothermal and ovulation (Billings) methods, lactational amenorrhoea (exclusive breastfeeding)", "LAM works only if the baby is under 6 months, exclusively breastfed and her periods have not returned."],
+      [0.5, "Artificial methods: barrier (condoms), combined and progestogen-only pills, injectables, implants, IUCD, and surgical (tubal ligation, vasectomy)", "Shows the full range so she can make an informed choice."],
+    ]],
+    ["Explain each method", [
+      [0.5, "How it works (action)", "For example, implants and injectables mainly stop ovulation and thicken cervical mucus."],
+      [0.5, "Advantages", "For example, implants last 3–5 years and fertility returns quickly after removal."],
+      [0.5, "Disadvantages and side effects", "For example, irregular bleeding with progestogen methods; condoms must be used every time."],
+      [0.5, "Contraindications", "Breastfeeding women should avoid combined (oestrogen) pills before 6 months; progestogen-only methods and IUCD are suitable postpartum."],
+      [0.5, "Effectiveness", "Implants and IUCD are more than 99% effective; condoms and natural methods depend on correct use."],
+    ]],
+    ["Precautions and understanding", [
+      [0.5, "Inform her of precautions and warning signs for each method (e.g. heavy bleeding, severe abdominal pain, missed pills)", "Safety and correct use."],
+      [0.5, "Allow her to ask questions and answer them correctly", "Two-way communication."],
+      [0.5, "Ask her questions to check her understanding and help her choose a method; arrange follow-up", "Confirms learning and supports her decision."],
+    ]],
   ]),
 ];
 
