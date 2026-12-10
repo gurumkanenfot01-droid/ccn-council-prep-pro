@@ -24,7 +24,7 @@ const WHATSAPP = "2347073813109";
 function LogoMark({ size = 72 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 512 512" aria-hidden="true">
-      <defs><linearGradient id="about-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#1479B8" /><stop offset="1" stopColor="#082C45" /></linearGradient></defs>
+      <defs><linearGradient id="about-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor={PROGRAMME.brand.bright} /><stop offset="1" stopColor={PROGRAMME.brand.dark} /></linearGradient></defs>
       <rect width="512" height="512" rx="116" fill="url(#about-g)" />
       <polygon points="256,88 452,164 256,240 60,164" fill="#fff" />
       <path d="M142 198 L256 242 L370 198 L370 258 Q256 304 142 258 Z" fill="#fff" />
@@ -83,7 +83,7 @@ export default function AboutScreen() {
 
       {/* Hero */}
       <Card style={{ padding: "26px 20px 20px", marginBottom: 16, textAlign: "center", border: "none", color: "#fff", overflow: "hidden", position: "relative",
-        background: "radial-gradient(circle at 85% 0%, #1479B8 0%, #0B3C5D 45%, #061F33 100%)" }}>
+        background: `radial-gradient(circle at 85% 0%, ${PROGRAMME.brand.bright} 0%, ${PROGRAMME.brand.main} 45%, ${PROGRAMME.brand.deep} 100%)` }}>
         <div style={{ display: "flex", justifyContent: "center", marginBottom: 12 }}><LogoMark size={76} /></div>
         <div style={{ fontSize: 24, fontWeight: 800, letterSpacing: -0.5 }}>{PROGRAMME.appName}</div>
         <div style={{ fontSize: 11.5, fontWeight: 800, letterSpacing: 3, color: "#34C77B", marginTop: 4 }}>LEARNING SERVICES</div>

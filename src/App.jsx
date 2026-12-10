@@ -15,6 +15,7 @@ import SupportScreen, { WHATSAPP_NUMBER, WHATSAPP_DISPLAY } from "./screens/Supp
 import UpsellModal from "./screens/UpsellModal.jsx";
 import SchoolPicker from "./ui/SchoolPicker.jsx";
 import { PROGRAMME, viewEnabled } from "./programmes.js";
+import HeroArt from "./ui/HeroArt.jsx";
 import { isPushSupported, isPushSubscribed, subscribeToPush, unsubscribeFromPush } from "./lib/push.js";
 import {
   Home, ClipboardList, Layers, BookOpen, Bookmark, BarChart3, Trophy, User,
@@ -204,7 +205,7 @@ const THEME = {
   light: {
     bg: "#F4F6F8", bgAlt: "#FFFFFF", card: "#FFFFFF", cardBorder: "#E4E8EC",
     text: "#0B1F33", textMuted: "#5B6B7C", textFaint: "#8B98A6",
-    navy: "#0B3C5D", navyDark: "#082C45", navySoft: "#EAF2F8",
+    navy: PROGRAMME.brand.main, navyDark: PROGRAMME.brand.dark, navySoft: PROGRAMME.brand.soft,
     emerald: "#1B8A5A", emeraldSoft: "#E6F5EE",
     red: "#C0392B", redSoft: "#FCEAE8",
     amber: "#B8860B", amberSoft: "#FBF3DF",
@@ -214,7 +215,7 @@ const THEME = {
   dark: {
     bg: "#0B1420", bgAlt: "#111C2B", card: "#131E2E", cardBorder: "#233246",
     text: "#EAF0F6", textMuted: "#9FB0C2", textFaint: "#6C7C8D",
-    navy: "#4A9CD6", navyDark: "#0B3C5D", navySoft: "#132B3E",
+    navy: PROGRAMME.brand.darkMain, navyDark: PROGRAMME.brand.main, navySoft: PROGRAMME.brand.darkSoft,
     emerald: "#39C88B", emeraldSoft: "#0F2A20",
     red: "#F0685C", redSoft: "#2E1616",
     amber: "#E0B84A", amberSoft: "#2B2412",
@@ -439,7 +440,7 @@ function HomeScreen({ go, startQuiz }) {
     <div className="fade-in">
       {/* Hero: greeting, progress and the main action */}
       <div style={{
-        background: "radial-gradient(circle at 90% 0%, #1479B8 0%, #0B3C5D 48%, #061F33 100%)",
+        background: `radial-gradient(circle at 90% 0%, ${PROGRAMME.brand.bright} 0%, ${PROGRAMME.brand.main} 48%, ${PROGRAMME.brand.deep} 100%)`,
         borderRadius: 24, padding: "22px 20px 18px", marginBottom: 18, color: "#fff", position: "relative", overflow: "hidden",
       }}>
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
@@ -449,10 +450,11 @@ function HomeScreen({ go, startQuiz }) {
           </div>
           {!hideScore && <ProgressRing pct={avgPct} size={78} stroke={8} label="Avg" light />}
         </div>
+        <div style={{ margin: "14px 0 0" }}><HeroArt id={PROGRAMME.id} brand={PROGRAMME.brand} label={PROGRAMME.unit} /></div>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", margin: "14px 0 16px" }}>
           {[[ClipboardList, `${totalAttempts} exam${totalAttempts === 1 ? "" : "s"} taken`], [Flame, `${streak || 0}-day streak`], [Bookmark, `${bookmarks.length} saved`]].map(([I, txt], i) => (
             <div key={i} style={{ display: "flex", alignItems: "center", gap: 6, background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.14)", padding: "6px 10px", borderRadius: 999, fontSize: 12.5, fontWeight: 700 }}>
-              <I size={14} color={i === 1 ? "#FFB84D" : "#9FD0FF"} /> {txt}
+              <I size={14} color={i === 1 ? "#FFB84D" : PROGRAMME.brand.chip} /> {txt}
             </div>
           ))}
         </div>
@@ -485,8 +487,8 @@ function HomeScreen({ go, startQuiz }) {
           ? <FeatureCard icon={ClipboardCheck} title="Exam Room" text="Timed exams · Days 1–3 free" grad="linear-gradient(145deg, #F0A030 0%, #B8660B 100%)" onClick={() => go("examroom")} />
           : <FeatureCard icon={Sparkles} title="Daily Challenge" text="10 fresh questions a day" grad="linear-gradient(145deg, #F0A030 0%, #B8660B 100%)" onClick={() => go("daily")} />}
         {preCouncilCount > 0
-          ? <FeatureCard icon={Award} title="Pre-Council" text={`${preCouncilCount} past questions`} grad="linear-gradient(145deg, #1479B8 0%, #0B3C5D 100%)" onClick={() => go("setup", { category: "Pre-Council" })} />
-          : <FeatureCard icon={Award} title="Mock Papers" text="Full Paper 1 and Paper 2" grad="linear-gradient(145deg, #1479B8 0%, #0B3C5D 100%)" onClick={() => go("papers")} />}
+          ? <FeatureCard icon={Award} title="Pre-Council" text={`${preCouncilCount} past questions`} grad={`linear-gradient(145deg, ${PROGRAMME.brand.bright} 0%, ${PROGRAMME.brand.main} 100%)`} onClick={() => go("setup", { category: "Pre-Council" })} />
+          : <FeatureCard icon={Award} title="Mock Papers" text="Full Paper 1 and Paper 2" grad={`linear-gradient(145deg, ${PROGRAMME.brand.bright} 0%, ${PROGRAMME.brand.main} 100%)`} onClick={() => go("papers")} />}
         {PROGRAMME.features.osce
           ? <FeatureCard icon={Stethoscope} title="OSCE & Viva" text="Procedures and instruments" grad="linear-gradient(145deg, #8E4BC2 0%, #5B2C83 100%)" onClick={() => go("osce")} />
           : <FeatureCard icon={Layers} title="Flashcards" text="Quick memory practice" grad="linear-gradient(145deg, #8E4BC2 0%, #5B2C83 100%)" onClick={() => go("flashcards")} />}

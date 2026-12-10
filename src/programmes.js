@@ -15,22 +15,22 @@ const OWN_FEATURES = { learning: true, osce: true, viva: true, examRoom: false, 
 const GEN_FEATURES = { ...OWN_FEATURES, midwifery: true };
 
 export const PROGRAMMES = {
-  ccn: { name: "Critical Care Nursing", short: "CCN", icon: "🫀", features: CCN_FEATURES },
+  ccn: { name: "Critical Care Nursing", short: "CCN", icon: "🫀", color: "#0B3C5D", bright: "#1479B8", unit: "Critical Care Unit", features: CCN_FEATURES },
   // Anaesthesia shares the airway, resuscitation and ICU content of OSCE, Viva and ICU Topics with Critical Care
   // (NAP 414, 423, 424). Its Study Notes come from supabase/seed_anaes_study_notes.sql.
-  anaes: { name: "Anaesthesia Nursing", short: "Anaesthesia", icon: "💉", features: CCN_FEATURES },
+  anaes: { name: "Anaesthesia Nursing", short: "Anaesthesia", icon: "💉", color: "#0E5566", bright: "#1C93A8", unit: "Anaesthetic room", features: CCN_FEATURES },
   // Perioperative: same screens as Critical Care; its Study Notes come from supabase/seed_periop_study_notes.sql.
-  periop: { name: "Perioperative Nursing", short: "Perioperative", icon: "🏥", features: CCN_FEATURES },
-  neph: { name: "Nephrology Nursing", short: "Nephrology", icon: "🩺", features: { ...NEW_FEATURES, examRoom: true } },
-  onc: { name: "Oncology Nursing", short: "Oncology", icon: "🎗️", features: NEW_FEATURES },
+  periop: { name: "Perioperative Nursing", short: "Perioperative", icon: "🏥", color: "#0D5E45", bright: "#1E9C6E", unit: "Operating theatre", features: CCN_FEATURES },
+  neph: { name: "Nephrology Nursing", short: "Nephrology", icon: "🩺", color: "#6E2350", bright: "#B0407F", unit: "Dialysis unit", features: { ...NEW_FEATURES, examRoom: true } },
+  onc: { name: "Oncology Nursing", short: "Oncology", icon: "🎗️", color: "#4A2F8A", bright: "#7E5BD0", unit: "Chemotherapy suite", features: NEW_FEATURES },
   // General (Basic) Nursing and Midwifery in one app (Basic Nursing curriculum, GNS codes) with a Midwifery section.
-  gen: { name: "General Nursing & Midwifery", short: "Nursing & Midwifery", icon: "👩‍⚕️", features: GEN_FEATURES },
-  mid: { name: "Midwifery", short: "Midwifery", icon: "🤰", features: OWN_FEATURES },
-  ae: { name: "Accident & Emergency Nursing", short: "A&E", icon: "🚑", features: NEW_FEATURES },
-  phn: { name: "Public Health Nursing", short: "Public Health", icon: "🏘️", features: NEW_FEATURES },
-  paed: { name: "Paediatric Nursing", short: "Paediatric", icon: "🧸", features: NEW_FEATURES },
-  geri: { name: "Gerontology Nursing", short: "Gerontology", icon: "🧓", features: NEW_FEATURES },
-  psych: { name: "Psychiatric Nursing", short: "Psychiatric", icon: "🧠", features: NEW_FEATURES },
+  gen: { name: "General Nursing & Midwifery", short: "Nursing & Midwifery", icon: "👩‍⚕️", color: "#8C2236", bright: "#D0455A", unit: "General ward", features: GEN_FEATURES },
+  mid: { name: "Midwifery", short: "Midwifery", icon: "🤰", color: "#8E2A63", bright: "#D1508F", unit: "Labour ward", features: OWN_FEATURES },
+  ae: { name: "Accident & Emergency Nursing", short: "A&E", icon: "🚑", color: "#9A2A0F", bright: "#E2582B", unit: "Emergency department", features: NEW_FEATURES },
+  phn: { name: "Public Health Nursing", short: "Public Health", icon: "🏘️", color: "#2F5E1E", bright: "#5FA83A", unit: "Community outreach", features: NEW_FEATURES },
+  paed: { name: "Paediatric Nursing", short: "Paediatric", icon: "🧸", color: "#A04A10", bright: "#F08A2E", unit: "Children’s ward", features: NEW_FEATURES },
+  geri: { name: "Gerontology Nursing", short: "Gerontology", icon: "🧓", color: "#5E4426", bright: "#A97C45", unit: "Elderly care", features: NEW_FEATURES },
+  psych: { name: "Psychiatric Nursing", short: "Psychiatric", icon: "🧠", color: "#33407A", bright: "#5A6FD0", unit: "Mental health unit", features: NEW_FEATURES },
 };
 
 export const PROGRAMME_ID = (() => {
@@ -38,11 +38,30 @@ export const PROGRAMME_ID = (() => {
   return PROGRAMMES[id] ? id : "ccn";
 })();
 
+// Brand colours. Each programme has its own colour, picked for its field
+// (Critical Care blue, theatre green, midwifery pink, ...). `color` is the
+// deep shade used for text, buttons and highlights; `bright` is the lighter
+// shade at the top of gradients.
+const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+const mix = (a, b, t) => "#" + hex(a).map((v, i) => Math.round(v + (hex(b)[i] - v) * t).toString(16).padStart(2, "0")).join("").toUpperCase();
+export function brandFor(id) {
+  const p = PROGRAMMES[id] || PROGRAMMES.ccn;
+  if (id === "ccn") return { main: "#0B3C5D", bright: "#1479B8", dark: "#082C45", deep: "#061F33", soft: "#EAF2F8", chip: "#9FD0FF", darkMain: "#4A9CD6", darkSoft: "#132B3E" };
+  const { color: main, bright } = p;
+  return {
+    main, bright,
+    dark: mix(main, "#000000", 0.28), deep: mix(main, "#000000", 0.55),
+    soft: mix(main, "#FFFFFF", 0.91), chip: mix(bright, "#FFFFFF", 0.55),
+    darkMain: mix(bright, "#FFFFFF", 0.22), darkSoft: mix(main, "#0B1420", 0.72),
+  };
+}
+
 const base = PROGRAMMES[PROGRAMME_ID];
 export const PROGRAMME = {
   id: PROGRAMME_ID,
   ...base,
   isCcn: PROGRAMME_ID === "ccn",
+  brand: brandFor(PROGRAMME_ID),
   appName: `${base.short} Prep Pro`,          // header, e.g. "CCN Prep Pro", "Midwifery Prep Pro"
   fullName: `${base.short} Council Prep Pro`, // e.g. "CCN Council Prep Pro"
 };
