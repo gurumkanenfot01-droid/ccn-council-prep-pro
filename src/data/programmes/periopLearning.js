@@ -3,6 +3,8 @@
 // Care lessons that are also on the perioperative syllabus.
 import { PERIOP_CURRICULUM_LESSON, PERIOP_COURSE_LESSONS } from "./periopLessons.js";
 import { PERIOP_CLASS_NOTES_LESSONS } from "./periopClassNotes.js";
+import { PREOP_PREP_LESSON, THEATRE_MGMT_LESSON, INSTRUMENTS_DECON_LESSON, SUTURES_HAEMOSTASIS_LESSON, POSITIONING_LESSON, DIATHERMY_FIRE_LESSON } from "./periopDepth1.js";
+import { LAPAROSCOPY_LESSON, THEATRE_EMERGENCIES_LESSON, FLUIDS_BLOOD_LESSON, PAIN_PONV_LESSON, SPECIALTY_DEPTH_LESSON, LEGAL_DOC_LESSON } from "./periopDepth2.js";
 import { NAP410_430_LESSON, NAP413_431_LESSON, NAP414_LESSON, NAP421_LESSON, NAP422_LESSON, NAP423_LESSON, NAP432_LESSON, NAP425_LESSON, NAP433_LESSON } from "./anaesLessons.js";
 import { PULMONARY_LESSON, CARDIAC_LESSON, CCN421_EXTRAS_LESSON, OBSTETRIC_EMERG_LESSON, NURSING_THEORIES_LESSON } from "../lessons/curriculumGaps2.js";
 import { BLS_LESSON } from "../lessons/blsExplained.js";
@@ -45,6 +47,9 @@ export const PERIOP_LEARNING_MODULES = [
   { id: "periop-courses-explained", featured: true, title: "Theatre Nursing Explained", icon: "🧑‍🏫",
     description: "Principles and practice, sterilisation, PACU, general surgery, orthopaedic/maxillofacial/eye/ENT, obstetric and gynaecological, specialty surgery, and occupational health — every point in simple words with exam questions.",
     lessons: PERIOP_COURSE_LESSONS },
+  { id: "periop-in-depth", featured: true, title: "Theatre Nursing in Depth", icon: "🔎",
+    description: "Pre-operative preparation, theatre management, instruments and decontamination, sutures and haemostasis, positioning, diathermy and fire, laparoscopy, theatre emergencies, fluids and blood, pain and PONV, specialty surgery, and documentation and law.",
+    lessons: [PREOP_PREP_LESSON, THEATRE_EMERGENCIES_LESSON, POSITIONING_LESSON, INSTRUMENTS_DECON_LESSON, SUTURES_HAEMOSTASIS_LESSON, DIATHERMY_FIRE_LESSON, LAPAROSCOPY_LESSON, FLUIDS_BLOOD_LESSON, PAIN_PONV_LESSON, SPECIALTY_DEPTH_LESSON, THEATRE_MGMT_LESSON, LEGAL_DOC_LESSON] },
   { id: "periop-class-notes", featured: true, title: "Class Notes Explained", icon: "📝",
     description: "ENT, gynaecological and obstetric surgery, neurosurgery, paediatric surgery and spina bifida, cleft lip/palate and the eye, orthopaedics, colour coding and ergonomics, written from your class notes. Practise them in Categories.",
     lessons: PERIOP_CLASS_NOTES_LESSONS },
