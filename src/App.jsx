@@ -427,7 +427,7 @@ function SchoolNudge() {
 }
 
 function HomeScreen({ go, startQuiz }) {
-  const { t, profile, bookmarks, history, wrongBank, streak, isAdmin } = useApp();
+  const { t, profile, bookmarks, history, wrongBank, streak, isAdmin, freeAccessOpen, isSubscribed } = useApp();
   const preCouncilCount = QUESTION_BANK.filter(q => q.category === "Pre-Council").length;
   const totalAttempts = history.length;
   const avgPct = totalAttempts ? Math.round(history.reduce((s, h) => s + h.pct, 0) / totalAttempts) : 0;
@@ -451,6 +451,11 @@ function HomeScreen({ go, startQuiz }) {
           {!hideScore && <ProgressRing pct={avgPct} size={78} stroke={8} label="Avg" light />}
         </div>
         <div style={{ margin: "14px 0 0" }}><HeroArt id={PROGRAMME.id} brand={PROGRAMME.brand} label={PROGRAMME.unit} photos={PROGRAMME.photos} /></div>
+        {freeAccessOpen && !isSubscribed && (
+          <div style={{ marginTop: 12, padding: "9px 12px", borderRadius: 12, background: "rgba(255,255,255,0.16)", border: "1px solid rgba(255,255,255,0.22)", fontSize: 13, fontWeight: 700, lineHeight: 1.4 }}>
+            🎉 Everything is free for everyone until Saturday 12 December, midnight. Enjoy!
+          </div>
+        )}
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", margin: "14px 0 16px" }}>
           {[[ClipboardList, `${totalAttempts} exam${totalAttempts === 1 ? "" : "s"} taken`], [Flame, `${streak || 0}-day streak`], [Bookmark, `${bookmarks.length} saved`]].map(([I, txt], i) => (
             <div key={i} style={{ display: "flex", alignItems: "center", gap: 6, background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.14)", padding: "6px 10px", borderRadius: 999, fontSize: 12.5, fontWeight: 700 }}>
@@ -1791,6 +1796,9 @@ const FREE_QUIZ_LABELS = ["Daily Challenge", "Weak Topics", "Bookmarks", "Wrong 
 // Lifetime cap on free-preview questions for brand-new (post-cutoff), unsubscribed
 // members — see startQuiz().
 const FREE_TRIAL_LIMIT = 200;
+// All programmes except Critical Care are free until the start of Sunday
+// 13 December 2026 (00:00 Nigeria time); subscription fees return then.
+const FREE_ACCESS_UNTIL = new Date("2026-12-13T00:00:00+01:00");
 
 // Grandfather cutoff: accounts created at or before this moment are "existing
 // members" and keep free access to everything that existed in the bank as of this
@@ -2017,7 +2025,7 @@ export default function App() {
       if (!p.name) setView("profile");
       const bootIsSubscribed = !!(sub && new Date(sub.expiresAt) > new Date());
       const bootIsExistingMember = PROGRAMME.isCcn && !!(p.createdAt && new Date(p.createdAt) <= EXISTING_MEMBER_CUTOFF);
-      if (!bootIsSubscribed && !bootIsExistingMember) setShowUpsell(true);
+      if (!bootIsSubscribed && !bootIsExistingMember && (PROGRAMME.isCcn || Date.now() >= FREE_ACCESS_UNTIL.getTime())) setShowUpsell(true);
       setBooted(true);
     })();
     return () => { cancelled = true; clearTimeout(slowTimer); };
@@ -2060,7 +2068,10 @@ export default function App() {
   const isSubscribed = !!(subscription && new Date(subscription.expiresAt) > new Date());
   // Early members of the original Critical Care app only; other programmes start fresh.
   const isExistingMember = PROGRAMME.isCcn && !!(profile.createdAt && new Date(profile.createdAt) <= EXISTING_MEMBER_CUTOFF);
-  const hasGrandfatheredAccess = isSubscribed || isExistingMember;
+  // Free-access window: every programme except Critical Care is free for
+  // everyone until FREE_ACCESS_UNTIL; after that the paywall returns by itself.
+  const freeAccessOpen = !PROGRAMME.isCcn && Date.now() < FREE_ACCESS_UNTIL.getTime();
+  const hasGrandfatheredAccess = isSubscribed || isExistingMember || freeAccessOpen;
 
   // Brand-new (post-cutoff), unsubscribed members get a lifetime cap of
   // FREE_TRIAL_LIMIT questions across the free-preview categories/labels,
@@ -2214,7 +2225,7 @@ export default function App() {
 
   const isAdmin = profile.role === "admin";
   const isFounder = isAdmin && profile.email === "gurumkanenfot01@gmail.com";
-  const ctxValue = { t, theme: themeMode, profile, setProfile, subscription, setSubscription, isSubscribed, isExistingMember, hasGrandfatheredAccess, freeTrialRemaining, freeTrialLimit: FREE_TRIAL_LIMIT, bookmarks, toggleBookmark, wrongBank, history, inProgress, streak, isMobile, session, userId: session.user.id, isAdmin, isFounder, signOut, isOffline, canInstall: !!installPrompt && !isAppInstalled, isAppInstalled, promptInstall };
+  const ctxValue = { t, theme: themeMode, profile, setProfile, subscription, setSubscription, isSubscribed, isExistingMember, hasGrandfatheredAccess, freeAccessOpen, freeTrialRemaining, freeTrialLimit: FREE_TRIAL_LIMIT, bookmarks, toggleBookmark, wrongBank, history, inProgress, streak, isMobile, session, userId: session.user.id, isAdmin, isFounder, signOut, isOffline, canInstall: !!installPrompt && !isAppInstalled, isAppInstalled, promptInstall };
 
   return (
     <AppCtx.Provider value={ctxValue}>
