@@ -1,0 +1,57 @@
+// Learning modules for the General Nursing and Midwifery sites: their own
+// lessons plus Critical Care lessons that are also on their syllabus.
+import { GEN_LEARNING_MODULES } from "./genLessons.js";
+import { MID_LEARNING_MODULES } from "./midLessons.js";
+import { NURSING_THEORIES_LESSON, OBSTETRIC_EMERG_LESSON } from "../lessons/curriculumGaps2.js";
+import { BLS_LESSON } from "../lessons/blsExplained.js";
+import { SHOCK_LESSON } from "../lessons/shockExplained.js";
+import { SEPSIS_LESSON } from "../lessons/sepsisExplained.js";
+import { ANAPHYLAXIS_LESSON } from "../lessons/anaphylaxisExplained.js";
+import { FLUIDS_LESSON, JUSTICE_LESSON } from "../lessons/cvpFluids.js";
+import { HAEM_LESSON } from "../lessons/gapLessons.js";
+import { POSTOP_LESSON } from "../lessons/postopComplications.js";
+import { HTN_SURGERY_LESSON } from "../lessons/htnSurgery.js";
+import { BOWEL_LESSON } from "../lessons/bowelObstruction.js";
+import { BURNS_LESSON } from "../lessons/burnsExplained.js";
+import { FRACTURE_TETANUS_LESSON } from "../lessons/fracturesTetanusOrtho.js";
+import { DIABETES_LESSON } from "../lessons/diabetesIcu.js";
+import { THYROID_LESSON } from "../lessons/thyroidDisease.js";
+import { SURG_NUTRITION_LESSON } from "../lessons/surgicalNutrition.js";
+import { SKIN_LESSON } from "../lessons/skinAnatomy.js";
+import { RESEARCH_HYP_LIT_LESSON } from "../lessons/researchHypothesisLiterature.js";
+import { RESEARCH_ETHICS_REF_LESSON } from "../lessons/researchEthicsReferences.js";
+import { ETHICS_LEGAL_LESSON } from "../lessons/ethicsLegalExplained.js";
+import { ICT_LESSON } from "../lessons/ictExplained.js";
+import { EMOTIONS_LESSON } from "../lessons/emotionsBehaviour.js";
+import { NURSING_PROCESS_LESSON } from "../lessons/nursingProcessPlanning.js";
+import { SNL_LESSON, DELEGATION_LESSON } from "../lessons/snlDelegation.js";
+import { BARRIER_LESSON, CONFLICT_LESSON } from "../lessons/barrierConflict.js";
+
+const SHARED = "Shared with the Critical Care course and on your syllabus too.";
+
+const MID_SECTION = MID_LEARNING_MODULES.find(m => m.id === "mid-core");
+
+export const GEN_ALL_MODULES = [
+  ...GEN_LEARNING_MODULES,
+  { ...MID_SECTION, title: "Midwifery Section", icon: "🤰", featured: true,
+    description: "Reproductive anatomy, antenatal care, labour, puerperium and breastfeeding, the newborn, complications, obstetric emergencies, family planning, drugs and the midwife's role." },
+  { id: "gen-emergencies", title: "Emergencies & Acute Care", icon: "🚨",
+    description: `Resuscitation, shock, sepsis, anaphylaxis, fluids and blood. ${SHARED}`,
+    lessons: [BLS_LESSON, SHOCK_LESSON, SEPSIS_LESSON, ANAPHYLAXIS_LESSON, FLUIDS_LESSON, HAEM_LESSON, OBSTETRIC_EMERG_LESSON] },
+  { id: "gen-medsurg-more", title: "Medical-Surgical Conditions in Depth", icon: "🩺",
+    description: `Post-operative complications, hypertension, bowel obstruction, burns, fractures, diabetes, thyroid, nutrition and skin. ${SHARED}`,
+    lessons: [POSTOP_LESSON, HTN_SURGERY_LESSON, BOWEL_LESSON, BURNS_LESSON, FRACTURE_TETANUS_LESSON, DIABETES_LESSON, THYROID_LESSON, SURG_NUTRITION_LESSON, SKIN_LESSON, BARRIER_LESSON] },
+  { id: "gen-general", title: "Professional & General Courses", icon: "📚",
+    description: `Nursing process and theories, management, research, ethics and law, computers and behavioural science. ${SHARED}`,
+    lessons: [NURSING_PROCESS_LESSON, NURSING_THEORIES_LESSON, SNL_LESSON, DELEGATION_LESSON, CONFLICT_LESSON, RESEARCH_HYP_LIT_LESSON, RESEARCH_ETHICS_REF_LESSON, ETHICS_LEGAL_LESSON, JUSTICE_LESSON, ICT_LESSON, EMOTIONS_LESSON] },
+];
+
+export const MID_ALL_MODULES = [
+  ...MID_LEARNING_MODULES,
+  { id: "mid-emergencies", title: "Emergencies & Acute Care", icon: "🚨",
+    description: `Obstetric emergencies in critical care, resuscitation, shock, sepsis, anaphylaxis, fluids, blood transfusion and DIC. ${SHARED}`,
+    lessons: [OBSTETRIC_EMERG_LESSON, BLS_LESSON, SHOCK_LESSON, SEPSIS_LESSON, ANAPHYLAXIS_LESSON, FLUIDS_LESSON, HAEM_LESSON] },
+  { id: "mid-general", title: "Professional & General Courses", icon: "📚",
+    description: `Nursing process, management, research, ethics and law, computers and behavioural science. ${SHARED}`,
+    lessons: [NURSING_PROCESS_LESSON, SNL_LESSON, DELEGATION_LESSON, CONFLICT_LESSON, RESEARCH_HYP_LIT_LESSON, RESEARCH_ETHICS_REF_LESSON, ETHICS_LEGAL_LESSON, JUSTICE_LESSON, ICT_LESSON, EMOTIONS_LESSON, BARRIER_LESSON] },
+];

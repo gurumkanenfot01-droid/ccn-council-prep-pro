@@ -6,8 +6,15 @@ import { OsceDiagram } from "../data/osceDiagrams.jsx";
 import { QUESTION_BANK } from "../App.jsx";
 import { PROGRAMME } from "../programmes.js";
 
-// The Perioperative app shows theatre stations instead of the ICU ones.
-const IS_PERIOP = PROGRAMME.id === "periop";
+// Programmes with their own stations show them instead of the ICU ones.
+const OWN_LOADERS = {
+  periop: () => import("../data/programmes/periopOsce.js").then(m => ({ procedures: m.PERIOP_OSCE_PROCEDURES, keyPoints: m.PERIOP_OSCE_KEY_POINTS, tips: m.PERIOP_OSCE_TIPS })),
+  gen: () => import("../data/programmes/genMidPractical.js").then(m => ({ procedures: m.GEN_MID_OSCE, keyPoints: m.GEN_MID_KEY_POINTS, tips: m.GEN_MID_TIPS })),
+  mid: () => import("../data/programmes/genMidPractical.js").then(m => ({ procedures: m.MID_OSCE, keyPoints: m.MID_KEY_POINTS, tips: m.MID_OSCE_TIPS })),
+};
+const OWN = OWN_LOADERS[PROGRAMME.id];
+const IS_OWN = !!OWN;
+const OWN_HEADING = PROGRAMME.id === "periop" ? "THEATRE CHECKLISTS WITH MARKS" : "PRACTICAL CHECKLISTS WITH MARKS";
 
 // Maps procedure slug -> substring to match against question "topic" (e.g. "OSCE: BLS / CPR")
 const TOPIC_MATCH = {
@@ -27,8 +34,8 @@ const TOPIC_MATCH = {
 // Extra stations from the OSCE booklet load only when this screen opens.
 let bookletCache = null;
 function loadBooklet() {
-  if (!bookletCache) bookletCache = (IS_PERIOP
-    ? import("../data/programmes/periopOsce.js").then(m => ({ procedures: m.PERIOP_OSCE_PROCEDURES, OSCE_BOOKLET: [], OSCE_KEY_POINTS: m.PERIOP_OSCE_KEY_POINTS, tips: m.PERIOP_OSCE_TIPS }))
+  if (!bookletCache) bookletCache = (IS_OWN
+    ? OWN().then(m => ({ procedures: m.procedures, OSCE_BOOKLET: [], OSCE_KEY_POINTS: m.keyPoints, tips: m.tips }))
     : import("../data/osceBooklet.js").then(m => ({ procedures: OSCE_PROCEDURES, OSCE_BOOKLET: m.OSCE_BOOKLET, OSCE_KEY_POINTS: m.OSCE_KEY_POINTS, tips: TIPS }))
   ).catch(e => { bookletCache = null; throw e; });
   return bookletCache;
@@ -80,8 +87,8 @@ function ProcedureList({ onSelect, booklet, keyPoints, procedures, tips }) {
       <SectionHeader icon={Stethoscope} title="OSCE Procedure Prep" />
       <Card style={{ padding: "14px 18px", marginBottom: 20, background: t.navySoft, border: `1px solid ${t.navy}22` }}>
         <div style={{ fontSize: 13, color: t.textMuted, lineHeight: 1.5 }}>
-          {IS_PERIOP
-            ? <>Step-by-step theatre checklists for {official.length} OSCE stations — marks per step, why each step matters, and linked practice questions.</>
+          {IS_OWN
+            ? <>Step-by-step practical checklists for {official.length} OSCE stations — marks per step, why each step matters, and linked practice questions.</>
             : <>Step-by-step guides for {official.length + practice.length} OSCE stations, built from real checklists — with marks per step, why each step matters, diagrams, and linked practice questions.</>}
         </div>
       </Card>
@@ -100,7 +107,7 @@ function ProcedureList({ onSelect, booklet, keyPoints, procedures, tips }) {
           ))}
         </Collapsible>
       )}
-      <div style={{ fontSize: 12.5, fontWeight: 800, color: t.textFaint, letterSpacing: 0.6, margin: "18px 2px 10px" }}>{IS_PERIOP ? "THEATRE CHECKLISTS WITH MARKS" : "OFFICIAL CHECKLISTS WITH MARKS"} · {official.length}</div>
+      <div style={{ fontSize: 12.5, fontWeight: 800, color: t.textFaint, letterSpacing: 0.6, margin: "18px 2px 10px" }}>{IS_OWN ? OWN_HEADING : "OFFICIAL CHECKLISTS WITH MARKS"} · {official.length}</div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 12 }}>
         {official.map(p => <ProcCard key={p.slug} p={p} onSelect={onSelect} />)}
       </div>
@@ -202,7 +209,7 @@ function ProcedureDetail({ proc, onBack, startQuiz }) {
 
 export default function OSCEScreen({ startQuiz }) {
   const [selected, setSelected] = useState(null);
-  const [booklet, setBooklet] = useState({ stations: [], keyPoints: [], procedures: IS_PERIOP ? [] : OSCE_PROCEDURES, tips: IS_PERIOP ? [] : TIPS });
+  const [booklet, setBooklet] = useState({ stations: [], keyPoints: [], procedures: IS_OWN ? [] : OSCE_PROCEDURES, tips: IS_OWN ? [] : TIPS });
   useEffect(() => {
     let alive = true;
     loadBooklet().then(m => { if (alive) setBooklet({ stations: m.OSCE_BOOKLET, keyPoints: m.OSCE_KEY_POINTS, procedures: m.procedures, tips: m.tips }); }).catch(() => {});

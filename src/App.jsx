@@ -24,7 +24,7 @@ import {
   PlayCircle, PauseCircle, ArrowRight, Sparkles, Flame, ChevronDown, ChevronUp,
   Grid3x3, Hash, Timer as TimerIcon, TrendingDown, Medal, Crown, Lock,
   Stethoscope, Microscope, Info, Compass, ClipboardCheck, BadgePlus, LifeBuoy, CalendarCheck, Bell, BellOff, WifiOff, Download, Share,
-  LayoutDashboard, Copy, Gift, Eye,
+  LayoutDashboard, Copy, Gift, Eye, Heart,
 } from "lucide-react";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line } from "recharts";
 // Bigger screens load only when first opened, so the first download is smaller
@@ -82,6 +82,7 @@ const OSCEScreen = lazyScreen(() => import("./screens/OSCEScreen.jsx"));
 const VivaScreen = lazyScreen(() => import("./screens/VivaScreen.jsx"));
 const TopicsScreen = lazyScreen(() => import("./screens/TopicsScreen.jsx"));
 const LearningScreen = lazyScreen(() => import("./screens/LearningScreen.jsx"));
+const MidwiferyScreen = lazyScreen(() => import("./screens/MidwiferyScreen.jsx"));
 const CalculatorsScreen = lazyScreen(() => import("./screens/CalculatorsScreen.jsx"));
 const AdminNotifyScreen = lazyScreen(() => import("./screens/AdminNotifyScreen.jsx"));
 
@@ -490,6 +491,17 @@ function HomeScreen({ go, startQuiz }) {
           ? <FeatureCard icon={Stethoscope} title="OSCE & Viva" text="Procedures and instruments" grad="linear-gradient(145deg, #8E4BC2 0%, #5B2C83 100%)" onClick={() => go("osce")} />
           : <FeatureCard icon={Layers} title="Flashcards" text="Quick memory practice" grad="linear-gradient(145deg, #8E4BC2 0%, #5B2C83 100%)" onClick={() => go("flashcards")} />}
       </div>
+
+      {PROGRAMME.features.midwifery && (
+        <div onClick={() => go("midwifery")} role="button" tabIndex={0} onKeyDown={e => { if (e.key === "Enter") go("midwifery"); }} className="card-hover press"
+          style={{ display: "flex", alignItems: "center", gap: 14, padding: "14px 16px", borderRadius: 18, marginBottom: 14, cursor: "pointer", color: "#fff", background: "linear-gradient(135deg, #C2417A 0%, #8E2C5E 100%)" }}>
+          <div style={{ width: 44, height: 44, borderRadius: 12, background: "rgba(255,255,255,0.22)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, fontSize: 24 }}>🤰</div>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div style={{ fontSize: 16, fontWeight: 800 }}>Midwifery Section</div>
+            <div style={{ fontSize: 12.5, opacity: 0.92, lineHeight: 1.35 }}>Midwifery lessons, questions, OSCE and equipment in one place</div>
+          </div>
+        </div>
+      )}
 
       {/* Clinical calculators (free) */}
       <div onClick={() => go("calculators")} role="button" tabIndex={0} onKeyDown={e => { if (e.key === "Enter") go("calculators"); }} className="card-hover press"
@@ -1754,9 +1766,10 @@ const NAV_MORE = [
   { id: "random", label: "Random Question", icon: Shuffle },
   { id: "leaderboard", label: "Leaderboard", icon: Trophy },
   { id: "search", label: "Search", icon: Search },
+  { id: "midwifery", label: "Midwifery Section", icon: Heart },
   { id: "osce", label: "OSCE Prep", icon: Stethoscope },
   { id: "viva", label: "Viva / Instruments", icon: Microscope },
-  { id: "topics", label: PROGRAMME.id === "periop" ? "Theatre Topics" : "ICU Topics", icon: Layers },
+  { id: "topics", label: ({ periop: "Theatre Topics", gen: "Nursing & Midwifery Topics", mid: "Midwifery Topics" })[PROGRAMME.id] || "ICU Topics", icon: Layers },
   { id: "profile", label: "Profile", icon: User },
   { id: "support", label: "Customer Care", icon: LifeBuoy },
   { id: "about", label: "About / Developer", icon: Info },
@@ -2240,7 +2253,7 @@ export default function App() {
                   </button>
                   <LogoMark size={36} id="hdr-logo" />
                   <div>
-                    <div style={{ fontSize: PROGRAMME.appName.length > 20 ? 12.5 : PROGRAMME.appName.length > 14 ? 14 : 16, fontWeight: 800, color: t.text, lineHeight: 1.1, letterSpacing: -0.3, whiteSpace: "nowrap" }}>{PROGRAMME.appName}</div>
+                    <div style={{ fontSize: PROGRAMME.appName.length > 24 ? 11 : PROGRAMME.appName.length > 20 ? 12.5 : PROGRAMME.appName.length > 14 ? 14 : 16, fontWeight: 800, color: t.text, lineHeight: 1.1, letterSpacing: -0.3, whiteSpace: "nowrap" }}>{PROGRAMME.appName}</div>
                     <div style={{ fontSize: 10, fontWeight: 700, color: t.emerald, letterSpacing: 1.6, marginTop: 2 }}>LEARNING SERVICES</div>
                   </div>
                 </div>
@@ -2304,11 +2317,12 @@ export default function App() {
                   </PaywallGate>
                 )}
                 {view === "topics" && <TopicsScreen />}
+                {view === "midwifery" && <MidwiferyScreen go={go} startQuiz={startQuiz} />}
                 {view === "calculators" && <CalculatorsScreen />}
                 {view === "learning" && (
                   // Free-trial students can open the first lessons of every section;
                   // LearningScreen locks the rest itself.
-                  <LearningScreen go={go} />
+                  <LearningScreen go={go} initialModule={viewParams.module} />
                 )}
                 {view === "admin-overview" && isAdmin && <AdminOverviewScreen />}
                 {view === "admin-review" && isAdmin && <AdminReviewScreen />}

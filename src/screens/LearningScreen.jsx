@@ -4,10 +4,11 @@ import { Card, SectionHeader, EmptyState, useApp } from "../ui/kit.jsx";
 import { LEARNING_MODULES as CCN_MODULES } from "../data/learning.js";
 import { ANAES_LEARNING_MODULES } from "../data/programmes/anaesLearning.js";
 import { PERIOP_LEARNING_MODULES } from "../data/programmes/periopLearning.js";
+import { GEN_ALL_MODULES, MID_ALL_MODULES } from "../data/programmes/genMidLearning.js";
 import { PROGRAMME } from "../programmes.js";
 
 // Each programme's Learning content. Only Critical Care has the big note library.
-const LEARNING_MODULES = { ccn: CCN_MODULES, anaes: ANAES_LEARNING_MODULES, periop: PERIOP_LEARNING_MODULES }[PROGRAMME.id] || [];
+const LEARNING_MODULES = { ccn: CCN_MODULES, anaes: ANAES_LEARNING_MODULES, periop: PERIOP_LEARNING_MODULES, gen: GEN_ALL_MODULES, mid: MID_ALL_MODULES }[PROGRAMME.id] || [];
 import { FIGURES } from "../data/learningFigures.jsx";
 
 // "Completed" ticks are kept on this device.
@@ -234,13 +235,13 @@ function LessonRow({ lesson, done, onClick, subtitle, locked }) {
   );
 }
 
-export default function LearningScreen({ go }) {
+export default function LearningScreen({ go, initialModule }) {
   const { t, hasGrandfatheredAccess, isAdmin } = useApp();
   const fullAccess = !!(isAdmin || hasGrandfatheredAccess);
   // locked === undefined for subscribers (no badges), true/false on the free trial.
   const lockState = (m, l) => (fullAccess ? undefined : m.lessons.indexOf(l) >= FREE_PER_MODULE);
   const [done, setDone] = useState(readDone);
-  const [moduleId, setModuleId] = useState(null);
+  const [moduleId, setModuleId] = useState(initialModule || null);
   const [lessonId, setLessonId] = useState(null);
   const [query, setQuery] = useState("");
 
