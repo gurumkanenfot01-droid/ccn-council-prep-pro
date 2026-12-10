@@ -25,7 +25,7 @@ function station(practiceCategory, meta, sections) {
 }
 
 export const ANAES_OSCE = [
-  station(P411, { slug: "anaes-machine-check", title: "Anaesthetic machine and equipment check", category: "Equipment safety",
+  station(P411, { slug: "anaes-machine-check", diagramIds: ["laryngoscope_instrument", "yankauer_suction"], title: "Anaesthetic machine and equipment check", category: "Equipment safety",
     scenario: "You are the anaesthetic nurse for the first case of the day. Check the anaesthetic machine and equipment before use and record the check." }, [
     ["A. Gas supplies", [
       [1, "Check the machine is plugged in, switched on and its self-test (if any) has passed", "An electronic fault found before induction can be fixed safely; one found during anaesthesia can be fatal."],
@@ -77,7 +77,7 @@ export const ANAES_OSCE = [
     ]],
   ]),
 
-  station(P423, { slug: "anaes-rsi", title: "Assisting with rapid sequence induction and intubation", category: "Airway",
+  station(P423, { slug: "anaes-rsi", diagramIds: ["sniffing_position", "laryngoscope_technique", "ett_landmark"], title: "Assisting with rapid sequence induction and intubation", category: "Airway",
     scenario: "Mr K, 30 years, needs an emergency laparotomy for intestinal obstruction and is not fasted. Prepare for and assist the anaesthetist with rapid sequence induction (RSI)." }, [
     ["A. Preparation", [
       [1, "Confirm identity, consent, allergies and WHO 'Sign In'; explain to the patient", "The Sign In before induction catches errors."],
@@ -101,7 +101,7 @@ export const ANAES_OSCE = [
     ]],
   ]),
 
-  station(P423, { slug: "anaes-lma", title: "Assisting with laryngeal mask airway (LMA) insertion", category: "Airway",
+  station(P423, { slug: "anaes-lma", diagramIds: ["sniffing_position"], title: "Assisting with laryngeal mask airway (LMA) insertion", category: "Airway",
     scenario: "A healthy, fasted adult (70 kg) is having a short knee arthroscopy. Prepare and assist with insertion of a laryngeal mask airway." }, [
     ["A. Preparation", [
       [1, "Confirm identity, fasting status and that there is no contraindication (full stomach, high airway pressures)", "An LMA does not protect against aspiration of stomach contents."],
@@ -122,7 +122,7 @@ export const ANAES_OSCE = [
     ]],
   ]),
 
-  station(P424, { slug: "anaes-bmv", title: "Airway opening, oropharyngeal airway and bag-mask ventilation", category: "Airway",
+  station(P424, { slug: "anaes-bmv", diagramIds: ["head_tilt_chin_lift", "opa_sizing", "opa_insertion_rotation", "bvm_bag"], title: "Airway opening, oropharyngeal airway and bag-mask ventilation", category: "Airway",
     scenario: "A patient in recovery is unresponsive with snoring respirations and falling SpO₂. Open the airway, insert an oropharyngeal airway and ventilate with a bag-valve-mask." }, [
     ["A. Assessment", [
       [1, "Call for help and check responsiveness", "Early help saves time in an airway emergency."],
@@ -144,7 +144,7 @@ export const ANAES_OSCE = [
     ]],
   ]),
 
-  station(P425, { slug: "anaes-spinal", title: "Assisting with spinal (subarachnoid) anaesthesia", category: "Regional anaesthesia",
+  station(P425, { slug: "anaes-spinal", diagramIds: ["sterile_field_setup"], title: "Assisting with spinal (subarachnoid) anaesthesia", category: "Regional anaesthesia",
     scenario: "Mrs O, at term, is booked for elective caesarean section under spinal anaesthesia. Prepare her and assist the anaesthetist." }, [
     ["A. Preparation", [
       [1, "Confirm identity, consent, fasting, allergies, platelet count/clotting and no anticoagulant contraindication", "Bleeding risk can cause a spinal haematoma; infection at the site and refusal are contraindications."],
@@ -168,7 +168,7 @@ export const ANAES_OSCE = [
     ]],
   ]),
 
-  station(P423, { slug: "anaes-extubation", title: "Assisting with extubation", category: "Airway",
+  station(P423, { slug: "anaes-extubation", diagramIds: ["yankauer_suction", "ett_care_check"], title: "Assisting with extubation", category: "Airway",
     scenario: "Surgery has ended for Mr A, who was intubated. Assist the anaesthetist with safe extubation." }, [
     ["A. Before extubation", [
       [1, "Ensure 100% oxygen is being given", "Builds an oxygen reserve in case of breath holding or laryngospasm after extubation."],
@@ -189,7 +189,7 @@ export const ANAES_OSCE = [
     ]],
   ]),
 
-  station(P414, { slug: "anaes-recovery", title: "Receiving a patient in the recovery room (PACU)", category: "Recovery",
+  station(P414, { slug: "anaes-recovery", diagramIds: ["oxygen_mask_fit", "head_tilt_chin_lift"], title: "Receiving a patient in the recovery room (PACU)", category: "Recovery",
     scenario: "You are the recovery nurse. A patient arrives after general anaesthesia for laparotomy. Receive the patient and give immediate post-anaesthetic care." }, [
     ["A. Handover and airway", [
       [1, "Receive a structured handover from the anaesthetist (identity, procedure, anaesthetic, drugs, fluids, blood loss, concerns, plan)", "Structured handover prevents loss of information."],
@@ -232,7 +232,7 @@ export const ANAES_OSCE = [
     ]],
   ]),
 
-  station(P423, { slug: "anaes-difficult-intubation", title: "Unanticipated difficult intubation", category: "Airway emergency",
+  station(P423, { slug: "anaes-difficult-intubation", diagramIds: ["laryngoscope_technique", "bvm_bag"], title: "Unanticipated difficult intubation", category: "Airway emergency",
     scenario: "After induction of general anaesthesia, the anaesthetist cannot see the larynx and the first intubation attempt has failed. Assist with the difficult airway plan." }, [
     ["A. Immediate actions", [
       [1, "Call for help and bring the difficult airway trolley", "Extra skilled hands and equipment are needed quickly."],
@@ -272,7 +272,7 @@ export const ANAES_OSCE = [
     ]],
   ]),
 
-  station(P421, { slug: "anaes-last", title: "Local anaesthetic systemic toxicity (LAST)", category: "Anaesthetic emergency",
+  station(P421, { slug: "anaes-last", diagramIds: ["hand_position_compressions"], title: "Local anaesthetic systemic toxicity (LAST)", category: "Anaesthetic emergency",
     scenario: "During a regional block with bupivacaine, the patient complains of tingling around the mouth and a metallic taste, then has a seizure. Manage local anaesthetic toxicity." }, [
     ["A. Recognition", [
       [1, "Recognise early signs: perioral tingling, metallic taste, tinnitus, light-headedness, confusion", "Early recognition allows treatment before seizures and cardiac arrest."],
@@ -488,3 +488,48 @@ const ANAES_ESSENTIALS = {
 };
 
 export const ANAES_TOPIC_GROUPS = [ANAES_ESSENTIALS, ...PERIOP_TOPIC_GROUPS.filter(g => g.id !== "sutures-dressings")];
+
+// Photos, labelled drawings, diagrams and 10-point answers are shared with the
+// ICU viva booklet (src/data/vivaBooklet.js) where the equipment is the same.
+// Keys are the start of the anaesthesia item name; values are ICU item numbers.
+const FROM_ICU = [
+  ["Laryngoscope", [56]],
+  ["Cuffed endotracheal tube", [4]],
+  ["Laryngeal mask airway", [5]],
+  ["Oropharyngeal (Guedel)", [7, 8]],
+  ["Self-inflating bag-valve-mask", [1, 2]],
+  ["Pulse oximeter", [27]],
+  ["Spinal needles", [43]],
+  ["Suction apparatus", [14, 13]],
+];
+// Whole ICU items that anaesthetic nurses also use, with the anaesthesia category.
+const EXTRA_ICU = [[3, AIR], [57, MACH], [11, MACH], [26, MON], [32, EMG], [33, "IV & infusion"], [35, "IV & infusion"], [36, "IV & infusion"], [37, "IV & infusion"]];
+
+// Called by the Viva screen with the ICU booklet items once both have loaded.
+export function anaesVivaWithIcuMedia(icuItems) {
+  const byNum = new Map(icuItems.map(x => [x.num, x]));
+  const merged = ANAES_VIVA_ITEMS.map(item => {
+    const match = FROM_ICU.find(([prefix]) => item.name.startsWith(prefix));
+    const src = match ? match[1].map(n => byNum.get(n)).filter(Boolean) : [];
+    if (!src.length) return item;
+    return {
+      ...item,
+      photos: src.flatMap(s => s.photos || []),
+      drawing: src.find(s => s.drawing)?.drawing || null,
+      diagrams: src.flatMap(s => s.diagrams || []),
+      ten: src[0].ten || {},
+      complications: src[0].complications || [],
+      precautions: src[0].precautions || [],
+    };
+  });
+  const extra = EXTRA_ICU.map(([n, category]) => byNum.get(n) && { ...byNum.get(n), category, slug: "anaes-icu-" + byNum.get(n).slug }).filter(Boolean);
+  // Keep each category together so the numbers run in order on screen.
+  const all = [...merged, ...extra];
+  const order = [...new Set(all.map(x => x.category))];
+  return all.map((x, i) => [x, i]).sort((p, q) => order.indexOf(p[0].category) - order.indexOf(q[0].category) || p[1] - q[1]).map(([x], i) => ({ ...x, num: i + 1 }));
+}
+
+// Critical Care stations that anaesthesia students are also examined on. The
+// OSCE screen adds these (with their diagrams) after the anaesthesia stations.
+export const ANAES_SHARED_ICU_STATIONS = ["bls-cpr", "central-line", "syringe-pump", "oxygen-therapy", "pain-assessment"];
+export const ANAES_SHARED_PRACTICE = P424;

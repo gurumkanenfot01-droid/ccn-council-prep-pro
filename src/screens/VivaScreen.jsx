@@ -7,7 +7,9 @@ import { PROGRAMME } from "../programmes.js";
 
 // Programmes with their own equipment booklet show it instead of the ICU one.
 const OWN_LOADERS = {
-  anaes: () => import("../data/programmes/anaesPractical.js").then(m => ({ VIVA_ITEMS: m.ANAES_VIVA_ITEMS, VIVA_ORAL: m.ANAES_VIVA_ORAL })),
+  // Anaesthesia shares photos and diagrams with the ICU booklet for the same equipment.
+  anaes: () => Promise.all([import("../data/programmes/anaesPractical.js"), import("../data/vivaBooklet.js")])
+    .then(([m, icu]) => ({ VIVA_ITEMS: m.anaesVivaWithIcuMedia(icu.VIVA_ITEMS), VIVA_ORAL: m.ANAES_VIVA_ORAL })),
   periop: () => import("../data/programmes/periopViva.js").then(m => ({ VIVA_ITEMS: m.PERIOP_VIVA_ITEMS, VIVA_ORAL: m.PERIOP_VIVA_ORAL })),
   gen: () => import("../data/programmes/genMidPractical.js").then(m => ({ VIVA_ITEMS: m.GEN_MID_VIVA, VIVA_ORAL: m.GEN_MID_ORAL })),
   mid: () => import("../data/programmes/genMidPractical.js").then(m => ({ VIVA_ITEMS: m.MID_VIVA, VIVA_ORAL: m.MID_ORAL })),
