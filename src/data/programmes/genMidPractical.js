@@ -129,6 +129,316 @@ export const GEN_OSCE = [
       [1, "Record on the card and register and give the next appointment (10 weeks)", "Ensures completion of the schedule."],
     ]],
   ]),
+  station(FOUND, { slug: "gen-occupied-bed", title: "Changing an occupied bed", category: "Basic care",
+    source: "NMCN General Nursing examination May 2021, procedure station 1 (style)",
+    scenario: "Mr B is on complete bed rest. Change his bed linen while he remains in bed." }, [
+    ["Preparation", [
+      [0.25, "Explain the purpose and procedure to the client", "Gains cooperation."],
+      [0.25, "Perform hand hygiene and gather clean linen in the order of use", "Prevents cross-infection and saves time."],
+      [0.25, "Close the door or curtain and screen the bed", "Privacy and dignity."],
+      [0.25, "Put the client's belongings safely in the locker", "Prevents loss or damage."],
+    ]],
+    ["First side", [
+      [0.5, "Move the pillow to one side and help the client turn towards the far side; leave the top sheet covering them", "The client stays covered and safe."],
+      [0.5, "Loosen the bottom linen on the near side and fanfold (roll) the soiled linen close to the client's back", "Soiled linen is contained."],
+      [0.25, "Wipe the mattress with a damp cloth and dry it", "Cleanliness."],
+      [0.5, "Place the clean bottom sheet with the centre fold near the client's back; tuck in at the head with a mitred corner, then at the foot and along the side", "Mitred corners keep the sheet tight and smooth."],
+      [0.5, "Place the mackintosh and draw sheet and tuck them in together", "Protects the mattress."],
+    ]],
+    ["Second side", [
+      [0.5, "Help the client roll over the folded linen to the clean side; readjust the pillow and top sheet; move to the other side", "Safe turning."],
+      [0.5, "Remove the soiled linen into the linen bag without shaking it or holding it against your uniform", "Prevents spreading microorganisms."],
+      [0.5, "Pull the clean linen through, pull taut, tuck in and mitre the corners; tuck in the mackintosh and draw sheet", "Wrinkles cause pressure injuries."],
+    ]],
+    ["Completion", [
+      [0.5, "Return the client to the centre of the bed, change the pillow case and top linen, leave a toe pleat", "Comfort and freedom of foot movement."],
+      [0.25, "Put the bed in the low position, raise side rails if needed and place the call bell within reach", "Safety."],
+      [0.25, "Dispose of linen correctly, perform hand hygiene and document", "Infection control and records."],
+    ]],
+  ]),
+  station(FOUND, { slug: "gen-oral-care-unconscious", title: "Oral care for an unconscious patient", category: "Basic care",
+    source: "NMCN General Nursing examination May 2021, procedure station 3 (style)",
+    scenario: "Mrs C is unconscious after a stroke. Give her oral (mouth) care." }, [
+    ["Preparation", [
+      [0.5, "Introduce yourself, tell the patient what you are going to do (hearing may be intact) and provide privacy", "Respect and dignity."],
+      [0.5, "Position her on her side (or head turned to the side) with the head of the bed slightly raised", "Lets fluid drain out of the mouth and prevents aspiration."],
+      [0.5, "Wash hands and put on gloves", "Infection control."],
+      [0.5, "Place a mackintosh or towel under the chin and a kidney dish under the cheek", "Protects bedding and collects fluid."],
+    ]],
+    ["Procedure", [
+      [0.5, "Open the mouth gently with a padded tongue depressor; never put your fingers in an unconscious patient's mouth", "She may bite involuntarily."],
+      [0.5, "Inspect the teeth, gums, tongue and mucosa with a torch; note bleeding, ulcers, coating or dryness", "Baseline assessment."],
+      [1, "Clean the teeth from gum to crown, then the gums, cheeks, palate and tongue from inside outwards using moistened swabs, one swab per stroke", "Removes debris without pushing it to the back of the throat."],
+      [0.5, "Use only a small amount of fluid and suction the mouth as needed", "Prevents aspiration."],
+      [0.5, "Apply petroleum jelly or lip balm to the lips", "Prevents cracking."],
+    ]],
+    ["Completion", [
+      [0.5, "Return her to a comfortable lateral position, raise side rails and lower the bed", "Safety."],
+      [0.5, "Discard swabs and gloves, wash hands", "Infection control."],
+      [0.5, "Document the condition of the mouth and the care given; repeat at least every 2–4 hours", "Unconscious patients mouth-breathe and their mouths dry quickly."],
+    ]],
+  ]),
+  station(PHARM, { slug: "gen-intradermal-injection", title: "Administering an intradermal injection (e.g. Mantoux test)", category: "Medication",
+    source: "NMCN General Nursing examination May 2021, procedure station 5 (style)",
+    scenario: "Mrs D needs a tuberculin (Mantoux) skin test. Give the intradermal injection." }, [
+    ["Preparation", [
+      [0.5, "Verify the order and check the drug, dose and expiry date", "The rights of medication."],
+      [0.5, "Draw up the dose (usually 0.1 ml) aseptically in a 1 ml (tuberculin) syringe with a 25–27 G needle", "Small, precise volume."],
+      [0.5, "Explain the procedure, perform hand hygiene and put on gloves", "Consent and infection control."],
+      [0.5, "Select the site: inner (ventral) forearm, about a hand's width below the elbow, free of hair and lesions", "Easy to read and to see reactions."],
+      [0.5, "Clean the site with an alcohol swab and allow it to dry", "Wet alcohol can interfere with the reaction."],
+    ]],
+    ["Procedure", [
+      [0.5, "Stretch the skin taut and insert the needle bevel up at an angle of 5–15° until the bevel is just under the epidermis", "The drug must stay in the dermis."],
+      [1, "Inject slowly until a small pale bleb (wheal) forms", "A wheal confirms intradermal placement."],
+      [0.5, "Withdraw the needle; do not massage the site", "Massaging disperses the drug and spoils the result."],
+      [0.5, "Circle the site with a pen and tell the patient not to scratch or wash it hard", "Makes reading possible."],
+    ]],
+    ["Completion", [
+      [0.5, "Observe for adverse reactions; dispose of sharps immediately without recapping", "Safety."],
+      [0.5, "Document drug, site and time; for the Mantoux test, read the induration (not redness) after 48–72 hours", "The result is read in mm of induration."],
+    ]],
+  ]),
+  station(INF, { slug: "gen-sterile-gloves-ppe", title: "Donning and removing sterile gloves and PPE", category: "Infection control",
+    source: "NMCN General Nursing examination May 2021, stations 7 & 8 (style)",
+    scenario: "Put on and remove a pair of sterile gloves correctly, then explain the order for putting on and removing full PPE." }, [
+    ["Sterile gloves – putting on", [
+      [0.5, "Remove jewellery and wrist watch; wash hands for at least 20 seconds and dry", "Reduces contamination."],
+      [0.5, "Open the outer pack and place the inner wrapper on a clean, dry surface at waist level; open it touching only the outer edges", "Keeps the gloves sterile."],
+      [1, "Pick up the first glove by its folded cuff (inside surface) and pull it on, touching only the inside", "The bare hand must touch only the inside of the glove."],
+      [1, "Slide the gloved fingers under the cuff of the second glove (outside surface) and pull it on; adjust fingers, touching sterile to sterile only", "Gloved hand touches only the sterile outside."],
+    ]],
+    ["Sterile gloves – removing", [
+      [1, "Grasp the outside of one glove at the wrist and peel it off inside out; hold it in the gloved hand", "Contaminated surfaces stay inside."],
+      [1, "Slide an ungloved finger under the cuff of the remaining glove and peel it off over the first glove", "Bare skin touches only the clean inside."],
+      [0.5, "Discard and perform hand hygiene", "Gloves are not a substitute for hand hygiene."],
+    ]],
+    ["Full PPE", [
+      [1, "Putting on: gown → mask/respirator → goggles or face shield → gloves", "Gloves go on last so they cover the gown cuffs."],
+      [1, "Removing: gloves → goggles/face shield → gown → mask/respirator (outside the room), then hand hygiene", "The most contaminated items come off first; the respirator is removed last, outside the room."],
+    ]],
+  ]),
+  station(FOUND, { slug: "gen-bedpan", title: "Assisting a patient with a bedpan", category: "Elimination",
+    source: "NMCN General Nursing examination May 2021, procedure station 9 (style)",
+    scenario: "Mrs E is on bed rest and wants to pass stool. Help her to use the bedpan." }, [
+    ["Preparation", [
+      [0.25, "Greet the patient and explain what you will do", "Reduces embarrassment."],
+      [0.25, "Wash hands and put on gloves; screen the bed and close windows", "Infection control and privacy."],
+      [0.5, "Warm a metal bedpan with warm water and dry it; place toilet paper in the pan", "A cold pan is uncomfortable; paper makes cleaning easier."],
+      [0.5, "Place a mackintosh and draw sheet under the buttocks", "Protects the bed."],
+    ]],
+    ["Placing the bedpan", [
+      [0.5, "Lower the bed, ask the patient to lie on her back with knees bent and feet flat", "Safe position for lifting the hips."],
+      [1, "Ask her to raise her hips (support the lower back with one hand) and slide the bedpan under with the wide end towards the back; if she cannot lift, roll her to the side, place the pan against the buttocks and roll her back", "Correct placement prevents spillage and skin injury."],
+      [0.5, "Raise the head of the bed about 30–45° (if not contraindicated)", "A natural sitting position helps defecation."],
+      [0.5, "Cover her, place toilet paper and the call bell within reach and give privacy, checking back in a few minutes", "Dignity and safety."],
+    ]],
+    ["Removing the bedpan", [
+      [0.5, "With clean gloves, lower the head of the bed, hold the pan steady and remove it as she raises her hips or rolls", "Prevents spillage."],
+      [0.5, "Clean the perineal area from front to back (help her if needed) and let her wash her hands", "Hygiene and prevention of UTI."],
+      [0.5, "Observe the contents (colour, amount, consistency, blood, odour) before emptying; collect a specimen if ordered", "Important assessment data."],
+      [0.5, "Empty and clean the pan, remove gloves, wash hands, leave her comfortable and document", "Infection control and records."],
+    ]],
+  ]),
+  station(MED, { slug: "gen-oxygen", title: "Oxygen administration by nasal cannula", category: "Respiratory",
+    source: "Class OSCE guide (procedure station 1)",
+    scenario: "Mrs F has an asthmatic attack. Administer oxygen by nasal cannula as prescribed." }, [
+    ["Preparation", [
+      [0.5, "Verify the prescription: method, flow rate (e.g. 2–4 L/min) or target saturation", "Oxygen is a drug."],
+      [0.5, "Place a 'No smoking – oxygen in use' sign; remove sources of sparks or flames", "Oxygen strongly supports combustion."],
+      [0.5, "Wash hands, explain the procedure and obtain consent", "Cooperation and infection control."],
+      [0.5, "Sit the patient up in semi- or high-Fowler's position", "Improves lung expansion."],
+    ]],
+    ["Procedure", [
+      [0.5, "Attach the cannula to the humidifier/flowmeter and set the prescribed flow; check that oxygen flows", "Correct dose."],
+      [0.5, "Insert the prongs into the nostrils, curve pointing down; loop tubing over the ears and adjust under the chin", "Comfort and secure fit."],
+      [0.5, "Check SpO₂, respiratory rate, colour and pulse before and after starting", "Evaluates the response."],
+    ]],
+    ["Ongoing care", [
+      [0.5, "Inspect nostrils, cheeks and ears for pressure areas and dryness at least every 4 hours; give mouth care", "Prevents skin breakdown and dry mucosa."],
+      [0.5, "Monitor for signs of hypoxia and oxygen toxicity; in COPD aim for SpO₂ 88–92%", "Too much oxygen can depress breathing in CO₂ retainers."],
+      [0.5, "Wash hands and document flow rate, method, observations and response", "Records."],
+    ]],
+  ]),
+  station(FOUND, { slug: "gen-tepid-sponging", title: "Tepid sponging of a febrile patient", category: "Basic care",
+    source: "Class OSCE practicals",
+    scenario: "Master G has a temperature of 39.8 °C. Give tepid sponging." }, [
+    ["Preparation", [
+      [0.5, "Explain the procedure, gain consent, screen the bed and close windows", "Privacy and prevents chills."],
+      [0.5, "Wash hands; take and record the baseline temperature", "Allows evaluation."],
+      [0.5, "Prepare tepid water (about 27–32 °C; test with a bath thermometer or the elbow)", "Cold water causes shivering, which raises temperature."],
+      [0.5, "Undress the patient, keep the genital area covered and place a bath towel underneath", "Dignity and protects bedding."],
+    ]],
+    ["Procedure", [
+      [0.5, "Sponge the face, leaving drops of water to evaporate; place a cool wet flannel on the forehead", "Evaporation removes heat."],
+      [1, "Sponge the arms, chest, abdomen and legs with long gentle strokes, leaving the skin damp; place cool compresses in the axillae and groins", "Large superficial vessels lie in the axillae and groins."],
+      [0.5, "Turn the patient and sponge the back and buttocks", "Covers a large surface area."],
+      [0.5, "Change the water when it warms; stop if the patient shivers or looks pale/cyanosed", "Shivering generates heat."],
+    ]],
+    ["Completion", [
+      [0.5, "Dry lightly, dress in light clothing and cover with a sheet only", "Avoids overheating again."],
+      [0.5, "Give oral fluids and any prescribed antipyretic", "Fever increases fluid loss."],
+      [0.5, "Recheck temperature after 30 minutes, record and report; repeat if needed", "Evaluates the effect."],
+    ]],
+  ]),
+  station(MED, { slug: "gen-urine-testing", title: "Ward urine testing (urinalysis with reagent strip)", category: "Elimination",
+    source: "Class OSCE practicals",
+    scenario: "Test this urine specimen and report your findings." }, [
+    ["Preparation", [
+      [0.5, "Check requirements: fresh urine in a clean container, reagent strips within expiry, gloves, colour chart, urinometer, litmus paper", "Accurate results need fresh urine and valid strips."],
+      [0.5, "Wash hands and put on gloves", "Infection control."],
+    ]],
+    ["Physical examination", [
+      [1, "Observe the colour, clarity, deposits and odour", "E.g. cloudy urine suggests infection; tea-coloured urine suggests bilirubin."],
+      [0.5, "Measure the volume", "Shows output."],
+      [1, "Measure specific gravity with a urinometer (normal 1.010–1.030)", "Shows concentration."],
+      [0.5, "Test the reaction with litmus: blue → red = acid; red → blue = alkaline", "Normal urine is slightly acidic."],
+    ]],
+    ["Reagent strip test", [
+      [0.5, "Remove one strip and close the bottle immediately", "Moisture spoils the strips."],
+      [1, "Dip the strip briefly in the urine, tap off the excess and hold it horizontally", "Prevents mixing of reagents."],
+      [1, "Read each pad against the colour chart at the stated time (protein, glucose, ketones, blood, pH, SG, leucocytes, nitrites)", "Reading too early or late gives false results."],
+    ]],
+    ["Completion", [
+      [0.5, "Discard the strip and urine properly, clean equipment, wash hands", "Infection control."],
+      [1, "Document and report abnormal findings (e.g. protein in a pregnant woman, glucose, ketones)", "Abnormal results need action."],
+    ]],
+  ]),
+  station(MED, { slug: "gen-ear-irrigation", title: "Ear irrigation (syringing)", category: "ENT",
+    source: "NMCN 2019 / class OSCE practicals",
+    scenario: "Mr H has impacted wax in the left ear that has been softened with oil drops for 3 days. Irrigate the ear." }, [
+    ["Preparation", [
+      [0.5, "Confirm the order; ask about ear surgery, perforation or discharge (contraindications)", "Irrigation through a perforation can cause infection."],
+      [0.5, "Explain, gain consent, screen, wash hands and put on gloves", "Cooperation and infection control."],
+      [0.5, "Seat the patient with the head tilted towards the affected side; cover the shoulder with a towel and ask him to hold the receiver under the ear", "Fluid drains into the receiver."],
+      [0.5, "Warm the solution to body temperature (about 37 °C)", "Cold or hot fluid causes dizziness and nausea."],
+    ]],
+    ["Procedure", [
+      [0.5, "Inspect the ear with an otoscope", "Confirms wax and an intact drum."],
+      [1, "Straighten the canal by pulling the pinna upwards and backwards (downwards and backwards in young children)", "Allows fluid to reach the wax."],
+      [1, "Direct a gentle steady stream along the roof of the canal; let fluid flow out freely; stop if pain or dizziness occurs", "Fluid gets behind the wax without hitting the drum."],
+      [0.5, "Re-inspect and repeat as needed; dry the outer ear", "Confirms clearance."],
+    ]],
+    ["Completion", [
+      [0.5, "Ask the patient to lie on the treated side for a few minutes to drain", "Removes remaining fluid."],
+      [0.5, "Observe the returned fluid, clean equipment, wash hands", "Assessment and infection control."],
+      [0.5, "Document the result and the patient's response", "Records."],
+    ]],
+  ]),
+  station(MED, { slug: "gen-tracheostomy-care", title: "Tracheostomy care and suctioning", category: "Respiratory",
+    source: "Class OSCE guide (procedure station 5)",
+    scenario: "Mr I has a tracheostomy with an inner cannula. Suction the tube and give tracheostomy care." }, [
+    ["Preparation", [
+      [0.25, "Introduce yourself, confirm identity, explain and provide privacy", "The patient cannot speak; give a way to communicate."],
+      [0.25, "Wash hands; place in semi-Fowler's position", "Lung expansion."],
+      [0.5, "Set up a sterile field: saline, cleaning solution, brush, suction catheters, dressing and ties; check the suction works (adults 80–150 mmHg)", "Preparation for asepsis."],
+    ]],
+    ["Suctioning", [
+      [0.5, "Pre-oxygenate if needed; put on sterile glove(s)", "Prevents hypoxia."],
+      [1, "Insert the catheter without suction until resistance or cough, withdraw slightly, then apply intermittent suction while rotating and withdrawing; no more than 10–15 seconds", "Limits hypoxia and mucosal damage."],
+      [0.5, "Allow rest and reoxygenation between passes; note amount, colour and consistency of secretions", "Assessment."],
+    ]],
+    ["Inner cannula and stoma care", [
+      [0.5, "Unlock and remove the inner cannula along its curve; soak, clean with a brush and sterile saline, inspect against the light, rinse and reinsert and lock (or replace a disposable one)", "Keeps the airway clear."],
+      [0.5, "Clean around the stoma with saline-moistened gauze, one wipe per gauze, from the stoma outwards", "Prevents infection."],
+      [0.5, "Apply a pre-cut (keyhole) tracheostomy dressing under the flange; never cut ordinary gauze", "Loose fibres can be inhaled."],
+      [0.5, "Change ties with an assistant holding the tube; one finger should fit under the ties", "Prevents accidental decannulation."],
+    ]],
+    ["Completion", [
+      [0.25, "Make the patient comfortable with the call bell and a communication board within reach; keep a spare tube and tracheal dilator at the bedside", "Emergency readiness."],
+      [0.25, "Dispose of waste, wash hands and document", "Records."],
+    ]],
+  ]),
+  station(MED, { slug: "gen-enema", title: "Administering a cleansing enema", category: "Elimination",
+    source: "Class OSCE guide (procedure station 11) / NMCN 2019",
+    scenario: "Mrs J is to have a soap and water enema before a procedure. Administer it." }, [
+    ["Preparation", [
+      [0.5, "Check the order; explain the procedure and gain consent; screen", "Dignity."],
+      [0.5, "Prepare the solution at about 40 °C (test on the wrist); usual adult volume 500–1000 ml", "Too hot burns the mucosa; too cold causes cramps."],
+      [0.5, "Wash hands, put on gloves, place a mackintosh under the buttocks, bedpan or commode at hand", "Protects bedding."],
+      [0.5, "Position in left lateral (Sims') with the right knee flexed", "Follows the anatomy of the rectum and sigmoid colon."],
+    ]],
+    ["Procedure", [
+      [0.5, "Expel air from the tubing; lubricate the tip", "Air causes distension and cramps."],
+      [1, "Ask her to breathe out slowly and insert the tube gently about 7.5–10 cm towards the umbilicus", "Relaxes the anal sphincter."],
+      [1, "Hold the can 30–45 cm above the anus and run fluid slowly; lower it or pause if cramping", "Slow flow reduces discomfort."],
+      [0.5, "Withdraw the tube and ask her to retain the fluid for 5–10 minutes if possible", "Better results."],
+    ]],
+    ["Completion", [
+      [0.5, "Help her to the bedpan, commode or toilet; keep the call bell at hand", "Safety."],
+      [0.5, "Observe the result (colour, amount, consistency); clean and make comfortable", "Assessment."],
+      [0.5, "Wash hands and document the result", "Records."],
+    ]],
+  ]),
+  station(MED, { slug: "gen-colostomy-care", title: "Care of a colostomy (changing the bag)", category: "Elimination",
+    source: "NMCN 2019 OSCE checklist (style)",
+    scenario: "Mr K has a sigmoid colostomy. Change his colostomy bag and teach him stoma care." }, [
+    OPEN,
+    ["Procedure", [
+      [0.5, "Put on gloves; place a protective pad; remove the old bag gently from top to bottom, supporting the skin", "Prevents skin stripping."],
+      [0.5, "Empty/discard the bag; note the amount and nature of the effluent", "Assessment."],
+      [1, "Clean the stoma and skin with warm water and dry gently (no soap with oils, no alcohol)", "Stoma tissue is delicate; residue stops the bag sticking."],
+      [1, "Inspect the stoma: normally moist and pink-red; report pale, dusky/black, retracted, prolapsed stoma or sore skin", "Early detection of ischaemia and complications."],
+      [1, "Measure the stoma and cut the flange about 2–3 mm larger than the stoma; apply and press for 30 seconds", "Too large exposes skin to faeces; too small injures the stoma."],
+    ]],
+    ["Teaching", [
+      [1, "Teach diet (regular meals, fluids, avoid excess gas-forming food), when to empty (one-third to half full), and signs to report", "Promotes independence and body image."],
+    ]],
+    CLOSE,
+  ]),
+  station(FOUND, { slug: "gen-recovery-position", title: "Putting an unconscious patient in the recovery position", category: "Emergency",
+    source: "NMCN 2019 OSCE checklist (style)",
+    scenario: "Mr L is unconscious but breathing normally. Place him in the recovery position." }, [
+    ["Assessment", [
+      [0.5, "Check the scene is safe, check responsiveness, call for help", "Safety first."],
+      [1, "Open the airway (head tilt–chin lift) and check breathing for up to 10 seconds", "If not breathing normally, start CPR instead."],
+    ]],
+    ["Procedure", [
+      [1, "Kneel beside him, remove glasses and bulky items; place the near arm at right angles with the palm up", "Prepares for a safe roll."],
+      [1, "Bring the far arm across the chest and hold the back of the hand against the near cheek", "Supports the head during the roll."],
+      [1, "With the other hand, lift the far knee so the foot is flat on the ground, then pull on the knee to roll him towards you", "Uses the leg as a lever."],
+      [1, "Adjust the upper leg so hip and knee are at right angles; tilt the head back to keep the airway open", "A stable position with an open airway; fluid drains from the mouth."],
+    ]],
+    ["After", [
+      [1, "Monitor breathing continuously; turn to the other side after 30 minutes; document and hand over", "Prevents pressure on the lower arm and detects deterioration."],
+    ]],
+  ]),
+  station(MED, { slug: "gen-eye-irrigation", title: "Eye irrigation (chemical splash)", category: "Emergency",
+    source: "NMCN 2019 OSCE checklist (style)",
+    scenario: "Mrs M had a chemical splashed into her right eye. Irrigate the eye." }, [
+    ["Preparation", [
+      [0.5, "Act immediately; explain, gain consent, wash hands, put on gloves", "Chemical burns need urgent irrigation."],
+      [0.5, "Instil a local anaesthetic eye drop if prescribed and available (do not delay irrigation)", "Allows the eye to be held open."],
+      [0.5, "Position with the head tilted towards the affected side; towel and receiver at the cheek", "Fluid runs away from the other eye."],
+    ]],
+    ["Procedure", [
+      [1, "Hold the lids open and irrigate with normal saline (or clean water) from the inner canthus to the outer canthus", "Prevents contaminating the other eye or tear duct."],
+      [1, "Keep the nozzle 2–3 cm from the eye; ask her to look in all directions; evert the lids to wash the fornices", "Removes trapped particles."],
+      [1, "Continue for at least 15–30 minutes (or until pH is neutral if tested)", "Alkali burns need prolonged irrigation."],
+    ]],
+    ["Completion", [
+      [0.5, "Dry the face, cover the eye with a pad if ordered and refer to the eye doctor", "Further assessment."],
+      [0.5, "Document the chemical, duration, fluid used and response", "Records."],
+    ]],
+  ]),
+  station(MED, { slug: "gen-sputum-specimen", title: "Collecting a sputum specimen", category: "Respiratory",
+    source: "NMCN 2019 OSCE checklist (style)",
+    scenario: "Mr N has had a cough for 3 weeks. Collect a sputum specimen for AFB." }, [
+    ["Preparation", [
+      [0.5, "Check the request, label the sterile container (name, number, date, test)", "Prevents mix-ups."],
+      [0.5, "Explain that sputum comes from deep in the chest, not saliva; collect early morning before eating if possible", "Early morning samples are richest."],
+      [0.5, "Collect in a well-ventilated area or outdoors, away from others; wear a respirator mask", "TB is airborne."],
+    ]],
+    ["Procedure", [
+      [0.5, "Ask him to rinse the mouth with water (no antiseptic)", "Reduces food and mouth bacteria; antiseptic kills organisms."],
+      [1, "Ask him to take 2–3 deep breaths, then cough deeply and spit into the container without touching the inside", "Produces a true sputum sample."],
+      [0.5, "Collect at least 2–5 ml; close the lid tightly", "Enough for testing; prevents spills."],
+    ]],
+    ["Completion", [
+      [0.5, "Send to the laboratory promptly with the request form", "Delay alters results."],
+      [0.5, "Wash hands, document colour, amount and consistency", "Records."],
+    ]],
+  ]),
 ];
 
 const ANC = "Midwifery · Antenatal Care", FP = "Midwifery · Family Planning & Reproductive Health", LAB = "Midwifery · Labour & Delivery", NB = "Midwifery · Care of the Newborn", EMG = "Midwifery · Obstetric Emergencies", PUER = "Midwifery · Puerperium & Breastfeeding";
