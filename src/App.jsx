@@ -450,7 +450,7 @@ function HomeScreen({ go, startQuiz }) {
           </div>
           {!hideScore && <ProgressRing pct={avgPct} size={78} stroke={8} label="Avg" light />}
         </div>
-        <div style={{ margin: "14px 0 0" }}><HeroArt id={PROGRAMME.id} brand={PROGRAMME.brand} label={PROGRAMME.unit} /></div>
+        <div style={{ margin: "14px 0 0" }}><HeroArt id={PROGRAMME.id} brand={PROGRAMME.brand} label={PROGRAMME.unit} photos={PROGRAMME.photos} /></div>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", margin: "14px 0 16px" }}>
           {[[ClipboardList, `${totalAttempts} exam${totalAttempts === 1 ? "" : "s"} taken`], [Flame, `${streak || 0}-day streak`], [Bookmark, `${bookmarks.length} saved`]].map(([I, txt], i) => (
             <div key={i} style={{ display: "flex", alignItems: "center", gap: 6, background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.14)", padding: "6px 10px", borderRadius: 999, fontSize: 12.5, fontWeight: 700 }}>
