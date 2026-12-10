@@ -151,7 +151,7 @@ export const PERIOP_VIVA_ITEMS = [
     "Delivery forceps: two separate blades that lock (e.g. Wrigley's, Simpson's, Kielland's). Cord clamps: plastic clamps for the umbilical cord.",
     ["Assisting delivery of the head (vaginally or at caesarean)", "Clamping and cutting the cord"], ["Check equipment before caesarean; have resuscitaire ready"],
     ["Count instruments as for any surgery"],
-    [["Name a forceps used for rotation.", "Kielland's forceps."]]),
+    [["Name a forceps used for rotation.", "Kielland's forceps."], ["Some posters call obstetric forceps \"Spencer Wells\". Is that right?", "No. Spencer Wells forceps are artery (haemostatic) forceps. Obstetric forceps are named Wrigley's, Simpson's, Neville-Barnes or Kielland's."]]),
   inst(GYN, "🔩", "Green-Armytage forceps", "“These are Green-Armytage forceps, used to grasp the edges of the uterine incision at caesarean section.”",
     "Ratcheted forceps with broad, flat, fenestrated jaws.", ["Holding uterine wound edges and controlling bleeding at caesarean"], ["Pass ratchet closed"], ["Count"],
     [["Where are they used?", "On the cut edges of the lower uterine segment during caesarean section."]]),
@@ -211,7 +211,51 @@ export const PERIOP_VIVA_ITEMS = [
     "Chest tube connected to a bottle with the tube end under water (one-way valve).", ["Pneumothorax, haemothorax, after thoracic surgery"],
     ["Bottle kept below chest level; tube end 2–3 cm under water"], ["Watch swinging (tidaling) and bubbling; never clamp routinely; do not lift the bottle above the chest"],
     [["What does swinging of the fluid show?", "The tube is patent and in the pleural space."]]),
+  inst(CLAMP, "🗜️", "Péan artery forceps", "“These are Péan artery forceps, straight haemostatic forceps used to clamp blood vessels and control bleeding.”",
+    "Straight ratcheted forceps with fully serrated jaws, a box lock, shanks and finger rings.",
+    ["Clamping medium to large blood vessels before ligation or diathermy", "Holding tissue during surgery"],
+    ["Pass with the ratchet closed and the tips pointing the way the surgeon will use them", "Close only to the ratchet needed to hold the vessel"],
+    ["Count every clamp", "Check the ratchet holds and the jaws meet; autoclavable and reusable"],
+    [["How do Péan forceps differ from Kocher's?", "Péan have no teeth; Kocher's have 1×2 teeth at the tip for tough tissue."], ["What is the box lock?", "The joint where the two arms cross; it keeps the jaws aligned and moving smoothly."]]),
+  inst(CLAMP, "🦟", "Mosquito artery forceps", "“These are mosquito forceps, small, delicate artery forceps used to clamp small blood vessels.”",
+    "Small ratcheted forceps with fine tips and serrated jaws, box lock, shank and finger rings; straight or curved (Halsted mosquito).",
+    ["Clamping small bleeding vessels", "Holding fine tissue and stay sutures", "Paediatric, plastic and fine surgery"],
+    ["Pass curved tips up; use on small vessels only"],
+    ["Not strong enough for large vessels or thick tissue — the jaws spring", "Count; check tips align"],
+    [["Why not use mosquito forceps on a large vessel?", "They are too small and light; the jaws can slip and the vessel bleed."]]),
+  inst(HOLD, "🥢", "Dressing (thumb) forceps", "“These are dressing forceps (thumb forceps), plain non-toothed forceps used to hold dressings, swabs and tissue.”",
+    "Spring forceps with serrated (non-toothed) tips, grooved jaws, a ridged thumb rest and serrated handle; no lock.",
+    ["Holding dressings, cotton wool, gauze and swabs during wound care", "Holding tissue in minor procedures", "Basic dressing packs on the ward"],
+    ["Hold like a pen between thumb and fingers", "In aseptic dressing use one forceps for clean and one for dirty"],
+    ["Non-traumatic, but not for fine surgical tissue work", "Sterilise after use"],
+    [["How do dressing forceps differ from toothed dissecting forceps?", "Dressing forceps have serrated tips without teeth; toothed forceps have interlocking teeth for skin and tough tissue."]]),
+  inst(ORTH, "🦴", "Hohmann retractor", "“This is a Hohmann retractor, a bone (hip) retractor used in orthopaedic surgery.”",
+    "A flat blade with a narrow, pointed or blunt tip that hooks around bone, on a handle often with holes for weights or ties.",
+    ["Retracting soft tissue around bone, especially in hip and knee replacement and fracture fixation", "Levering bone to give exposure"],
+    ["The tip is placed around the bone (e.g. femoral neck) and the handle levered back"],
+    ["Too much force can fracture bone or injure nerves and vessels", "Count; heavy instrument"],
+    [["Name an operation that uses Hohmann retractors.", "Total hip replacement (also knee replacement and ORIF)."]]),
 ];
+
+// Photos sent by students (labels follow each poster's numbered parts).
+const PHOTOS = {
+  "Babcock forceps": [["babcock", ["Atraumatic tips (broad, fenestrated)", "Shanks (arms)", "Lock (ratchet)", "Pivot joint", "Finger rings"]]],
+  "Péan artery forceps": [["pean", ["Serrated jaws", "Box lock (joint)", "Shanks (arms)", "Ratchet lock", "Finger rings"]]],
+  "Mayo scissors": [["mayo-1", ["Blades", "Shank", "Pivot joint", "Finger rings"]], ["mayo-2", ["Tips", "Blades", "Pivot screw", "Shank", "Finger rings"]]],
+  "Needle holder (Mayo-Hegar)": [["needle-holder", ["Jaws", "Box lock (joint)", "Shank", "Ratchet lock", "Finger rings"]]],
+  "Mosquito artery forceps": [["mosquito", ["Tips", "Serrated jaws", "Box lock (joint)", "Shank", "Ratchet lock", "Finger rings"]]],
+  "Dressing (thumb) forceps": [["dressing-forceps", ["Serrated tips", "Grooved jaws", "Thumb rest", "Serrated handle", "Tail end"]]],
+  "Metzenbaum scissors": [["metzenbaum-1", ["Blunt tips", "Curved blades", "Pivot screw", "Shanks (arms)", "Finger rings"]], ["metzenbaum-2", ["Tips", "Blades", "Pivot screw", "Shank", "Finger rings"]]],
+  "Kocher's forceps": [["kocher", ["Serrated jaws (with 1×2 teeth at the tip)", "Box lock (joint)", "Shank", "Ratchet lock", "Finger ring", "Finger ring"]]],
+  "Allis tissue forceps": [["allis", ["Toothed jaws", "Shanks (arms)", "Lock (ratchet)", "Pivot joint", "Finger rings"]]],
+  "Dissecting (tissue) forceps — toothed and non-toothed": [["adson", ["Adson's forceps: fine tips", "Serrations", "Thumb grip", "Arms (body)", "Tail / handle"]]],
+  "Artery forceps (Spencer Wells / Kelly / mosquito)": [["artery-forceps", ["Tips", "Serrated jaws", "Box lock (joint)", "Shank", "Ratchet lock", "Finger rings"]]],
+  "Obstetric forceps and cord clamps": [["obstetric-forceps", ["Blades (curved to cradle the fetal head)", "Fenestrations", "Lock (pivot)", "Handles", "Shanks", "Traction knob"]]],
+  "Hohmann retractor": [["hohmann", ["Hohmann retractors: blade tip hooks around the bone", "Handle (holes for attaching weights or ties)"]]],
+};
+for (const it of PERIOP_VIVA_ITEMS) {
+  for (const [file, labels] of PHOTOS[it.name] || []) it.photos.push({ src: `/viva-periop/${file}.jpg`, labels });
+}
 
 export const PERIOP_VIVA_ORAL = [
   { title: "Theatre design, team and asepsis", qa: [
