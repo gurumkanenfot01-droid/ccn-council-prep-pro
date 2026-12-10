@@ -3,16 +3,17 @@ import { Layers as LayersIcon, ChevronLeft, Pill } from "lucide-react";
 import { Card, SectionHeader, useApp } from "../ui/kit.jsx";
 import { TOPIC_GROUPS as ICU_GROUPS } from "../data/icuTopics.js";
 import { PERIOP_TOPIC_GROUPS } from "../data/programmes/periopTopics.js";
+import { GEN_MID_TOPICS, MID_TOPICS } from "../data/programmes/genMidPractical.js";
 import { PROGRAMME } from "../programmes.js";
 
-const IS_PERIOP = PROGRAMME.id === "periop";
-const TOPIC_GROUPS = IS_PERIOP ? PERIOP_TOPIC_GROUPS : ICU_GROUPS;
+const OWN_TOPICS = { periop: [PERIOP_TOPIC_GROUPS, "Theatre Topics Reference"], gen: [GEN_MID_TOPICS, "Nursing & Midwifery Topics"], mid: [MID_TOPICS, "Midwifery Topics Reference"] }[PROGRAMME.id];
+const TOPIC_GROUPS = OWN_TOPICS ? OWN_TOPICS[0] : ICU_GROUPS;
 
 function GroupList({ onSelect }) {
   const { t } = useApp();
   return (
     <div className="fade-in">
-      <SectionHeader icon={LayersIcon} title={IS_PERIOP ? "Theatre Topics Reference" : "ICU Topics Reference"} />
+      <SectionHeader icon={LayersIcon} title={OWN_TOPICS ? OWN_TOPICS[1] : "ICU Topics Reference"} />
       <Card style={{ padding: "14px 18px", marginBottom: 20, background: t.navySoft, border: `1px solid ${t.navy}22` }}>
         <div style={{ fontSize: 13, color: t.textMuted, lineHeight: 1.5 }}>
           Quick reference for reading, not testing — key facts and drug summaries organized by topic. Use the

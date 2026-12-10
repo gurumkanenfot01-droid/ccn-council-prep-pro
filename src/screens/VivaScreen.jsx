@@ -5,15 +5,22 @@ import { OSCE_INSTRUMENTS } from "../data/osceInstruments.js";
 import { OsceDiagram } from "../data/osceDiagrams.jsx";
 import { PROGRAMME } from "../programmes.js";
 
-// The Perioperative app shows surgical instruments instead of the ICU booklet.
-const IS_PERIOP = PROGRAMME.id === "periop";
+// Programmes with their own equipment booklet show it instead of the ICU one.
+const OWN_LOADERS = {
+  periop: () => import("../data/programmes/periopViva.js").then(m => ({ VIVA_ITEMS: m.PERIOP_VIVA_ITEMS, VIVA_ORAL: m.PERIOP_VIVA_ORAL })),
+  gen: () => import("../data/programmes/genMidPractical.js").then(m => ({ VIVA_ITEMS: m.GEN_MID_VIVA, VIVA_ORAL: m.GEN_MID_ORAL })),
+  mid: () => import("../data/programmes/genMidPractical.js").then(m => ({ VIVA_ITEMS: m.MID_VIVA, VIVA_ORAL: m.MID_ORAL })),
+};
+const OWN = OWN_LOADERS[PROGRAMME.id];
+const IS_OWN = !!OWN;
+const OWN_TAB = PROGRAMME.id === "periop" ? "Surgical instruments" : "Equipment";
 
 // The photo booklet (57 instruments, photos, diagrams, 10-point answers) is
 // large, so it loads only when this screen opens.
 let bookletCache = null;
 function loadBooklet() {
-  if (!bookletCache) bookletCache = (IS_PERIOP
-    ? import("../data/programmes/periopViva.js").then(m => ({ VIVA_ITEMS: m.PERIOP_VIVA_ITEMS, VIVA_ORAL: m.PERIOP_VIVA_ORAL }))
+  if (!bookletCache) bookletCache = (IS_OWN
+    ? OWN()
     : import("../data/vivaBooklet.js")
   ).catch(e => { bookletCache = null; throw e; });
   return bookletCache;
@@ -27,8 +34,8 @@ const TEN_ORDER = [
 
 function Tabs({ tab, setTab, counts }) {
   const { t } = useApp();
-  const tabs = [["photos", Camera, `${IS_PERIOP ? "Surgical instruments" : "Photo booklet"}${counts.photos ? ` (${counts.photos})` : ""}`], ["oral", MessageCircleQuestion, `Oral questions${counts.oral ? ` (${counts.oral})` : ""}`]];
-  if (!IS_PERIOP) tabs.push(["cards", BookOpen, `Diagram cards (${OSCE_INSTRUMENTS.length})`]);
+  const tabs = [["photos", Camera, `${IS_OWN ? OWN_TAB : "Photo booklet"}${counts.photos ? ` (${counts.photos})` : ""}`], ["oral", MessageCircleQuestion, `Oral questions${counts.oral ? ` (${counts.oral})` : ""}`]];
+  if (!IS_OWN) tabs.push(["cards", BookOpen, `Diagram cards (${OSCE_INSTRUMENTS.length})`]);
   return (
     <div style={{ display: "flex", gap: 8, overflowX: "auto", marginBottom: 16, paddingBottom: 2 }}>
       {tabs.map(([id, Icon, label]) => (

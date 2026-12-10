@@ -10,6 +10,9 @@
 
 const CCN_FEATURES = { learning: true, osce: true, viva: true, examRoom: true, studyNotes: true };
 const NEW_FEATURES = { learning: false, osce: false, viva: false, examRoom: false, studyNotes: false };
+const OWN_FEATURES = { learning: true, osce: true, viva: true, examRoom: false, studyNotes: true };
+// General Nursing & Midwifery: one app with its own Midwifery section.
+const GEN_FEATURES = { ...OWN_FEATURES, midwifery: true };
 
 export const PROGRAMMES = {
   ccn: { name: "Critical Care Nursing", short: "CCN", icon: "🫀", features: CCN_FEATURES },
@@ -20,8 +23,9 @@ export const PROGRAMMES = {
   periop: { name: "Perioperative Nursing", short: "Perioperative", icon: "🏥", features: CCN_FEATURES },
   neph: { name: "Nephrology Nursing", short: "Nephrology", icon: "🩺", features: { ...NEW_FEATURES, examRoom: true } },
   onc: { name: "Oncology Nursing", short: "Oncology", icon: "🎗️", features: NEW_FEATURES },
-  gen: { name: "General Nursing", short: "General Nursing", icon: "👩‍⚕️", features: NEW_FEATURES },
-  mid: { name: "Midwifery", short: "Midwifery", icon: "🤰", features: NEW_FEATURES },
+  // General (Basic) Nursing and Midwifery in one app (Basic Nursing curriculum, GNS codes) with a Midwifery section.
+  gen: { name: "General Nursing & Midwifery", short: "Nursing & Midwifery", icon: "👩‍⚕️", features: GEN_FEATURES },
+  mid: { name: "Midwifery", short: "Midwifery", icon: "🤰", features: OWN_FEATURES },
   ae: { name: "Accident & Emergency Nursing", short: "A&E", icon: "🚑", features: NEW_FEATURES },
   phn: { name: "Public Health Nursing", short: "Public Health", icon: "🏘️", features: NEW_FEATURES },
   paed: { name: "Paediatric Nursing", short: "Paediatric", icon: "🧸", features: NEW_FEATURES },
@@ -44,5 +48,5 @@ export const PROGRAMME = {
 };
 
 // Screens that need programme content stay hidden until that programme has it.
-const VIEW_FEATURE = { learning: "learning", notes: "studyNotes", osce: "osce", viva: "viva", topics: "osce", examroom: "examRoom" };
+const VIEW_FEATURE = { midwifery: "midwifery", learning: "learning", notes: "studyNotes", osce: "osce", viva: "viva", topics: "osce", examroom: "examRoom" };
 export const viewEnabled = id => !VIEW_FEATURE[id] || PROGRAMME.features[VIEW_FEATURE[id]];
