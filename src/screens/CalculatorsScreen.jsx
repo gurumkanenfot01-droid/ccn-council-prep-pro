@@ -394,7 +394,7 @@ function ConvertCalc() {
   const gv = n(g), pv = n(p), tv = n(tmp), lb = n(kg);
   return (
     <>
-      <Hint>Quick conversions you meet on ICU charts.</Hint>
+      <Hint>Quick conversions you meet on clinical charts.</Hint>
       <Grid>
         <Num label="Blood glucose" value={g} onChange={setG} placeholder="e.g. 7" />
         <Pick label="Entered in" value={gu} onChange={setGu} options={[["mmol", "mmol/L"], ["mg", "mg/dL"]]} />
@@ -482,7 +482,7 @@ export default function CalculatorsScreen() {
     <div style={{ maxWidth: 900, margin: "0 auto" }}>
       <div style={{ marginBottom: 16 }}>
         <div className="f-serif" style={{ fontSize: 24, fontWeight: 800, color: t.text }}>Clinical Calculators</div>
-        <div style={{ fontSize: 14, color: t.textMuted, marginTop: 4, lineHeight: 1.5 }}>Fluids, burns, drips, drug doses and more: the sums you meet in the ICU and in the exam, worked out instantly.</div>
+        <div style={{ fontSize: 14, color: t.textMuted, marginTop: 4, lineHeight: 1.5 }}>Fluids, burns, drips, drug doses and more: the sums you meet on the ward, in theatre and in the exam, worked out instantly.</div>
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: 12 }}>
         {CALCS.map(c => {

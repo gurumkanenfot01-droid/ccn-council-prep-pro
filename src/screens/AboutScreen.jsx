@@ -6,9 +6,13 @@ import { CATEGORY_LIST, QUESTION_BANK } from "../App.jsx";
 import { LegalFooter } from "./AuthScreen.jsx";
 
 const APP_VERSION = "1.0.0";
-const BUSINESS_NAME = "CCN Prep Pro Learning Services";
+const BUSINESS_NAME = `${PROGRAMME.appName} Learning Services`;
 const DEVELOPER_NAME = "Nenfot Gurumka";
-const DEVELOPER_ROLE = "Founder · Critical Care Nurse · Health-tech builder";
+// Critical Care keeps the founder's ICU wording; the other apps use wording
+// that fits every specialty.
+const DEVELOPER_ROLE = PROGRAMME.isCcn ? "Founder · Critical Care Nurse · Health-tech builder" : "Founder · Registered Nurse · Health-tech builder";
+const BEDSIDE = PROGRAMME.isCcn ? "ICU bedside experience" : "real bedside clinical experience";
+const VIVA_TEXT = { ccn: "Labelled ICU instruments", anaes: "Anaesthetic machine, airway and monitoring equipment", periop: "Surgical instruments", gen: "Nursing and midwifery equipment", mid: "Midwifery equipment" }[PROGRAMME.id] || "Equipment and instruments";
 // Shown as badges under the founder's name.
 const CREDENTIALS = [
   { short: "BNSc", long: "Bachelor of Nursing Science" },
@@ -66,7 +70,7 @@ const FEATURES = [
   { icon: Grid3x3, title: "Categories", text: "Practise one subject at a time" },
   { icon: GraduationCap, title: "Learning", text: "Lectures explained in simple words" },
   { icon: Stethoscope, title: "OSCE prep", text: "Step-by-step procedures and marks" },
-  { icon: Microscope, title: "Viva", text: "Labelled ICU instruments" },
+  { icon: Microscope, title: "Viva", text: VIVA_TEXT },
   { icon: ClipboardCheck, title: "Exam Room", text: "Supervised full-length papers" },
   { icon: Layers, title: "Revision tools", text: "Flashcards, notes, wrong answers" },
   { icon: BadgeCheck, title: "Explanations", text: "Every answer explained" },
@@ -119,8 +123,8 @@ export default function AboutScreen() {
           ))}
         </div>
         <div style={{ fontSize: 14.5, color: t.text, lineHeight: 1.65, marginBottom: 16 }}>
-          I am a registered critical care nurse with a Bachelor of Nursing Science and several certifications in artificial intelligence.
-          I built this app as a nurse, for nurses: it brings ICU bedside experience and modern AI tools together, so every question,
+          I am a registered {PROGRAMME.isCcn ? "critical care nurse" : "nurse (critical care)"} with a Bachelor of Nursing Science and several certifications in artificial intelligence.
+          I built this app as a nurse, for nurses: it brings {BEDSIDE} and modern AI tools together{PROGRAMME.isCcn ? "" : ` for ${PROGRAMME.name} students`}, so every question,
           lesson and checklist helps you understand, not just memorise.
         </div>
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
