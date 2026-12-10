@@ -17,6 +17,8 @@ export const MID_MAP_LESSON = L("programme-map", "Your Midwifery programme at a 
     ["Family Planning & Reproductive Health", "Contraceptive methods, counselling, STIs, infertility"],
     ["Pharmacology in Midwifery", "Oxytocics, MgSO₄, antihypertensives, drugs in pregnancy"],
     ["Professional & Ethico-legal", "Midwife's role, records, ethics and law, community midwifery"],
+    ["Gynaecology & Reproductive Health (RH I–II)", "Sexuality, gynaecological investigations and conditions, infertility, harmful practices, safe motherhood, abortion and post-abortion care — in Reproductive Health Explained"],
+    ["Child Health & Adolescent (RH III–IV)", "Growth and development, GOBI-FFF, immunisation, congenital and neonatal conditions, IMNCI, HIV and TB in children — in Reproductive Health Explained"],
   ] },
   { type: "tip", text: "Read the lesson, do a short Mock Exam in that category, read the explanations, then clear your Wrong Answers the next day." },
 ]);
