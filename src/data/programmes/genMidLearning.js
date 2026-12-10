@@ -4,6 +4,7 @@ import { GEN_LEARNING_MODULES } from "./genLessons.js";
 import { MID_LEARNING_MODULES } from "./midLessons.js";
 import { GEN_CLASS_NOTES_MODULE } from "./genClassNotes.js";
 import { GEN_COURSES_MODULE } from "./genCurriculumCourses.js";
+import { MID_RH_MODULE } from "./midRhLessons.js";
 import { NURSING_THEORIES_LESSON, OBSTETRIC_EMERG_LESSON } from "../lessons/curriculumGaps2.js";
 import { BLS_LESSON } from "../lessons/blsExplained.js";
 import { SHOCK_LESSON } from "../lessons/shockExplained.js";
@@ -37,6 +38,7 @@ export const GEN_ALL_MODULES = [
   ...GEN_LEARNING_MODULES,
   { ...MID_SECTION, title: "Midwifery Section", icon: "🤰", featured: true,
     description: "Reproductive anatomy, antenatal care, labour, puerperium and breastfeeding, the newborn, complications, obstetric emergencies, family planning, drugs, maternal nutrition, the Labour Care Guide and the midwife's role." },
+  MID_RH_MODULE,
   GEN_CLASS_NOTES_MODULE,
   GEN_COURSES_MODULE,
   { id: "gen-emergencies", title: "Emergencies & Acute Care", icon: "🚨",
@@ -52,6 +54,7 @@ export const GEN_ALL_MODULES = [
 
 export const MID_ALL_MODULES = [
   ...MID_LEARNING_MODULES,
+  MID_RH_MODULE,
   { id: "mid-emergencies", title: "Emergencies & Acute Care", icon: "🚨",
     description: `Obstetric emergencies in critical care, resuscitation, shock, sepsis, anaphylaxis, fluids, blood transfusion and DIC. ${SHARED}`,
     lessons: [OBSTETRIC_EMERG_LESSON, BLS_LESSON, SHOCK_LESSON, SEPSIS_LESSON, ANAPHYLAXIS_LESSON, FLUIDS_LESSON, HAEM_LESSON] },
