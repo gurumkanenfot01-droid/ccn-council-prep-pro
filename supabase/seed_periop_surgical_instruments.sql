@@ -1,13 +1,13 @@
 -- Perioperative Nursing: practice questions written from the class notes sent on 9 Dec 2026
--- (98 questions). Each explanation says why the right answer is right and why each wrong option is wrong.
+-- (123 questions). Each explanation says why the right answer is right and why each wrong option is wrong.
 -- Run in the Supabase SQL editor. Safe to run more than once: a question already in the
 -- Perioperative bank (same wording) is skipped. Only the Perioperative app sees these.
---   PON 413 · Principles & Practice of Perioperative Nursing: 47
---   PON 415 · Otorhinolaryngology (ENT): 3
---   PON 416 · General Surgery: 13
+--   PON 413 · Principles & Practice of Perioperative Nursing: 53
+--   PON 415 · Otorhinolaryngology (ENT): 6
+--   PON 416 · General Surgery: 16
 --   PON 417 · Ophthalmic Surgery: 2
 --   PON 417 · Trauma & Orthopaedics: 9
---   PON 421 · Obstetric & Gynaecological Surgery: 8
+--   PON 421 · Obstetric & Gynaecological Surgery: 21
 --   PON 423 · Cardiothoracic Surgery: 7
 --   PON 423 · Neurosurgery: 6
 --   PON 423 · Urology: 3
@@ -602,7 +602,157 @@ Why the other options are wrong:
 Why the other options are wrong:
 ✘ Look inside the stomach: A gastroscope is used.
 ✘ Measure bladder pressure only: Urodynamics are used.
-✘ Cut bone: Not its use.');
+✘ Cut bone: Not its use.'),
+('PON 413 · Principles & Practice of Perioperative Nursing', 'Cheatle (transfer) forceps are used to', '["Hold the cervix during D&C", "Pick up and transfer sterile instruments, bowls and linen without touching them with the hands", "Remove foreign bodies from the ear", "Clamp bleeding vessels during surgery"]'::jsonb, 1, '✔ Pick up and transfer sterile instruments, bowls and linen without touching them with the hands: They must always be held with the tips pointing downward so that fluid does not run from the unsterile handle onto the sterile tips.
+
+Why the other options are wrong:
+✘ Clamp bleeding vessels during surgery: Haemostats are used.
+✘ Hold the cervix during D&C: A vulsellum or tenaculum is used.
+✘ Remove foreign bodies from the ear: Crocodile forceps are used.'),
+('PON 413 · Principles & Practice of Perioperative Nursing', 'Cheatle forceps should always be held with the tips pointing downward because', '["It keeps the forceps cool", "It makes them easier to see", "Fluid from the unsterile handle would otherwise run down and contaminate the sterile tips", "The tips are heavier than the handles"]'::jsonb, 2, '✔ Fluid from the unsterile handle would otherwise run down and contaminate the sterile tips: Change the forceps and any storage solution regularly, or use a fresh sterile pair for each session.
+
+Why the other options are wrong:
+✘ It makes them easier to see: Not the reason.
+✘ The tips are heavier than the handles: Not the reason.
+✘ It keeps the forceps cool: Not the reason.'),
+('PON 413 · Principles & Practice of Perioperative Nursing', 'The parts of a ringed forceps from the working end to the handle are', '["Jaws, joint (box lock/fulcrum), shank, ratchet and finger rings", "Blade, bevel, hub and barrel", "Bell, diaphragm and earpieces", "Cuff, pilot balloon and connector"]'::jsonb, 0, '✔ Jaws, joint (box lock/fulcrum), shank, ratchet and finger rings: The jaws hold tissue; the joint lets the halves pivot; the shank gives length; the ratchet locks; the rings are for the fingers.
+
+Why the other options are wrong:
+✘ Blade, bevel, hub and barrel: Those are parts of a needle and syringe.
+✘ Cuff, pilot balloon and connector: Parts of an endotracheal tube.
+✘ Bell, diaphragm and earpieces: Parts of a stethoscope.'),
+('PON 413 · Principles & Practice of Perioperative Nursing', 'A skin stapler is fired with the skin edges', '["Everted (turned slightly outwards) using toothed forceps, and the arrow on the stapler aligned with the wound", "Widely separated", "Inverted (turned inwards)", "Covered with gauze first"]'::jsonb, 0, '✔ Everted (turned slightly outwards) using toothed forceps, and the arrow on the stapler aligned with the wound: Everted edges heal with a flatter scar. Count the staples used.
+
+Why the other options are wrong:
+✘ Inverted (turned inwards): Inverted edges heal poorly.
+✘ Widely separated: Edges must be brought together.
+✘ Covered with gauze first: The stapler is applied directly to the skin.'),
+('PON 413 · Principles & Practice of Perioperative Nursing', 'To remove a skin staple, the nurse', '["Slides the lower footplate of the remover under the staple, squeezes the handles fully so the staple bends into an M shape, then lifts it out", "Pulls the staple out with artery forceps", "Leaves the staples to fall out by themselves", "Cuts the staple with scissors"]'::jsonb, 0, '✔ Slides the lower footplate of the remover under the staple, squeezes the handles fully so the staple bends into an M shape, then lifts it out: Do not twist or pull up while squeezing. Remove alternate staples first if the wound is under tension.
+
+Why the other options are wrong:
+✘ Pulls the staple out with artery forceps: Painful and can tear the skin.
+✘ Cuts the staple with scissors: Not how staples are removed.
+✘ Leaves the staples to fall out by themselves: They must be removed.'),
+('PON 413 · Principles & Practice of Perioperative Nursing', 'Splinter forceps are fine-tipped forceps used to', '["Clamp the aorta", "Remove small foreign bodies such as splinters from the skin", "Retract the abdominal wall", "Hold the uterus during hysterectomy"]'::jsonb, 1, '✔ Remove small foreign bodies such as splinters from the skin: Their very fine tips grip tiny objects precisely.
+
+Why the other options are wrong:
+✘ Clamp the aorta: Large vascular clamps are used.
+✘ Hold the uterus during hysterectomy: Uterine holding forceps are used.
+✘ Retract the abdominal wall: Retractors are used.'),
+('PON 421 · Obstetric & Gynaecological Surgery', 'Ovum forceps (e.g. Haywood-Smith) have spoon-shaped jaws and no lock. They are used to', '["Remove retained products of conception or placental tissue from the uterus", "Measure the uterine cavity", "Deliver the baby''s head", "Hold the anterior lip of the cervix"]'::jsonb, 0, '✔ Remove retained products of conception or placental tissue from the uterus: The lack of a lock prevents crushing the uterine wall. The soft pregnant uterus is easily perforated, so they are used gently.
+
+Why the other options are wrong:
+✘ Hold the anterior lip of the cervix: A vulsellum is used.
+✘ Measure the uterine cavity: A uterine sound is used.
+✘ Deliver the baby''s head: Obstetric forceps or ventouse are used.'),
+('PON 421 · Obstetric & Gynaecological Surgery', 'Dartigue forceps, whose blades curve like a question mark, are used to', '["Close the skin", "Dilate the cervix", "Remove a Pap smear", "Hold and steady the uterus during abdominal hysterectomy"]'::jsonb, 3, '✔ Hold and steady the uterus during abdominal hysterectomy: The blades are often covered with rubber to reduce trauma.
+
+Why the other options are wrong:
+✘ Dilate the cervix: Dilators are used.
+✘ Remove a Pap smear: An Ayre''s spatula is used.
+✘ Close the skin: Not used for closure.'),
+('PON 421 · Obstetric & Gynaecological Surgery', 'During myomectomy, a Bonney clamp is applied around the lower uterus to', '["Dilate the cervix", "Close the abdominal wall", "Hold the bladder down", "Compress the uterine vessels and reduce blood loss"]'::jsonb, 3, '✔ Compress the uterine vessels and reduce blood loss: Heavy bleeding is the main risk of myomectomy; a myoma screw holds the fibroid while it is removed.
+
+Why the other options are wrong:
+✘ Dilate the cervix: Dilators are used.
+✘ Hold the bladder down: A bladder retractor is used.
+✘ Close the abdominal wall: Not its use.'),
+('PON 421 · Obstetric & Gynaecological Surgery', 'A Shirodkar needle is used to', '["Perform an episiotomy", "Inject local anaesthetic into the perineum", "Place a purse-string stitch (cerclage) around the cervix for cervical incompetence", "Take a cervical punch biopsy"]'::jsonb, 2, '✔ Place a purse-string stitch (cerclage) around the cervix for cervical incompetence: The stitch is usually removed at about 36–37 weeks or earlier if labour starts.
+
+Why the other options are wrong:
+✘ Perform an episiotomy: Episiotomy scissors are used.
+✘ Take a cervical punch biopsy: Biopsy forceps are used.
+✘ Inject local anaesthetic into the perineum: An ordinary needle and syringe are used.'),
+('PON 421 · Obstetric & Gynaecological Surgery', 'A Karman cannula attached to a 60 ml self-locking syringe is used for', '["Suctioning the newborn''s airway", "Draining urine from the bladder", "Manual vacuum aspiration (MVA) of the uterus, e.g. for incomplete miscarriage or endometrial aspiration", "Insufflating the abdomen with CO₂"]'::jsonb, 2, '✔ Manual vacuum aspiration (MVA) of the uterus, e.g. for incomplete miscarriage or endometrial aspiration: MVA has a lower risk of perforation than sharp curettage and can be done under local anaesthesia.
+
+Why the other options are wrong:
+✘ Draining urine from the bladder: A urinary catheter is used.
+✘ Insufflating the abdomen with CO₂: A Veress needle and insufflator are used.
+✘ Suctioning the newborn''s airway: A bulb or penguin sucker is used.'),
+('PON 421 · Obstetric & Gynaecological Surgery', 'A Rubin''s or Leech-Wilkinson cannula is used to', '["Cut the umbilical cord", "Inject dye or gas through the cervix to test whether the fallopian tubes are patent (HSG, chromopertubation)", "Measure fetal heart rate", "Remove an IUD"]'::jsonb, 1, '✔ Inject dye or gas through the cervix to test whether the fallopian tubes are patent (HSG, chromopertubation): Free spill of dye from the tube ends shows the tubes are open.
+
+Why the other options are wrong:
+✘ Remove an IUD: An IUD hook is used.
+✘ Measure fetal heart rate: A Pinard fetoscope or Doppler is used.
+✘ Cut the umbilical cord: Cord scissors are used.'),
+('PON 421 · Obstetric & Gynaecological Surgery', 'An Ayre''s spatula is used to', '["Measure the uterus", "Retract the vaginal wall", "Take a cervical smear (Pap smear) for cytology", "Depress the tongue during oral surgery"]'::jsonb, 2, '✔ Take a cervical smear (Pap smear) for cytology: The shaped end is placed in the os and rotated 360°; the smear is spread on a labelled slide and fixed at once.
+
+Why the other options are wrong:
+✘ Depress the tongue during oral surgery: A tongue depressor is used.
+✘ Retract the vaginal wall: A speculum or retractor is used.
+✘ Measure the uterus: A uterine sound is used.'),
+('PON 421 · Obstetric & Gynaecological Surgery', 'A Cusco''s (bivalve) speculum differs from a Sims speculum because the Cusco''s speculum', '["Is single-bladed and hand-held", "Is self-retaining, opening both vaginal walls to show the cervix for examination and Pap smear", "Is used only in the ear", "Is weighted so it hangs by itself"]'::jsonb, 1, '✔ Is self-retaining, opening both vaginal walls to show the cervix for examination and Pap smear: A Sims speculum is hand-held and retracts mainly one (usually the posterior) vaginal wall, often used in vaginal surgery.
+
+Why the other options are wrong:
+✘ Is used only in the ear: Ear speculums are different.
+✘ Is single-bladed and hand-held: That describes the Sims speculum.
+✘ Is weighted so it hangs by itself: That describes the Auvard speculum.'),
+('PON 421 · Obstetric & Gynaecological Surgery', 'Green-Armytage forceps are used during caesarean section to', '["Close the skin", "Hold the cut edges of the lower uterine segment and control bleeding", "Deliver the baby''s head", "Clamp the umbilical cord"]'::jsonb, 1, '✔ Hold the cut edges of the lower uterine segment and control bleeding: Their triangular, serrated jaws are atraumatic and haemostatic.
+
+Why the other options are wrong:
+✘ Deliver the baby''s head: Obstetric forceps or the surgeon''s hand are used.
+✘ Clamp the umbilical cord: Cord clamps are used.
+✘ Close the skin: Not their use.'),
+('PON 421 · Obstetric & Gynaecological Surgery', 'Episiotomy scissors are angled with a blunt tip so that they', '["Can be introduced easily and cut in a controlled direction without the handles pressing on the buttocks", "Can cut wire", "Can be used to remove sutures only", "Can clamp vessels"]'::jsonb, 0, '✔ Can be introduced easily and cut in a controlled direction without the handles pressing on the buttocks: The baby''s head is protected with two fingers while cutting.
+
+Why the other options are wrong:
+✘ Can cut wire: Not their purpose.
+✘ Can clamp vessels: Scissors do not clamp.
+✘ Can be used to remove sutures only: Suture scissors are used.'),
+('PON 421 · Obstetric & Gynaecological Surgery', 'Umbilical cord scissors have blades curved so that they meet at the tip. This design', '["Prevents the cord from slipping out while it is cut", "Allows them to be used as a clamp", "Makes them suitable for cutting bone", "Keeps them sterile longer"]'::jsonb, 0, '✔ Prevents the cord from slipping out while it is cut: The cord is cut between two clamps after delivery.
+
+Why the other options are wrong:
+✘ Makes them suitable for cutting bone: Not their use.
+✘ Allows them to be used as a clamp: They do not clamp.
+✘ Keeps them sterile longer: Design does not affect sterility.'),
+('PON 421 · Obstetric & Gynaecological Surgery', 'A ventouse (vacuum extractor) should NOT be used when', '["There is fetal distress in the second stage with an engaged head", "The baby is very preterm (under about 34 weeks) or the cervix is not fully dilated", "The woman is exhausted in the second stage with a fully dilated cervix", "The second stage is prolonged"]'::jsonb, 1, '✔ The baby is very preterm (under about 34 weeks) or the cervix is not fully dilated: Other contraindications include face presentation and suspected fetal bleeding disorders.
+
+Why the other options are wrong:
+✘ The woman is exhausted in the second stage with a fully dilated cervix: That is an indication.
+✘ There is fetal distress in the second stage with an engaged head: That may be an indication.
+✘ The second stage is prolonged: That is an indication.'),
+('PON 421 · Obstetric & Gynaecological Surgery', 'A common complication of ventouse delivery for the baby is', '["Hypospadias", "Cephalhaematoma (and chignon swelling of the scalp)", "Fractured femur", "Cleft lip"]'::jsonb, 1, '✔ Cephalhaematoma (and chignon swelling of the scalp): A subgaleal haemorrhage is rare but dangerous; observe the baby''s head, colour and pulse.
+
+Why the other options are wrong:
+✘ Fractured femur: Not a ventouse complication.
+✘ Cleft lip: A congenital defect, not a delivery injury.
+✘ Hypospadias: A congenital defect.'),
+('PON 415 · Otorhinolaryngology (ENT)', 'Crocodile (alligator) forceps are used to', '["Clamp large vessels", "Hold the uterus", "Cut sutures", "Remove foreign bodies from the ear, nose or throat"]'::jsonb, 3, '✔ Remove foreign bodies from the ear, nose or throat: Only the tip opens, so they work in a narrow canal. Round, smooth objects may need a hook instead, to avoid pushing them deeper.
+
+Why the other options are wrong:
+✘ Clamp large vessels: Vascular clamps are used.
+✘ Hold the uterus: Uterine holding forceps are used.
+✘ Cut sutures: Scissors are used.'),
+('PON 415 · Otorhinolaryngology (ENT)', 'A tuning fork is used to', '["Test hearing (e.g. Rinne and Weber tests)", "Test reflexes", "Remove ear wax", "Measure blood pressure"]'::jsonb, 0, '✔ Test hearing (e.g. Rinne and Weber tests): It helps distinguish conductive from sensorineural hearing loss.
+
+Why the other options are wrong:
+✘ Test reflexes: A patellar hammer is used.
+✘ Measure blood pressure: A sphygmomanometer is used.
+✘ Remove ear wax: An ear curette or syringing is used.'),
+('PON 415 · Otorhinolaryngology (ENT)', 'A mouth gag is used to', '["Measure the airway", "Hold the mouth open, separating the upper and lower teeth, for oral surgery, examination or mouth care in an unconscious patient", "Hold the tongue forward permanently", "Close the jaw after a fracture"]'::jsonb, 1, '✔ Hold the mouth open, separating the upper and lower teeth, for oral surgery, examination or mouth care in an unconscious patient: The Boyle-Davis gag is used in tonsillectomy.
+
+Why the other options are wrong:
+✘ Hold the tongue forward permanently: Not its use.
+✘ Measure the airway: Not its use.
+✘ Close the jaw after a fracture: Arch bars and wiring are used.'),
+('PON 416 · General Surgery', 'An anoscope with obturator is used to', '["Examine the ear canal", "Examine the bladder", "Examine the anal canal and lower rectum, e.g. for haemorrhoids and fissures", "Examine the stomach"]'::jsonb, 2, '✔ Examine the anal canal and lower rectum, e.g. for haemorrhoids and fissures: The obturator makes insertion smooth and is removed to view the lumen. Plenty of lubricant is used.
+
+Why the other options are wrong:
+✘ Examine the bladder: A cystoscope is used.
+✘ Examine the ear canal: An otoscope is used.
+✘ Examine the stomach: A gastroscope is used.'),
+('PON 416 · General Surgery', 'A Goulet retractor, like the Army-Navy, is used to', '["Hold the bladder during caesarean section", "Retract deep abdominal organs", "Spread the ribs", "Retract shallow, superficial incisions"]'::jsonb, 3, '✔ Retract shallow, superficial incisions: It is a double-ended hand-held retractor with cup-shaped blades.
+
+Why the other options are wrong:
+✘ Spread the ribs: A rib spreader is used.
+✘ Hold the bladder during caesarean section: A Doyen retractor is used.
+✘ Retract deep abdominal organs: Deaver or Harrington retractors are used.'),
+('PON 416 · General Surgery', 'A spigot is used to', '["Measure urine output", "Inflate a catheter balloon", "Dilate the urethra", "Close (occlude) the end of a tube such as a catheter to stop leakage"]'::jsonb, 3, '✔ Close (occlude) the end of a tube such as a catheter to stop leakage: Spigots must be sterile when inserted and recorded, since a closed catheter can cause bladder distension.
+
+Why the other options are wrong:
+✘ Measure urine output: A urine meter is used.
+✘ Dilate the urethra: Sounds are used.
+✘ Inflate a catheter balloon: A syringe with sterile water is used.');
 
 insert into public.questions (id, topic, source, q, opts, ans_idx, exp, category, category_icon, is_active, is_legacy, programme)
 select (select coalesce(max(id), 0) from public.questions) + row_number() over (order by d.n),
