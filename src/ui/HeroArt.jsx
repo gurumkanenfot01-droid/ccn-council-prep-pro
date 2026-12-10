@@ -309,7 +309,24 @@ function scene(id, s) {
   }
 }
 
-export default function HeroArt({ id, brand, label }) {
+function HeroPhoto({ photos, brand, label }) {
+  const day = Math.floor(Date.now() / 86400000);
+  const [src, pos] = photos[day % photos.length];
+  return (
+    <div style={{ position: "relative", borderRadius: 16, overflow: "hidden", aspectRatio: "16 / 8.5", background: brand.deep }}>
+      <img src={src} alt={label ? `Nurse at work in the ${label}` : "Nurse at work"} loading="eager" decoding="async"
+        style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: pos || "center", display: "block" }} />
+      <div style={{ position: "absolute", inset: 0, background: `linear-gradient(180deg, rgba(0,0,0,0) 45%, ${brand.deep}B3 100%)` }} />
+      {label && (
+        <div style={{ position: "absolute", left: 10, bottom: 8, fontSize: 10.5, fontWeight: 800, letterSpacing: 0.4, textTransform: "uppercase",
+          background: "rgba(0,0,0,0.35)", padding: "3px 8px", borderRadius: 999 }}>{label}</div>
+      )}
+    </div>
+  );
+}
+
+export default function HeroArt({ id, brand, label, photos }) {
+  if (photos && photos.length) return <HeroPhoto photos={photos} brand={brand} label={label} />;
   return (
     <div style={{ position: "relative" }}>
       <svg viewBox="0 -24 360 150" role="img" aria-label={label ? `Illustration: nurse at work in the ${label}` : "Illustration: nurse at work"}
