@@ -4,6 +4,10 @@ import { Card, Button, SectionHeader, useApp } from "../ui/kit.jsx";
 import { OSCE_PROCEDURES } from "../data/osceProcedures.js";
 import { OsceDiagram } from "../data/osceDiagrams.jsx";
 import { QUESTION_BANK } from "../App.jsx";
+import { PROGRAMME } from "../programmes.js";
+
+// The Perioperative app shows theatre stations instead of the ICU ones.
+const IS_PERIOP = PROGRAMME.id === "periop";
 
 // Maps procedure slug -> substring to match against question "topic" (e.g. "OSCE: BLS / CPR")
 const TOPIC_MATCH = {
@@ -23,7 +27,10 @@ const TOPIC_MATCH = {
 // Extra stations from the OSCE booklet load only when this screen opens.
 let bookletCache = null;
 function loadBooklet() {
-  if (!bookletCache) bookletCache = import("../data/osceBooklet.js").catch(e => { bookletCache = null; throw e; });
+  if (!bookletCache) bookletCache = (IS_PERIOP
+    ? import("../data/programmes/periopOsce.js").then(m => ({ procedures: m.PERIOP_OSCE_PROCEDURES, OSCE_BOOKLET: [], OSCE_KEY_POINTS: m.PERIOP_OSCE_KEY_POINTS, tips: m.PERIOP_OSCE_TIPS }))
+    : import("../data/osceBooklet.js").then(m => ({ procedures: OSCE_PROCEDURES, OSCE_BOOKLET: m.OSCE_BOOKLET, OSCE_KEY_POINTS: m.OSCE_KEY_POINTS, tips: TIPS }))
+  ).catch(e => { bookletCache = null; throw e; });
   return bookletCache;
 }
 
@@ -64,21 +71,23 @@ function ProcCard({ p, onSelect }) {
   );
 }
 
-function ProcedureList({ onSelect, booklet, keyPoints }) {
+function ProcedureList({ onSelect, booklet, keyPoints, procedures, tips }) {
   const { t } = useApp();
-  const official = [...OSCE_PROCEDURES, ...booklet.filter(p => !p.checklistOnly)];
+  const official = [...procedures, ...booklet.filter(p => !p.checklistOnly)];
   const practice = booklet.filter(p => p.checklistOnly);
   return (
     <div className="fade-in">
       <SectionHeader icon={Stethoscope} title="OSCE Procedure Prep" />
       <Card style={{ padding: "14px 18px", marginBottom: 20, background: t.navySoft, border: `1px solid ${t.navy}22` }}>
         <div style={{ fontSize: 13, color: t.textMuted, lineHeight: 1.5 }}>
-          Step-by-step guides for {official.length + practice.length} OSCE stations, built from real checklists — with marks per step, why each step matters, diagrams, and linked practice questions.
+          {IS_PERIOP
+            ? <>Step-by-step theatre checklists for {official.length} OSCE stations — marks per step, why each step matters, and linked practice questions.</>
+            : <>Step-by-step guides for {official.length + practice.length} OSCE stations, built from real checklists — with marks per step, why each step matters, diagrams, and linked practice questions.</>}
         </div>
       </Card>
       <Collapsible title="How to pass the OSCE" icon={Lightbulb}>
         <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-          {TIPS.map((x, i) => <div key={i} style={{ display: "flex", gap: 10, fontSize: 14.5, color: t.text, lineHeight: 1.55 }}><CheckCircle2 size={16} color={t.emerald} style={{ flexShrink: 0, marginTop: 3 }} />{x}</div>)}
+          {tips.map((x, i) => <div key={i} style={{ display: "flex", gap: 10, fontSize: 14.5, color: t.text, lineHeight: 1.55 }}><CheckCircle2 size={16} color={t.emerald} style={{ flexShrink: 0, marginTop: 3 }} />{x}</div>)}
         </div>
       </Collapsible>
       {keyPoints.length > 0 && (
@@ -91,7 +100,7 @@ function ProcedureList({ onSelect, booklet, keyPoints }) {
           ))}
         </Collapsible>
       )}
-      <div style={{ fontSize: 12.5, fontWeight: 800, color: t.textFaint, letterSpacing: 0.6, margin: "18px 2px 10px" }}>OFFICIAL CHECKLISTS WITH MARKS · {official.length}</div>
+      <div style={{ fontSize: 12.5, fontWeight: 800, color: t.textFaint, letterSpacing: 0.6, margin: "18px 2px 10px" }}>{IS_PERIOP ? "THEATRE CHECKLISTS WITH MARKS" : "OFFICIAL CHECKLISTS WITH MARKS"} · {official.length}</div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 12 }}>
         {official.map(p => <ProcCard key={p.slug} p={p} onSelect={onSelect} />)}
       </div>
@@ -108,10 +117,13 @@ function ProcedureList({ onSelect, booklet, keyPoints }) {
 function ProcedureDetail({ proc, onBack, startQuiz }) {
   const { t } = useApp();
   const matchStr = TOPIC_MATCH[proc.slug] || proc.slug;
-  const practiceQs = QUESTION_BANK.filter(q => q.category === "OSCE Practice" && q.topic && q.topic.toLowerCase().includes(matchStr));
+  const practiceQs = proc.practiceCategory
+    ? QUESTION_BANK.filter(q => q.category === proc.practiceCategory)
+    : QUESTION_BANK.filter(q => q.category === "OSCE Practice" && q.topic && q.topic.toLowerCase().includes(matchStr));
 
   function practiceThis() {
     const ids = practiceQs.length ? practiceQs.map(q => q.id) : QUESTION_BANK.filter(q => q.category === "OSCE Practice").map(q => q.id);
+    if (!ids.length) return;
     startQuiz({ count: Math.min(15, ids.length), category: `OSCE: ${proc.title}`, idPool: ids });
   }
 
@@ -180,7 +192,7 @@ function ProcedureDetail({ proc, onBack, startQuiz }) {
           <div style={{ fontSize: 13.5, fontWeight: 700, color: t.text }}>Practice Questions for this Procedure</div>
         </div>
         <div style={{ fontSize: 12.5, color: t.textFaint, marginBottom: 14 }}>
-          {practiceQs.length > 0 ? `${practiceQs.length} questions tied directly to this procedure.` : "No procedure-specific questions yet — practice from the full OSCE bank instead."}
+          {proc.practiceCategory ? `${practiceQs.length} questions from ${proc.practiceCategory.split(" · ")[0]}, the course for this station.` : practiceQs.length > 0 ? `${practiceQs.length} questions tied directly to this procedure.` : "No procedure-specific questions yet — practice from the full OSCE bank instead."}
         </div>
         <Button full variant="accent" icon={PlayCircle} onClick={practiceThis}>Practice Now</Button>
       </Card>
@@ -190,13 +202,13 @@ function ProcedureDetail({ proc, onBack, startQuiz }) {
 
 export default function OSCEScreen({ startQuiz }) {
   const [selected, setSelected] = useState(null);
-  const [booklet, setBooklet] = useState({ stations: [], keyPoints: [] });
+  const [booklet, setBooklet] = useState({ stations: [], keyPoints: [], procedures: IS_PERIOP ? [] : OSCE_PROCEDURES, tips: IS_PERIOP ? [] : TIPS });
   useEffect(() => {
     let alive = true;
-    loadBooklet().then(m => { if (alive) setBooklet({ stations: m.OSCE_BOOKLET, keyPoints: m.OSCE_KEY_POINTS }); }).catch(() => {});
+    loadBooklet().then(m => { if (alive) setBooklet({ stations: m.OSCE_BOOKLET, keyPoints: m.OSCE_KEY_POINTS, procedures: m.procedures, tips: m.tips }); }).catch(() => {});
     return () => { alive = false; };
   }, []);
   useEffect(() => { window.scrollTo?.(0, 0); }, [selected]);
   if (selected) return <ProcedureDetail proc={selected} onBack={() => setSelected(null)} startQuiz={startQuiz} />;
-  return <ProcedureList onSelect={setSelected} booklet={booklet.stations} keyPoints={booklet.keyPoints} />;
+  return <ProcedureList onSelect={setSelected} booklet={booklet.stations} keyPoints={booklet.keyPoints} procedures={booklet.procedures} tips={booklet.tips} />;
 }

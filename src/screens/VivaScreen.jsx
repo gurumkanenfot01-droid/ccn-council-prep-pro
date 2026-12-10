@@ -3,12 +3,19 @@ import { Microscope, ChevronLeft, ChevronRight, ChevronDown, Search, Camera, Boo
 import { Card, SectionHeader, useApp } from "../ui/kit.jsx";
 import { OSCE_INSTRUMENTS } from "../data/osceInstruments.js";
 import { OsceDiagram } from "../data/osceDiagrams.jsx";
+import { PROGRAMME } from "../programmes.js";
+
+// The Perioperative app shows surgical instruments instead of the ICU booklet.
+const IS_PERIOP = PROGRAMME.id === "periop";
 
 // The photo booklet (57 instruments, photos, diagrams, 10-point answers) is
 // large, so it loads only when this screen opens.
 let bookletCache = null;
 function loadBooklet() {
-  if (!bookletCache) bookletCache = import("../data/vivaBooklet.js").catch(e => { bookletCache = null; throw e; });
+  if (!bookletCache) bookletCache = (IS_PERIOP
+    ? import("../data/programmes/periopViva.js").then(m => ({ VIVA_ITEMS: m.PERIOP_VIVA_ITEMS, VIVA_ORAL: m.PERIOP_VIVA_ORAL }))
+    : import("../data/vivaBooklet.js")
+  ).catch(e => { bookletCache = null; throw e; });
   return bookletCache;
 }
 
@@ -20,7 +27,8 @@ const TEN_ORDER = [
 
 function Tabs({ tab, setTab, counts }) {
   const { t } = useApp();
-  const tabs = [["photos", Camera, `Photo booklet${counts.photos ? ` (${counts.photos})` : ""}`], ["oral", MessageCircleQuestion, `Oral questions${counts.oral ? ` (${counts.oral})` : ""}`], ["cards", BookOpen, `Diagram cards (${OSCE_INSTRUMENTS.length})`]];
+  const tabs = [["photos", Camera, `${IS_PERIOP ? "Surgical instruments" : "Photo booklet"}${counts.photos ? ` (${counts.photos})` : ""}`], ["oral", MessageCircleQuestion, `Oral questions${counts.oral ? ` (${counts.oral})` : ""}`]];
+  if (!IS_PERIOP) tabs.push(["cards", BookOpen, `Diagram cards (${OSCE_INSTRUMENTS.length})`]);
   return (
     <div style={{ display: "flex", gap: 8, overflowX: "auto", marginBottom: 16, paddingBottom: 2 }}>
       {tabs.map(([id, Icon, label]) => (
@@ -231,7 +239,8 @@ function BookletGrid({ items, onOpen }) {
               return (
                 <Card key={it.slug} hover onClick={() => onOpen(it)} style={{ padding: 0, overflow: "hidden" }}>
                   <div style={{ aspectRatio: "4 / 3", background: "#fff", borderBottom: `1px solid ${t.cardBorder}` }}>
-                    {thumb && <img src={thumb} alt="" loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />}
+                    {thumb ? <img src={thumb} alt="" loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+                      : <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 40, background: t.navySoft }}>{it.icon || "🔧"}</div>}
                   </div>
                   <div style={{ padding: "10px 12px 12px" }}>
                     <div style={{ fontSize: 11.5, fontWeight: 800, color: t.navy, marginBottom: 3 }}>No. {it.num}</div>
