@@ -10,12 +10,12 @@ export function markWelcomeSeen() { try { window.localStorage.setItem(WELCOME_KE
 
 const SECTIONS = [
   { id: "setup", icon: ClipboardList, title: "Mock Exam", text: "Build your own timed test: pick a category, the number of questions and the time. Every answer comes with an explanation." },
-  { id: "categories", icon: Grid3x3, title: "Categories", text: "Practise one subject at a time (cardiovascular, respiratory, renal, and more) when you want to focus." },
+  { id: "categories", icon: Grid3x3, title: "Categories", text: "Practise one subject (course) at a time when you want to focus." },
   { id: "learning", icon: GraduationCap, title: "Learning", text: "Full lessons for every topic: must-know tables, simple explanations, memory aids, nursing care plans and past questions with model answers." },
   { id: "notes", icon: BookOpen, title: "Study Notes", text: "Short bullet-point notes for a quick read before a test." },
   { id: "papers", icon: Award, title: "Mock Papers", text: "Full-length Paper 1 and Paper 2 practice exams, timed like the real council exam." },
   { id: "osce", icon: Stethoscope, title: "OSCE Prep", text: "Step-by-step procedure guides with the marking points examiners look for." },
-  { id: "viva", icon: Microscope, title: "Viva / Instruments", text: "Labelled pictures of ICU equipment and the questions you are likely to be asked about them." },
+  { id: "viva", icon: Microscope, title: "Viva / Instruments", text: `${({ ccn: "Labelled pictures of ICU equipment", anaes: "Anaesthetic machine, airway, monitoring and regional equipment", periop: "Surgical instruments", gen: "Nursing and midwifery equipment", mid: "Midwifery equipment" })[PROGRAMME.id] || "Equipment"} and the questions you are likely to be asked about them.` },
   { id: "flashcards", icon: Layers, title: "Flashcards", text: "Quick memory practice for key facts and numbers." },
   { id: "wrongreview", icon: XCircle, title: "Wrong Answers", text: "Every question you miss is saved here so you can retry it until you get it right." },
   { id: "performance", icon: BarChart3, title: "Performance", text: "Your scores by topic, so you can see your weak areas and work on them." },

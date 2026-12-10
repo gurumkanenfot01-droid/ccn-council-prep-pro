@@ -7,13 +7,14 @@ import { PROGRAMME } from "../programmes.js";
 
 // Programmes with their own equipment booklet show it instead of the ICU one.
 const OWN_LOADERS = {
+  anaes: () => import("../data/programmes/anaesPractical.js").then(m => ({ VIVA_ITEMS: m.ANAES_VIVA_ITEMS, VIVA_ORAL: m.ANAES_VIVA_ORAL })),
   periop: () => import("../data/programmes/periopViva.js").then(m => ({ VIVA_ITEMS: m.PERIOP_VIVA_ITEMS, VIVA_ORAL: m.PERIOP_VIVA_ORAL })),
   gen: () => import("../data/programmes/genMidPractical.js").then(m => ({ VIVA_ITEMS: m.GEN_MID_VIVA, VIVA_ORAL: m.GEN_MID_ORAL })),
   mid: () => import("../data/programmes/genMidPractical.js").then(m => ({ VIVA_ITEMS: m.MID_VIVA, VIVA_ORAL: m.MID_ORAL })),
 };
 const OWN = OWN_LOADERS[PROGRAMME.id];
 const IS_OWN = !!OWN;
-const OWN_TAB = PROGRAMME.id === "periop" ? "Surgical instruments" : "Equipment";
+const OWN_TAB = PROGRAMME.id === "periop" ? "Surgical instruments" : PROGRAMME.id === "anaes" ? "Anaesthetic equipment" : "Equipment";
 
 // The photo booklet (57 instruments, photos, diagrams, 10-point answers) is
 // large, so it loads only when this screen opens.

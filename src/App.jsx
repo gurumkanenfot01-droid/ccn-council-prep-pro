@@ -1776,7 +1776,7 @@ const NAV_MORE = [
   { id: "midwifery", label: "Midwifery Section", icon: Heart },
   { id: "osce", label: "OSCE Prep", icon: Stethoscope },
   { id: "viva", label: "Viva / Instruments", icon: Microscope },
-  { id: "topics", label: ({ periop: "Theatre Topics", gen: "Nursing & Midwifery Topics", mid: "Midwifery Topics" })[PROGRAMME.id] || "ICU Topics", icon: Layers },
+  { id: "topics", label: ({ anaes: "Anaesthesia Topics", periop: "Theatre Topics", gen: "Nursing & Midwifery Topics", mid: "Midwifery Topics" })[PROGRAMME.id] || "ICU Topics", icon: Layers },
   { id: "profile", label: "Profile", icon: User },
   { id: "support", label: "Customer Care", icon: LifeBuoy },
   { id: "about", label: "About / Developer", icon: Info },
