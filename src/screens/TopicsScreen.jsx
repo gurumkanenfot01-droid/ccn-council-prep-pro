@@ -1,13 +1,18 @@
 import { useState } from "react";
 import { Layers as LayersIcon, ChevronLeft, Pill } from "lucide-react";
 import { Card, SectionHeader, useApp } from "../ui/kit.jsx";
-import { TOPIC_GROUPS } from "../data/icuTopics.js";
+import { TOPIC_GROUPS as ICU_GROUPS } from "../data/icuTopics.js";
+import { PERIOP_TOPIC_GROUPS } from "../data/programmes/periopTopics.js";
+import { PROGRAMME } from "../programmes.js";
+
+const IS_PERIOP = PROGRAMME.id === "periop";
+const TOPIC_GROUPS = IS_PERIOP ? PERIOP_TOPIC_GROUPS : ICU_GROUPS;
 
 function GroupList({ onSelect }) {
   const { t } = useApp();
   return (
     <div className="fade-in">
-      <SectionHeader icon={LayersIcon} title="ICU Topics Reference" />
+      <SectionHeader icon={LayersIcon} title={IS_PERIOP ? "Theatre Topics Reference" : "ICU Topics Reference"} />
       <Card style={{ padding: "14px 18px", marginBottom: 20, background: t.navySoft, border: `1px solid ${t.navy}22` }}>
         <div style={{ fontSize: 13, color: t.textMuted, lineHeight: 1.5 }}>
           Quick reference for reading, not testing — key facts and drug summaries organized by topic. Use the

@@ -1756,7 +1756,7 @@ const NAV_MORE = [
   { id: "search", label: "Search", icon: Search },
   { id: "osce", label: "OSCE Prep", icon: Stethoscope },
   { id: "viva", label: "Viva / Instruments", icon: Microscope },
-  { id: "topics", label: "ICU Topics", icon: Layers },
+  { id: "topics", label: PROGRAMME.id === "periop" ? "Theatre Topics" : "ICU Topics", icon: Layers },
   { id: "profile", label: "Profile", icon: User },
   { id: "support", label: "Customer Care", icon: LifeBuoy },
   { id: "about", label: "About / Developer", icon: Info },

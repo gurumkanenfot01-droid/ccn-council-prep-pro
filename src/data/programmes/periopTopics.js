@@ -1,0 +1,63 @@
+// Perioperative quick-reference topics (shown on the Topics screen of the
+// Perioperative app instead of the ICU topics).
+
+export const PERIOP_TOPIC_GROUPS = [
+  {
+    id: "theatre-drugs",
+    title: "Theatre & Anaesthetic Drugs",
+    icon: "💉",
+    kind: "drugs",
+    drugs: [
+      { name: "Propofol", class: "IV induction agent", use: "Induction and maintenance (TIVA), sedation", points: ["Dose about 1.5–2.5 mg/kg for induction", "Causes hypotension and apnoea; pain on injection", "Rapid smooth recovery with little nausea"] },
+      { name: "Ketamine", class: "Dissociative anaesthetic", use: "Induction in shocked patients, analgesia, field anaesthesia", points: ["1–2 mg/kg IV; keeps BP and airway reflexes", "Emergence delirium and hallucinations (give benzodiazepine)", "Increases secretions; avoid with raised intracranial pressure"] },
+      { name: "Thiopentone", class: "Barbiturate induction agent", use: "Induction, rapid sequence induction", points: ["3–5 mg/kg", "Contraindicated in porphyria", "Extravasation or intra-arterial injection causes severe tissue damage"] },
+      { name: "Suxamethonium", class: "Depolarising muscle relaxant", use: "Rapid sequence intubation", points: ["1–1.5 mg/kg, works in under 1 minute, lasts about 5 minutes", "Fasciculations, myalgia, raised potassium, raised eye pressure", "Trigger for malignant hyperthermia; prolonged block with pseudocholinesterase deficiency"] },
+      { name: "Atracurium / Rocuronium / Vecuronium", class: "Non-depolarising muscle relaxants", use: "Intubation and muscle relaxation during surgery", points: ["Atracurium: Hofmann elimination — safe in liver/kidney failure", "Rocuronium: fast onset, reversed by sugammadex", "Reversed by neostigmine + glycopyrrolate (or atropine)"] },
+      { name: "Neostigmine + glycopyrrolate", class: "Reversal of neuromuscular block", use: "End of surgery", points: ["Neostigmine 50 mcg/kg (max 5 mg) blocks acetylcholinesterase", "Glycopyrrolate or atropine prevents bradycardia and secretions", "Give only when some recovery of muscle power is present"] },
+      { name: "Isoflurane / Sevoflurane / Halothane", class: "Volatile anaesthetic agents", use: "Maintenance (sevoflurane also for gas induction in children)", points: ["Delivered by a calibrated vaporiser", "Triggers of malignant hyperthermia", "Scavenging protects theatre staff"] },
+      { name: "Nitrous oxide", class: "Anaesthetic gas", use: "Analgesia and carrier gas", points: ["Blue cylinder", "Diffuses into air spaces — avoid in pneumothorax and bowel obstruction", "Supports combustion (fire risk)"] },
+      { name: "Lidocaine (lignocaine)", class: "Local anaesthetic (amide)", use: "Infiltration, nerve blocks, antiarrhythmic", points: ["Max ≈ 3 mg/kg plain, 7 mg/kg with adrenaline", "1% = 10 mg/ml", "Toxicity: tingling lips, tinnitus, fits, arrhythmia → stop, ABC, 20% lipid emulsion"] },
+      { name: "Bupivacaine", class: "Long-acting local anaesthetic", use: "Spinal (heavy), epidural, nerve blocks", points: ["Max ≈ 2 mg/kg", "More cardiotoxic than lidocaine", "Never give heavy (hyperbaric) bupivacaine intravenously"] },
+      { name: "Adrenaline (epinephrine)", class: "Sympathomimetic / vasoconstrictor", use: "Anaphylaxis, cardiac arrest, with local anaesthetic", points: ["Anaphylaxis 0.5 mg IM (1:1000); arrest 1 mg IV (1:10,000)", "Added to LA to reduce bleeding and prolong the block", "Avoid with LA in end-arteries (fingers, toes, penis)"] },
+      { name: "Atropine", class: "Anticholinergic", use: "Bradycardia, reduce secretions", points: ["0.5 mg IV for bradycardia, repeat to 3 mg", "Dry mouth, tachycardia, urinary retention", "Used for oculocardiac reflex bradycardia"] },
+      { name: "Ephedrine / Phenylephrine", class: "Vasopressors", use: "Hypotension after spinal or induction", points: ["Ephedrine 3–6 mg boluses (raises HR and BP)", "Phenylephrine 50–100 mcg boluses (raises BP, may slow HR)", "Common after spinal anaesthesia for caesarean"] },
+      { name: "Fentanyl / Morphine / Pethidine", class: "Opioid analgesics", use: "Intra- and post-operative analgesia", points: ["Respiratory depression, nausea, itching", "Reversed by naloxone", "Morphine accumulates in renal failure"] },
+      { name: "Ondansetron / Metoclopramide", class: "Antiemetics", use: "Post-operative nausea and vomiting", points: ["Ondansetron 4 mg IV (5-HT3 antagonist)", "Metoclopramide 10 mg (avoid in bowel obstruction)", "Treat PONV early in recovery"] },
+      { name: "Dantrolene", class: "Muscle relaxant (direct)", use: "Malignant hyperthermia", points: ["2.5 mg/kg IV, repeat as needed", "Must be stocked in every theatre suite", "With 100% oxygen, stop volatiles, cool the patient"] },
+      { name: "Oxytocin / Ergometrine", class: "Uterotonics", use: "Caesarean section and postpartum haemorrhage", points: ["Oxytocin 5 IU slow IV at caesarean, infusion after", "Ergometrine raises BP — avoid in pre-eclampsia", "Do not confuse oxytocin (Pitocin) with vasopressin (Pitressin)"] },
+      { name: "Cefuroxime / Ceftriaxone / Metronidazole", class: "Prophylactic antibiotics", use: "Prevent surgical site infection", points: ["Give within 60 minutes before incision", "Metronidazole for anaerobes (bowel, gynaecology)", "Repeat dose in long surgery or heavy blood loss"] },
+      { name: "Heparin / Protamine", class: "Anticoagulant and antidote", use: "DVT prophylaxis, vascular surgery", points: ["Protamine reverses heparin", "Check clotting before spinal/epidural (risk of haematoma)", "Low molecular weight heparin for prophylaxis"] },
+      { name: "Tranexamic acid", class: "Antifibrinolytic", use: "Reduce bleeding (trauma, orthopaedics, PPH)", points: ["1 g IV over 10 minutes", "Give early (within 3 hours in trauma)", "Caution with history of clots"] },
+    ],
+  },
+  {
+    id: "sutures-dressings",
+    title: "Sutures, Needles & Wounds",
+    icon: "🧵",
+    kind: "topics",
+    topics: [
+      { title: "Absorbable sutures", summary: "Broken down by the body; used for deep layers.", points: ["Vicryl (polyglactin): about 60–90 days, braided — subcuticular, bowel, uterus", "PDS (polydioxanone): long lasting, monofilament — abdominal closure", "Monocryl: subcuticular skin", "Chromic catgut: rarely used now"] },
+      { title: "Non-absorbable sutures", summary: "Remain until removed or permanently.", points: ["Nylon (Ethilon): skin, removed later", "Prolene (polypropylene): vascular, hernia mesh, skin", "Silk: braided, ties and drains", "Stainless steel wire: sternum, bone"] },
+      { title: "Needles", summary: "Shape and point depend on tissue.", points: ["Round-bodied (taper): bowel, vessels, peritoneum", "Cutting: skin; reverse cutting: tough tissue (less cut-out)", "Blunt: liver, friable tissue, reduces needlestick", "Suture size: more zeros = finer (6-0 finer than 2-0)"] },
+      { title: "Wound classification", summary: "Predicts infection risk.", points: ["Clean (hernia, thyroid) about 1–2%", "Clean-contaminated (bowel or uterus opened under control)", "Contaminated (spillage, fresh trauma)", "Dirty (pus, perforation, old trauma)"] },
+      { title: "Wound healing", summary: "How wounds close.", points: ["Primary intention: edges brought together", "Secondary intention: left open to granulate", "Tertiary (delayed primary): closed after a few days", "Phases: haemostasis → inflammation → proliferation → remodelling"] },
+      { title: "Drains", summary: "Remove fluid or blood from a wound.", points: ["Closed suction (Redivac): low infection risk, measurable", "Open (corrugated, Penrose): into dressings", "Secure, label and record; measure output"] },
+    ],
+  },
+  {
+    id: "theatre-safety",
+    title: "Theatre Practice & Safety",
+    icon: "🛡️",
+    kind: "topics",
+    topics: [
+      { title: "Theatre zones and environment", summary: "Design controls infection.", points: ["Unrestricted → semi-restricted → restricted", "Positive pressure, filtered air, about 20 air changes per hour", "Temperature about 20–24 °C, humidity about 40–60%", "Doors closed, traffic minimal"] },
+      { title: "Rules of asepsis", summary: "Protecting the sterile field.", points: ["Sterile touches only sterile", "Gown sterile in front from chest to table level", "Never turn your back on the field; do not reach over it", "If in doubt, it is contaminated"] },
+      { title: "WHO Surgical Safety Checklist", summary: "Three pauses that save lives.", points: ["Sign In: before induction", "Time Out: before skin incision", "Sign Out: before leaving theatre (counts, specimens, equipment)"] },
+      { title: "Counts", summary: "Prevent retained items.", points: ["Swabs, sharps, instruments", "Before incision, before closing a cavity, layers, skin, staff change", "Incorrect count: tell surgeon, search, X-ray, document"] },
+      { title: "Positioning injuries", summary: "Know the nerve at risk.", points: ["Arm > 90° abduction: brachial plexus", "Elbow pressure: ulnar nerve", "Lithotomy: common peroneal nerve (foot drop)", "Prone: eyes and face; supine: occiput, heels, sacrum"] },
+      { title: "Diathermy safety", summary: "Avoid burns and fire.", points: ["Plate on dry skin over muscle near the site", "No metal contact; dry alcohol preps", "Bipolar near pacemakers and end-organs", "Holster the pencil"] },
+      { title: "Colour coding of emergencies", summary: "How fast to theatre.", points: ["Red: within 2 hours", "Yellow: within 8 hours", "Green: within 24 hours", "Blue: within 72 hours"] },
+      { title: "Occupational hazards", summary: "Protect yourself too.", points: ["Sharps: neutral zone, never re-sheath, PEP within 72 h", "Radiation: time, distance, shielding", "Anaesthetic gases: scavenging", "Latex, chemicals, smoke, manual handling, stress"] },
+    ],
+  },
+];
