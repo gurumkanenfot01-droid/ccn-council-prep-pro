@@ -68,6 +68,7 @@ export const PERIOP_OSCE_PROCEDURES = [
   ]),
 
   station({ slug: "periop-instrument-trolley", title: "Setting up the instrument trolley (Mayo and back table)", category: "Asepsis",
+    image: "/osce/periop-instrument-trolley.jpg",
     scenario: "Prepare the sterile field and set the instrument trolley for an appendicectomy. Explain the rules of the sterile field as you work." }, [
     ["A. Preparation", [
       [1, "Damp-dust the trolley and check it is clean, dry and at the right height", "Dust carries bacteria; a dry surface prevents strike-through of drapes."],
@@ -269,6 +270,48 @@ export const PERIOP_OSCE_PROCEDURES = [
     ["C. Removal", [
       [1, "Deflate on the surgeon's instruction and tell the anaesthetist", "Reperfusion releases acid and potassium and can drop BP."],
       [1, "Check skin, pulses and limb colour; document deflation time", "Detects tourniquet injury."],
+    ]],
+  ]),
+
+  station({ slug: "periop-instrument-identification", title: "Instrument identification station (name, parts, uses, care)", category: "Instruments",
+    image: "/viva-periop/artery-forceps.jpg",
+    scenario: "You are shown a tray with Mayo scissors, Metzenbaum scissors, artery (Péan/mosquito) forceps, Kocher's, Allis and Babcock forceps, a needle holder, Adson's and dressing forceps. Pick up the instrument the examiner points to, identify it and answer questions on it." }, [
+    ["A. Approach", [
+      [1, "Hand hygiene and wear gloves before handling the instruments", "Instruments may be contaminated; gloves protect you and the instrument."],
+      [1, "Pick the instrument up correctly (by the shanks or finger rings, tips pointing down and away)", "Safe handling avoids injury and shows familiarity."],
+    ]],
+    ["B. Identification (for each instrument)", [
+      [2, "State the correct name and type (e.g. \"This is a curved Mayo scissors, a heavy dissecting scissors\")", "Correct naming is the main mark in an instrument station."],
+      [2, "Describe its parts: tips/jaws, box lock or pivot, shanks, ratchet, finger rings", "Examiners ask you to point to the parts, as in the labelled posters."],
+      [2, "Give its uses (e.g. Babcock — atraumatic holding of bowel and fallopian tube; Allis — tough tissue; Péan — clamping vessels)", "Knowing the use shows you can anticipate the surgeon's needs."],
+      [1, "Distinguish it from look-alikes (Mayo vs Metzenbaum; Péan vs Kocher's; Allis vs Babcock; needle holder vs artery forceps; toothed vs dressing forceps)", "Mixing look-alikes is the commonest mistake in this station."],
+    ]],
+    ["C. Care and safety", [
+      [1, "Check function: jaws meet, ratchet holds, scissors cut cleanly, no cracks at the box lock", "Faulty instruments must be removed and reported before surgery."],
+      [1, "State correct use: tissue scissors not for sutures; toothed forceps never on bowel or vessels", "Misuse damages tissue and instruments."],
+      [1, "Describe decontamination: open the box locks and ratchets, clean, inspect, pack and autoclave (134 °C 3 min or 121 °C 15 min)", "Closed joints trap debris and stop steam reaching all surfaces."],
+      [1, "Include the instrument in the count", "Every instrument on the trolley must be counted."],
+    ]],
+  ]),
+
+  station({ slug: "periop-passing-instruments", title: "Passing instruments to the surgeon", category: "Instruments",
+    image: "/viva-periop/needle-holder.jpg",
+    scenario: "You are scrubbed for a laparotomy. Demonstrate how you pass a scalpel, artery forceps, scissors, a loaded needle holder and dissecting forceps to the surgeon." }, [
+    ["A. General rules", [
+      [1, "Anticipate the next instrument by following the operation", "A good scrub nurse has the instrument ready before it is asked for."],
+      [1, "Pass firmly into the surgeon's open palm so the surgeon need not look away from the wound", "A firm 'slap' lets the surgeon feel the instrument arrive without taking eyes off the field."],
+      [1, "Pass in the position of use, with tips/curve pointing the way it will be used", "The surgeon can use it without turning it over."],
+    ]],
+    ["B. Specific instruments", [
+      [2, "Scalpel: pass in a kidney dish (neutral zone) or handle first with blade down and away; announce 'sharp'", "Hand-to-hand passing of blades causes injuries."],
+      [1, "Ratcheted instruments (artery forceps, Allis, Babcock, Kocher's): pass closed on the first ratchet, rings into the palm, curve up", "The surgeon can open it with one hand."],
+      [1, "Scissors: pass closed, finger rings into the palm, tips curved in the direction of use", "Open scissors can cut the surgeon or drapes."],
+      [2, "Needle holder: needle clamped one-third from the swage, point facing up and towards the surgeon's thumb, suture end controlled", "The surgeon can start suturing at once and the loose suture does not drag across the field."],
+      [1, "Dissecting forceps: pass with tips closed and pointing down, handle towards the surgeon", "Held like a pen."],
+    ]],
+    ["C. Afterwards", [
+      [1, "Receive used instruments back, wipe them clean with a moist swab and return them to their place", "Blood dries on instruments and makes them sticky and hard to clean."],
+      [1, "Keep track of every instrument and needle for the count", "Nothing must be left in the patient."],
     ]],
   ]),
 ];
