@@ -518,7 +518,7 @@ export const MID_OSCE = [
       [1, "Monitor the baby, keep warm, support breastfeeding and explain to the mother; document", "Post-resuscitation care and communication."],
     ]],
   ]),
-  station(EMG, { slug: "mid-pph", title: "Management of postpartum haemorrhage", category: "Midwifery · Emergency",
+  station(EMG, { slug: "mid-pph", title: "Management of postpartum haemorrhage", category: "Midwifery · Emergencies",
     scenario: "Ten minutes after delivery Mrs J is bleeding heavily. Manage the situation." }, [
     ["Immediate actions", [
       [2, "Call for help and rub up the uterus (fundal massage)", "Uterine atony is the commonest cause."],
@@ -697,6 +697,307 @@ export const MID_OSCE = [
       [0.5, "Inform her of precautions and warning signs for each method (e.g. heavy bleeding, severe abdominal pain, missed pills)", "Safety and correct use."],
       [0.5, "Allow her to ask questions and answer them correctly", "Two-way communication."],
       [0.5, "Ask her questions to check her understanding and help her choose a method; arrange follow-up", "Confirms learning and supports her decision."],
+    ]],
+  ]),
+  station(ANC, { slug: "mid-booking-history", title: "Antenatal booking history and risk assessment", category: "Midwifery · Antenatal",
+    scenario: "Mrs A, 26 years, has come to book for antenatal care at 12 weeks. Take a booking history, calculate her expected date of delivery and identify any risk factors." }, [
+    OPEN,
+    ["Personal and social history", [
+      [1, "Name, age, address, occupation, education, marital status, religion and next of kin", "Age below 18 or above 35 is a risk factor; social details guide support and referral."],
+      [1, "Husband's occupation and support at home; ask privately about violence", "Domestic violence often starts or worsens in pregnancy."],
+    ]],
+    ["Present pregnancy", [
+      [2, "Ask the first day of the last menstrual period (LMP) and cycle regularity; calculate the EDD by Naegele's rule (LMP + 7 days − 3 months + 1 year)", "Accurate dating guides every later decision (growth, preterm, post-term)."],
+      [1, "Ask about bleeding, vomiting, fever, abdominal pain and drugs taken since conception", "Detects threatened abortion, hyperemesis, malaria and teratogen exposure."],
+    ]],
+    ["Obstetric history", [
+      [2, "Record gravidity and parity; for each pregnancy ask year, place, gestation, mode of delivery, complications, birth weight and whether the child is alive", "Previous caesarean, PPH, stillbirth, pre-eclampsia or obstructed labour raise the risk now."],
+    ]],
+    ["Medical, surgical, family and drug history", [
+      [1, "Ask about hypertension, diabetes, sickle cell disease, asthma, heart and kidney disease, HIV, TB, epilepsy and previous surgery", "Pre-existing disease needs joint care with a doctor."],
+      [1, "Ask about twins, diabetes, hypertension and congenital abnormalities in the family; drug allergies", "Family history raises some risks; allergies affect treatment."],
+    ]],
+    ["Booking examination and investigations", [
+      [1, "Weight, height, BP, pallor, oedema, breasts, heart and lungs", "Baseline values to compare against later visits."],
+      [1, "Request Hb/PCV, blood group and Rhesus, genotype, urinalysis, HIV, hepatitis B, syphilis (VDRL) and ultrasound", "Screening allows early treatment (e.g. PMTCT, anti-D)."],
+    ]],
+    ["Plan", [
+      [1, "Classify as low or high risk and refer high-risk women to a doctor", "Right care in the right place."],
+      [1, "Give routine drugs and advice: iron and folic acid, IPTp-SP from 13 weeks, tetanus-diphtheria vaccine, LLIN, danger signs, birth preparedness, next appointment", "Prevents anaemia, malaria and tetanus; prepares the family."],
+    ]],
+    CLOSE,
+  ]),
+  station(LAB, { slug: "mid-vaginal-exam", title: "Vaginal examination in labour", category: "Midwifery · Labour",
+    scenario: "Mrs B, G2P1 at term, has regular contractions. Perform a vaginal examination to assess progress and report your findings." }, [
+    OPEN,
+    ["Before the examination", [
+      [1, "Confirm the indication and exclude contraindications (antepartum bleeding or known placenta praevia)", "A VE in placenta praevia can cause torrential bleeding."],
+      [1, "Ask her to empty her bladder; perform an abdominal palpation first (descent in fifths)", "A full bladder hinders descent; abdominal findings are compared with the VE."],
+      [1, "Position her in the dorsal position with knees flexed and apart, covered", "Comfort and dignity."],
+    ]],
+    ["Aseptic technique", [
+      [1, "Wash hands and put on sterile gloves", "Prevents ascending infection."],
+      [1, "Swab the vulva front to back with antiseptic, using each swab once", "Clean to dirty."],
+      [1, "Inspect the vulva for discharge, bleeding, liquor, oedema, warts, FGM scars or varicosities", "Abnormal findings change management."],
+    ]],
+    ["Findings", [
+      [1, "Separate the labia and insert two lubricated fingers gently, between contractions", "Reduces discomfort."],
+      [2, "Assess the cervix: dilatation (cm), effacement, consistency and application to the presenting part", "Dilatation measures progress."],
+      [1, "Membranes intact or ruptured; colour of liquor (clear, meconium, blood)", "Meconium may mean fetal distress."],
+      [2, "Presenting part, position (sutures and fontanelles), station relative to the ischial spines, caput and moulding", "Detects malposition and obstruction."],
+      [1, "Assess the pelvis (sacral curve, spines, subpubic arch) and exclude cord prolapse", "Cord prolapse is an emergency."],
+    ]],
+    ["After", [
+      [1, "Listen to the fetal heart after the examination", "VE can occasionally cause cord compression or bradycardia."],
+      [1, "Explain findings to the woman and plot them on the partograph / Labour Care Guide", "She has a right to know; plotting shows progress."],
+    ]],
+    CLOSE,
+  ]),
+  station(LAB, { slug: "mid-labour-care-guide", title: "Using the WHO Labour Care Guide", category: "Midwifery · Labour",
+    scenario: "Mrs C is in active labour at 5 cm. Complete the WHO Labour Care Guide with the observations given, identify any alerts and state your actions." }, [
+    ["Starting the guide", [
+      [1, "Start the Labour Care Guide when the woman enters the active first stage (5 cm or more)", "The LCG replaced the 4 cm start of the old partograph."],
+      [1, "Record identification, parity, labour onset, ruptured membranes time and risk factors", "Context for decisions."],
+    ]],
+    ["Supportive care and baby", [
+      [1, "Record companion present, pain relief, oral fluids and posture (mobile / supine)", "Respectful care is part of the guide."],
+      [2, "Record baseline FHR and decelerations every 30 minutes (every 15 in the second stage), amniotic fluid, fetal position, caput and moulding", "FHR below 110 or 160 and above, or late decelerations, are alerts."],
+    ]],
+    ["Woman and labour progress", [
+      [1, "Record pulse, BP, temperature and urine (protein, acetone)", "Pulse below 60 or 120 and above, systolic BP below 80 or 140 and above, diastolic 90 and above, and temperature below 35 or 37.5 °C and above are alerts."],
+      [2, "Record contractions per 10 minutes and duration, cervical dilatation and descent of the head", "2 or fewer, or more than 5, contractions in 10 minutes is an alert."],
+      [2, "Compare time at each dilatation with the time limits (e.g. 5 cm ≥ 6 h, 6 cm ≥ 5 h, 7 cm ≥ 3 h, 8 cm ≥ 2.5 h, 9 cm ≥ 2 h)", "No progress for longer than these limits triggers review."],
+    ]],
+    ["Medication and decision", [
+      [1, "Record oxytocin, drugs and IV fluids given", "Complete record."],
+      [2, "Circle any value in the alert column, write the assessment and the plan (e.g. reposition, hydrate, call doctor), and review", "The LCG is a decision tool, not just a chart."],
+    ]],
+  ]),
+  station(LAB, { slug: "mid-placenta-exam", title: "Examination of the placenta and membranes", category: "Midwifery · Labour",
+    scenario: "The placenta has just been delivered. Examine it and report your findings." }, [
+    ["Preparation", [
+      [1, "Wear gloves and apron; place the placenta on a flat tray in good light", "Blood is infectious; good light shows defects."],
+    ]],
+    ["Membranes", [
+      [1, "Hold the placenta by the cord and let the membranes hang to identify the hole the baby passed through", "A torn rim may hide missing pieces."],
+      [2, "Check the amnion and chorion are complete; look for vessels running into the membranes that end abruptly (succenturiate lobe)", "A missing succenturiate lobe left in the uterus causes PPH and infection."],
+    ]],
+    ["Maternal surface", [
+      [2, "Check that all cotyledons are present and fit together; note any missing pieces, clots, infarcts or calcification", "Retained cotyledons cause PPH; old clots suggest abruption."],
+    ]],
+    ["Fetal surface and cord", [
+      [1, "Inspect the fetal surface and the cord insertion (central, eccentric, marginal / battledore, velamentous)", "Velamentous insertion risks vasa praevia."],
+      [1, "Count the cord vessels (2 arteries, 1 vein) and note length, knots and haematomas", "A single umbilical artery is linked with fetal abnormalities."],
+    ]],
+    ["Completion", [
+      [1, "Weigh the placenta (about one-sixth of the baby's weight) and estimate blood loss", "Very large or small placentas need comment."],
+      [1, "Report incomplete placenta immediately, dispose according to policy/culture and document", "Incomplete placenta needs exploration of the uterus."],
+    ]],
+  ]),
+  station(LAB, { slug: "mid-perineal-repair", title: "Episiotomy and repair of perineal tear", category: "Midwifery · Labour",
+    scenario: "Mrs D has delivered and has a second-degree tear. Repair it." }, [
+    OPEN,
+    ["Assessment", [
+      [2, "Inspect in good light with the woman in lithotomy; do a rectal examination to grade the tear (1st skin, 2nd muscle, 3rd/4th anal sphincter / mucosa)", "Third- and fourth-degree tears need a doctor and theatre."],
+      [1, "Check the uterus is contracted and bleeding is controlled before starting", "PPH takes priority."],
+    ]],
+    ["Preparation", [
+      [1, "Clean and drape; count swabs and needles; insert a tampon with tape above the apex if bleeding obscures", "Retained swabs are a serious error."],
+      [1, "Infiltrate 1% lignocaine (up to 10 ml), aspirating before injecting, and test effect", "Pain-free repair; aspiration avoids IV injection."],
+    ]],
+    ["Repair", [
+      [2, "Vaginal mucosa: start 1 cm above the apex with continuous absorbable suture down to the hymenal ring", "Anchoring above the apex controls bleeding vessels."],
+      [2, "Perineal muscles: interrupted or continuous sutures without leaving dead space", "Dead space collects blood (haematoma)."],
+      [1, "Skin: subcuticular or interrupted sutures, not too tight", "Tight sutures cause pain as oedema develops."],
+    ]],
+    ["Checks", [
+      [1, "Remove the tampon; rectal examination to ensure no sutures through the rectum; count swabs and needles", "A stitch in the rectum can cause a fistula."],
+      [1, "Advise on hygiene, pad changes, pain relief, pelvic floor exercises and signs of infection", "Promotes healing."],
+    ]],
+    CLOSE,
+  ]),
+  station(EMG, { slug: "mid-eclampsia-mgso4", title: "Management of eclampsia and magnesium sulphate", category: "Midwifery · Emergencies",
+    scenario: "Mrs E, 35 weeks, BP 170/112, has just had a fit. Manage the situation and give magnesium sulphate." }, [
+    ["Immediate care during the fit", [
+      [2, "Shout for help; do not leave her; place her on her left side and protect her from injury", "Left lateral position keeps the airway clear and protects the fetus."],
+      [1, "Clear the airway, give oxygen 4–6 L/min; do not put anything in her mouth", "Hypoxia worsens the outcome."],
+      [1, "Insert an IV cannula and take blood (FBC, platelets, LFTs, U&E, clotting, group and save)", "HELLP and DIC are complications."],
+    ]],
+    ["Magnesium sulphate (Pritchard regimen)", [
+      [2, "Loading dose: 4 g of 20% solution IV slowly over 5–20 minutes PLUS 10 g of 50% solution deep IM (5 g in each buttock with 1 ml 2% lignocaine)", "Magnesium is the drug of choice to stop and prevent fits."],
+      [1, "Maintenance: 5 g of 50% solution deep IM into alternate buttocks every 4 hours for 24 hours after delivery or the last fit", "Continues protection."],
+      [2, "Before each dose check: respiration ≥ 16/min, patellar reflexes present, urine output ≥ 30 ml/h (100 ml in 4 h)", "Magnesium toxicity causes respiratory arrest."],
+      [1, "Keep calcium gluconate 1 g (10 ml of 10%) IV ready as the antidote", "Reverses respiratory depression."],
+    ]],
+    ["Further care", [
+      [1, "Give an antihypertensive if diastolic ≥ 110 (e.g. hydralazine IV or nifedipine oral)", "Reduces the risk of stroke."],
+      [1, "Catheterise and keep a fluid balance chart (restrict to about 80 ml/h)", "Fluid overload causes pulmonary oedema."],
+      [1, "Plan delivery within 12 hours of the fit; monitor fetal heart", "Delivery is the cure."],
+      [1, "Record observations every 15–30 minutes and document all drugs and times", "Detects deterioration."],
+    ]],
+  ]),
+  station(EMG, { slug: "mid-shoulder-dystocia", title: "Management of shoulder dystocia (HELPERR)", category: "Midwifery · Emergencies",
+    scenario: "The head has delivered but the shoulders do not follow with gentle traction, and the head is pulled back against the perineum (turtle sign). Manage the situation." }, [
+    ["Recognition", [
+      [1, "Recognise shoulder dystocia: turtle sign and failure of the shoulders with routine traction; note the time the head delivered", "Brain damage can occur after about 5 minutes."],
+    ]],
+    ["HELPERR", [
+      [1, "H – call for Help (senior midwife, doctor, paediatrician); tell her to stop pushing", "Pushing impacts the shoulder further."],
+      [1, "E – Evaluate for episiotomy (to make room for internal manoeuvres)", "Shoulder dystocia is a bony problem, but space helps the hand."],
+      [2, "L – Legs: McRoberts manoeuvre (hyperflex the thighs onto the abdomen)", "Flattens the sacrum and frees most shoulders."],
+      [2, "P – suprapubic Pressure on the posterior aspect of the anterior shoulder (CPR-like, continuous then rocking) with gentle traction", "Adducts and rotates the shoulder under the pubis."],
+      [1, "E – Enter: internal rotational manoeuvres (Rubin II, Woods screw)", "Rotates the shoulders into the oblique diameter."],
+      [1, "R – Remove the posterior arm", "Reduces the shoulder diameter."],
+      [1, "R – Roll onto all fours (Gaskin manoeuvre)", "Changes pelvic dimensions and uses gravity."],
+    ]],
+    ["After delivery", [
+      [1, "Avoid fundal pressure and strong downward traction", "These cause brachial plexus injury and uterine rupture."],
+      [1, "Be ready for neonatal resuscitation and PPH; examine the baby for Erb's palsy and fractured clavicle", "Common complications."],
+      [1, "Document the times, manoeuvres, which shoulder was anterior and staff present; debrief the parents", "Legal record and support."],
+    ]],
+  ]),
+  station(EMG, { slug: "mid-cord-prolapse", title: "Management of cord prolapse", category: "Midwifery · Emergencies",
+    scenario: "During a vaginal examination after spontaneous rupture of membranes you feel the umbilical cord in the vagina. Manage the situation." }, [
+    ["Immediate actions", [
+      [2, "Call for help and note the time; do not remove your fingers — push the presenting part up off the cord", "Relieves compression of the cord."],
+      [1, "Handle the cord as little as possible; if outside the vagina, replace gently or wrap in warm saline-soaked gauze", "Handling and cold cause the vessels to spasm."],
+      [2, "Position: knee–chest or exaggerated Sims (left lateral with hips raised on a pillow)", "Gravity moves the fetus away from the cord."],
+      [1, "Alternatively fill the bladder with 500 ml saline through a catheter (clamp it)", "A full bladder lifts the presenting part and frees the midwife's hands."],
+    ]],
+    ["Further care", [
+      [1, "Listen to the fetal heart continuously", "Shows whether the fetus is compromised."],
+      [1, "Stop oxytocin; tocolysis (e.g. terbutaline) may be given if ordered", "Reduces contractions pressing on the cord."],
+      [2, "Arrange immediate delivery: caesarean section, or assisted vaginal delivery if fully dilated", "Delivery is the definitive treatment."],
+      [1, "Prepare for neonatal resuscitation; explain to the woman; document times and actions", "The baby may be hypoxic; record is vital."],
+    ]],
+  ]),
+  station(PUER, { slug: "mid-postnatal-exam", title: "Postnatal examination of the mother", category: "Midwifery · Postnatal",
+    scenario: "Mrs K delivered vaginally 2 days ago. Perform a postnatal examination and give advice." }, [
+    OPEN,
+    ["General", [
+      [1, "Ask how she feels, sleep, pain, mood, passing urine and bowels", "Detects retention, constipation and early depression."],
+      [1, "Check temperature, pulse, BP and pallor", "Fever suggests infection; high BP may mean postpartum pre-eclampsia."],
+    ]],
+    ["Head-to-toe (BUBBLE-HE)", [
+      [1, "Breasts: nipples, engorgement, signs of mastitis; observe a feed", "Breastfeeding problems are common in the first days."],
+      [2, "Uterus: fundal height (falls about 1 cm/day; not palpable by about 10–14 days), firmness and tenderness", "Slow involution suggests retained tissue or infection."],
+      [1, "Bladder and bowels", "Retention and constipation are common."],
+      [1, "Lochia: colour (rubra, serosa, alba), amount and smell", "Offensive or heavy lochia suggests infection or retained products."],
+      [1, "Episiotomy/perineum: oedema, redness, discharge, wound healing", "Early detection of infection or breakdown."],
+      [1, "Legs: Homans' sign, calf tenderness, swelling", "Detects deep vein thrombosis."],
+      [1, "Emotions: baby blues versus postnatal depression or psychosis", "Severe mood change needs referral."],
+    ]],
+    ["Advice", [
+      [1, "Nutrition, rest, hygiene, exclusive breastfeeding, family planning, immunisation for the baby and the 6-week check", "Prepares her for home."],
+      [1, "Danger signs: heavy bleeding, fever, offensive lochia, severe headache, fits, breathing difficulty, calf pain", "She must return immediately."],
+    ]],
+    CLOSE,
+  ]),
+  station(NB, { slug: "mid-essential-newborn-care", title: "Essential newborn care at birth and cord care", category: "Midwifery · Newborn",
+    scenario: "A healthy term baby has just been born and is crying. Give essential newborn care." }, [
+    ["First minutes", [
+      [2, "Dry the baby immediately and thoroughly, remove the wet cloth and place skin-to-skin on the mother's chest, covered with a cap", "Prevents hypothermia, the main early danger."],
+      [1, "Assess breathing and colour; note the APGAR score at 1 and 5 minutes", "Identifies babies needing help."],
+      [1, "Clamp and cut the cord after 1–3 minutes with sterile instruments; tie 2 cm from the skin", "Delayed clamping improves iron stores."],
+    ]],
+    ["Within the first hour", [
+      [1, "Support breastfeeding within the first hour", "Colostrum protects against infection."],
+      [1, "Apply chlorhexidine 7.1% gel to the cord stump (as per Nigerian guideline) and keep it clean and dry", "Reduces cord infection and neonatal deaths."],
+      [1, "Give tetracycline eye ointment and vitamin K 1 mg IM", "Prevents ophthalmia neonatorum and haemorrhagic disease."],
+    ]],
+    ["Examination and records", [
+      [1, "Weigh, measure head circumference and length, examine for abnormalities and check the anus", "Early detection of problems."],
+      [1, "Give birth doses of BCG, OPV0 and hepatitis B, or refer to the immunisation clinic", "Protects from birth."],
+      [1, "Delay the first bath for at least 24 hours; label the baby and document", "Bathing early causes hypothermia."],
+      [1, "Teach the mother danger signs: not feeding, fast breathing, fever or cold, convulsions, yellow palms/soles, red or pus-discharging cord", "Early care-seeking."],
+    ]],
+  ]),
+  station(NB, { slug: "mid-kangaroo-care", title: "Kangaroo mother care for a low-birth-weight baby", category: "Midwifery · Newborn",
+    scenario: "Baby L weighs 1.7 kg and is stable. Teach the mother kangaroo mother care." }, [
+    OPEN,
+    ["Eligibility", [
+      [1, "Confirm the baby is stable: breathing well without oxygen, no danger signs", "KMC is for stable small babies."],
+    ]],
+    ["Positioning", [
+      [2, "Baby in nappy, cap and socks only, placed upright between the mother's breasts, chest to chest, head turned to one side and slightly extended", "Skin contact keeps the baby warm; the head position keeps the airway open."],
+      [1, "Hold the baby with a binder/wrap firmly, with the top under the baby's ear; the mother's clothes cover both", "Secure and warm."],
+      [1, "Encourage continuous contact for as many hours as possible, day and night; others (father) can take turns", "Longer contact gives more benefit."],
+    ]],
+    ["Feeding and monitoring", [
+      [1, "Breastfeed every 2–3 hours; cup feed expressed milk if sucking is weak", "Small babies tire and need frequent feeds."],
+      [1, "Check temperature, breathing and colour; weigh daily (expect gain of 15–20 g/kg/day once established)", "Shows the baby is thriving."],
+    ]],
+    ["Advice", [
+      [1, "Teach danger signs: apnoea, cold, poor feeding, fast breathing, convulsions", "Prompt return to hospital."],
+      [1, "Explain benefits: warmth, breastfeeding, fewer infections, bonding, earlier discharge", "Motivates the mother."],
+    ]],
+    CLOSE,
+  ]),
+  station(FP, { slug: "mid-implant-insertion", title: "Insertion of a contraceptive implant", category: "Midwifery · Family planning",
+    scenario: "Mrs N has chosen a two-rod implant (Jadelle). Counsel her and insert it." }, [
+    OPEN,
+    ["Counselling and screening", [
+      [1, "Confirm her choice and that she is not pregnant (WHO pregnancy checklist or test)", "Implant is not inserted in pregnancy."],
+      [1, "Explain effectiveness (over 99%), duration (5 years for Jadelle, 3 years for Implanon), bleeding changes and quick return to fertility", "Informed choice improves continuation."],
+      [1, "Screen for contraindications: unexplained vaginal bleeding, current breast cancer, severe liver disease", "Safety."],
+    ]],
+    ["Insertion", [
+      [1, "Position the non-dominant arm, mark the site 8 cm above the medial epicondyle, in the groove between biceps and triceps", "Avoids nerves and vessels."],
+      [1, "Clean the skin, drape and infiltrate local anaesthetic along the insertion track", "Asepsis and pain control."],
+      [2, "Insert the trocar just under the skin (tenting it), advance and release each rod in a V shape, pointing towards the shoulder", "Subdermal placement makes removal easy."],
+      [1, "Feel both rods under the skin and show the woman", "Confirms correct insertion."],
+    ]],
+    ["After", [
+      [1, "Apply a band-aid and pressure bandage for 24–48 hours; keep dry", "Reduces bruising and infection."],
+      [1, "Give a card with the type, date and removal date; tell her to return with pain, pus, an expelled rod or if she wants removal", "Follow-up and her right to remove at any time."],
+    ]],
+    CLOSE,
+  ]),
+  station(FP, { slug: "mid-iucd-insertion", title: "Interval IUCD (Copper T 380A) insertion", category: "Midwifery · Family planning",
+    scenario: "Mrs O, para 3, has chosen the Copper T IUCD. Counsel her and insert it." }, [
+    OPEN,
+    ["Counselling and screening", [
+      [1, "Confirm she is not pregnant and screen for current pelvic infection, STI risk, unexplained bleeding and cervical cancer", "Insertion in infection causes PID."],
+      [1, "Explain: effective for up to 12 years, heavier periods at first, check the strings, return if pain, fever or missing strings", "Informed choice."],
+    ]],
+    ["Pelvic examination", [
+      [1, "Bimanual examination to find the size and position of the uterus", "Prevents perforation."],
+      [1, "Insert a speculum, inspect the cervix and clean it with antiseptic", "Asepsis."],
+    ]],
+    ["Insertion (no-touch technique)", [
+      [1, "Load the IUCD in the sterile package (arms folded into the tube)", "Keeps it sterile."],
+      [1, "Hold the cervix with a tenaculum and apply gentle traction; sound the uterus (usually 6–9 cm)", "Straightens the canal and measures depth."],
+      [1, "Set the blue depth gauge to the sound measurement", "Ensures fundal placement."],
+      [2, "Insert to the fundus, withdraw the insertion tube while holding the rod still to release the arms, then remove the rod and tube", "Correct fundal placement prevents expulsion."],
+      [1, "Cut the strings 3–4 cm from the cervix", "She can feel them; long strings irritate the partner."],
+    ]],
+    ["After", [
+      [1, "Watch for fainting or pain; teach how to check the strings; review after 3–6 weeks or after the next period", "Detects expulsion early."],
+    ]],
+    CLOSE,
+  ]),
+  station(ANC, { slug: "mid-health-talk-anc", title: "Health talk on danger signs in pregnancy and birth preparedness", category: "Midwifery · Antenatal",
+    scenario: "Give a health talk to a group of pregnant women at the antenatal clinic on danger signs and birth preparedness." }, [
+    ["Introduction", [
+      [0.5, "Greet the group, introduce yourself and the topic; seat them comfortably", "Good rapport improves learning."],
+      [0.5, "Ask what they already know", "Starts from what they know."],
+    ]],
+    ["Danger signs in pregnancy", [
+      [1, "Vaginal bleeding", "May mean abortion, placenta praevia or abruption."],
+      [1, "Severe headache, blurred vision, swelling of face and hands, fits", "Pre-eclampsia/eclampsia."],
+      [1, "Fever, severe abdominal pain, fast or difficult breathing", "Infection, malaria, abruption or heart failure."],
+      [1, "Reduced or absent fetal movements; leaking of fluid", "Fetal compromise; ruptured membranes."],
+      [0.5, "Go to the health facility immediately if any occurs", "Reduces the first delay."],
+    ]],
+    ["Birth preparedness and complication readiness", [
+      [1, "Choose a skilled attendant and the place of birth", "Skilled care reduces deaths."],
+      [1, "Save money, arrange transport, identify a blood donor and a companion", "Removes the first and second delays."],
+      [0.5, "Prepare clean items: wrappers, pads, baby clothes, soap", "Clean birth."],
+      [0.5, "Know the signs of labour: regular painful contractions, show, rupture of membranes", "Arrives in time."],
+    ]],
+    ["Conclusion", [
+      [0.5, "Use simple language and visual aids; allow questions", "Two-way communication."],
+      [0.5, "Ask questions to check understanding; summarise and thank them", "Confirms learning."],
     ]],
   ]),
 ];
