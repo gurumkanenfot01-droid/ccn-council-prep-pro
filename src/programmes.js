@@ -22,7 +22,7 @@ export const PROGRAMMES = {
   // Perioperative: same screens as Critical Care; its Study Notes come from supabase/seed_periop_study_notes.sql.
   periop: { name: "Perioperative Nursing", short: "Perioperative", icon: "🏥", color: "#0D5E45", bright: "#1E9C6E", unit: "Operating theatre", photos: [["/hero/periop-1.jpg", "center 30%"], ["/hero/periop-3.jpg", "center 30%"], ["/hero/periop-4.jpg", "center 25%"]], features: CCN_FEATURES },
   neph: { name: "Nephrology Nursing", short: "Nephrology", icon: "🩺", color: "#6E2350", bright: "#B0407F", unit: "Dialysis unit", features: { ...NEW_FEATURES, examRoom: true } },
-  onc: { name: "Oncology Nursing", short: "Oncology", icon: "🎗️", color: "#4A2F8A", bright: "#7E5BD0", unit: "Chemotherapy suite", photos: [["/hero/onc-1.jpg", "center 40%"]], features: NEW_FEATURES },
+  onc: { name: "Oncology Nursing", short: "Oncology", icon: "🎗️", color: "#4A2F8A", bright: "#7E5BD0", unit: "Chemotherapy suite", photos: [["/hero/onc-1.jpg", "center 40%"]], features: { ...NEW_FEATURES, learning: true } },
   // General (Basic) Nursing and Midwifery in one app (Basic Nursing curriculum, GNS codes) with a Midwifery section.
   gen: { name: "General Nursing & Midwifery", short: "Nursing & Midwifery", icon: "👩‍⚕️", color: "#8C2236", bright: "#D0455A", unit: "General ward", features: GEN_FEATURES },
   mid: { name: "Midwifery", short: "Midwifery", icon: "🤰", color: "#8E2A63", bright: "#D1508F", unit: "Labour ward", features: OWN_FEATURES },
