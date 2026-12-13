@@ -13,10 +13,11 @@ const OWN_LOADERS = {
   periop: () => import("../data/programmes/periopViva.js").then(m => ({ VIVA_ITEMS: m.PERIOP_VIVA_ITEMS, VIVA_ORAL: m.PERIOP_VIVA_ORAL })),
   gen: () => import("../data/programmes/genMidPractical.js").then(m => ({ VIVA_ITEMS: m.GEN_MID_VIVA, VIVA_ORAL: m.GEN_MID_ORAL })),
   mid: () => import("../data/programmes/genMidPractical.js").then(m => ({ VIVA_ITEMS: m.MID_VIVA, VIVA_ORAL: m.MID_ORAL })),
+  onc: () => import("../data/programmes/oncPractical.js").then(m => ({ VIVA_ITEMS: m.ONC_VIVA, VIVA_ORAL: m.ONC_ORAL })),
 };
 const OWN = OWN_LOADERS[PROGRAMME.id];
 const IS_OWN = !!OWN;
-const OWN_TAB = PROGRAMME.id === "periop" ? "Surgical instruments" : PROGRAMME.id === "anaes" ? "Anaesthetic equipment" : "Equipment";
+const OWN_TAB = PROGRAMME.id === "periop" ? "Surgical instruments" : PROGRAMME.id === "anaes" ? "Anaesthetic equipment" : PROGRAMME.id === "onc" ? "Oncology equipment" : "Equipment";
 
 // The photo booklet (57 instruments, photos, diagrams, 10-point answers) is
 // large, so it loads only when this screen opens.

@@ -5,9 +5,10 @@ import { TOPIC_GROUPS as ICU_GROUPS } from "../data/icuTopics.js";
 import { PERIOP_TOPIC_GROUPS } from "../data/programmes/periopTopics.js";
 import { GEN_MID_TOPICS, MID_TOPICS } from "../data/programmes/genMidPractical.js";
 import { ANAES_TOPIC_GROUPS } from "../data/programmes/anaesPractical.js";
+import { ONC_TOPICS } from "../data/programmes/oncPractical.js";
 import { PROGRAMME } from "../programmes.js";
 
-const OWN_TOPICS = { anaes: [ANAES_TOPIC_GROUPS, "Anaesthesia Topics Reference"], periop: [PERIOP_TOPIC_GROUPS, "Theatre Topics Reference"], gen: [GEN_MID_TOPICS, "Nursing & Midwifery Topics"], mid: [MID_TOPICS, "Midwifery Topics Reference"] }[PROGRAMME.id];
+const OWN_TOPICS = { anaes: [ANAES_TOPIC_GROUPS, "Anaesthesia Topics Reference"], periop: [PERIOP_TOPIC_GROUPS, "Theatre Topics Reference"], gen: [GEN_MID_TOPICS, "Nursing & Midwifery Topics"], mid: [MID_TOPICS, "Midwifery Topics Reference"], onc: [ONC_TOPICS, "Oncology Topics Reference"] }[PROGRAMME.id];
 const TOPIC_GROUPS = OWN_TOPICS ? OWN_TOPICS[0] : ICU_GROUPS;
 
 function GroupList({ onSelect }) {
