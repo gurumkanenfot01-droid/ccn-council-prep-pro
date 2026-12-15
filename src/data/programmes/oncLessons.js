@@ -8,6 +8,7 @@ import { ETHICS_LEGAL_LESSON } from "../lessons/ethicsLegalExplained.js";
 import { NURSING_PROCESS_LESSON } from "../lessons/nursingProcessPlanning.js";
 import { SURG_NUTRITION_LESSON } from "../lessons/surgicalNutrition.js";
 import { ONC_DEPTH_MODULE } from "./oncLessons2.js";
+import { ONC_NOTES_MODULE } from "./oncLessons3.js";
 
 const L = (id, title, summary, minutes, blocks) => ({ id: "onc-" + id, title, summary, minutes, blocks });
 
@@ -478,6 +479,7 @@ export const ONC_LEARNING_MODULES = [
     lessons: [ONC_BASICS_LESSON, ONC_EMERGENCIES_LESSON, ONC_SCREENING_LESSON, ONC_CHEMO_LESSON, ONC_SAFE_HANDLING_LESSON, ONC_OTHER_TREATMENTS_LESSON, ONC_SIDE_EFFECTS_LESSON, ONC_COMMON_CANCERS_LESSON, ONC_PALLIATIVE_LESSON],
   },
   ONC_DEPTH_MODULE,
+  ONC_NOTES_MODULE,
   {
     id: "onc-related", title: "Related Nursing Lessons", icon: "🩺",
     description: "Lessons from the wider app that oncology nurses need: sepsis, anaphylaxis, blood and transfusion, nutrition, ethics and the nursing process.",
