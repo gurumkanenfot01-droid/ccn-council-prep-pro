@@ -3,10 +3,19 @@ import { supabase } from "./supabase.js";
 
 const PAYSTACK_PUBLIC_KEY = import.meta.env.VITE_PAYSTACK_PUBLIC_KEY;
 
+// Holiday prices on every app until 1 January 2027 00:00 (Nigeria time), then
+// the normal prices return by themselves. The payment Edge Functions accept the
+// offer amounts only for payments made before the offer ends (plus a day's grace).
+export const OFFER_ENDS = new Date("2027-01-01T00:00:00+01:00");
+export const OFFER_ON = Date.now() < OFFER_ENDS.getTime();
+const NORMAL = { "6month": 4000, "1year": 8000 };
+const OFFER = { "6month": 2000, "1year": 4000 };
+const naira = OFFER_ON ? OFFER : NORMAL;
 export const PLANS = {
-  "6month": { label: "6 Months", amountKobo: 400000, amountNaira: 4000 },
-  "1year": { label: "1 Year", amountKobo: 800000, amountNaira: 8000 },
+  "6month": { label: "6 Months", amountKobo: naira["6month"] * 100, amountNaira: naira["6month"], normalNaira: NORMAL["6month"] },
+  "1year": { label: "1 Year", amountKobo: naira["1year"] * 100, amountNaira: naira["1year"], normalNaira: NORMAL["1year"] },
 };
+export const PRICE_TEXT = `₦${PLANS["6month"].amountNaira.toLocaleString()} for 6 months or ₦${PLANS["1year"].amountNaira.toLocaleString()} for 1 year`;
 
 let scriptPromise = null;
 function loadPaystackScript() {

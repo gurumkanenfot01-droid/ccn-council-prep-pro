@@ -3,6 +3,7 @@ import { ClipboardCheck, Copy, Check, ExternalLink, Crown, Lock, Unlock, UserRou
 import { Card, SectionHeader, useApp } from "../ui/kit.jsx";
 import { PROGRAMME_ID } from "../programmes.js";
 import { supabase } from "../lib/supabase.js";
+import { PRICE_TEXT } from "../lib/paystack.js";
 
 // The separate Exam Room website (timed, supervised mock exams). Students sign
 // up here with their programme and name, get an access code at once, and open
@@ -104,7 +105,7 @@ export default function ExamRoomScreen({ go }) {
               ) : (
                 <>
                   <strong>Free access:</strong> Days 1 to 3 ({reg.free_exams} exam{reg.free_exams === 1 ? "" : "s"}).
-                  {" "}Subscribe (₦4,000 for 6 months or ₦8,000 for 1 year) to unlock all {reg.all_exams} exams. Your Exam Room unlocks as soon as your payment is confirmed.
+                  {" "}Subscribe ({PRICE_TEXT}) to unlock all {reg.all_exams} exams. Your Exam Room unlocks as soon as your payment is confirmed.
                   <div style={{ display: "flex", gap: 10, marginTop: 12, flexWrap: "wrap" }}>
                     <button onClick={() => go("subscribe")} className="press" style={{ display: "flex", alignItems: "center", gap: 6, padding: "10px 16px", borderRadius: 12, border: "none", background: t.navy, color: "#fff", fontWeight: 700, fontSize: 14, cursor: "pointer" }}>
                       <Crown size={16} /> Subscribe to unlock all
