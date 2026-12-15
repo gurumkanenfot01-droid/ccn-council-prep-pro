@@ -15,10 +15,11 @@ const OWN_LOADERS = {
   periop: () => import("../data/programmes/periopOsce.js").then(m => ({ procedures: m.PERIOP_OSCE_PROCEDURES, keyPoints: m.PERIOP_OSCE_KEY_POINTS, tips: m.PERIOP_OSCE_TIPS })),
   gen: () => import("../data/programmes/genMidPractical.js").then(m => ({ procedures: m.GEN_MID_OSCE, keyPoints: m.GEN_MID_KEY_POINTS, tips: m.GEN_MID_TIPS })),
   mid: () => import("../data/programmes/genMidPractical.js").then(m => ({ procedures: m.MID_OSCE, keyPoints: m.MID_KEY_POINTS, tips: m.MID_OSCE_TIPS })),
+  onc: () => import("../data/programmes/oncPractical.js").then(m => ({ procedures: m.ONC_OSCE, keyPoints: m.ONC_OSCE_KEY_POINTS, tips: m.ONC_OSCE_TIPS })),
 };
 const OWN = OWN_LOADERS[PROGRAMME.id];
 const IS_OWN = !!OWN;
-const OWN_HEADING = PROGRAMME.id === "periop" ? "THEATRE CHECKLISTS WITH MARKS" : PROGRAMME.id === "anaes" ? "ANAESTHESIA CHECKLISTS WITH MARKS" : "PRACTICAL CHECKLISTS WITH MARKS";
+const OWN_HEADING = PROGRAMME.id === "periop" ? "THEATRE CHECKLISTS WITH MARKS" : PROGRAMME.id === "anaes" ? "ANAESTHESIA CHECKLISTS WITH MARKS" : PROGRAMME.id === "onc" ? "ONCOLOGY CHECKLISTS WITH MARKS" : "PRACTICAL CHECKLISTS WITH MARKS";
 
 // Maps procedure slug -> substring to match against question "topic" (e.g. "OSCE: BLS / CPR")
 const TOPIC_MATCH = {
