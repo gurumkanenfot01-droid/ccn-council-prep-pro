@@ -24,7 +24,7 @@ const CLOSE = ["Completion", [
 
 const SCR = "Oncology · Prevention, Screening & Diagnosis", CHEMO = "Oncology · Chemotherapy & Safe Handling",
   SIDE = "Oncology · Side Effects & Symptom Management", EMERG = "Oncology · Oncologic Emergencies", PALL = "Oncology · Palliative & End-of-Life Care",
-  VAN = "Oncology · Vascular Access & Nutrition", GI = "Oncology · Common Cancers", HAEM = "Oncology · Haematological Cancers & Transplant", PSY = "Oncology · Psychosocial Care, Ethics & Research";
+  VAN = "Oncology · Vascular Access & Nutrition", GI = "Oncology · Common Cancers", HAEM = "Oncology · Haematological Cancers & Transplant", PSY = "Oncology · Psychosocial Care, Ethics & Research", RAD = "Oncology · Radiotherapy, Surgery & Other Treatments";
 
 export const ONC_OSCE = [
   station(CHEMO, { slug: "onc-iv-chemo", title: "Safe administration of IV chemotherapy (peripheral vesicant)", category: "Chemotherapy",
@@ -324,9 +324,132 @@ export const ONC_OSCE = [
       [1, "Document what was said and who was present; inform the team", "Continuity of communication."],
     ]],
   ]),
+  station(HAEM, { slug: "onc-monoclonal-infusion", title: "First infusion of a monoclonal antibody (rituximab) and infusion reaction", category: "Chemotherapy",
+    scenario: "Mr L with non-Hodgkin lymphoma is due his first rituximab infusion. Prepare, give it and show what you would do if he develops rigors and wheeze." }, [
+    OPEN,
+    ["Preparation", [
+      [1, "Check consent, prescription, protocol, weight/BSA and hepatitis B status", "Rituximab can reactivate hepatitis B."],
+      [2, "Give premedication 30–60 minutes before as prescribed: paracetamol, antihistamine and steroid", "Reduces infusion reactions, which are commonest with the first dose."],
+      [1, "Record baseline temperature, pulse, BP, RR and SpO₂; ensure emergency drugs and oxygen are ready", "Baseline and readiness for anaphylaxis."],
+    ]],
+    ["Administration", [
+      [1, "Two-nurse check of patient, drug, dose and rate", "Prevents errors."],
+      [2, "Start slowly (e.g. 50 mg/h) and increase in steps every 30 minutes as per protocol if no reaction", "Gradual escalation reduces reaction severity."],
+      [1, "Record observations before each rate increase and stay close to the patient", "Reactions often occur in the first 1–2 hours."],
+    ]],
+    ["Managing a reaction", [
+      [2, "At fever, rigors, flushing, wheeze or hypotension: STOP the infusion, keep the line open with saline, call for help", "Removes the trigger and maintains IV access."],
+      [2, "Assess ABC; give oxygen, and adrenaline 0.5 mg IM for anaphylaxis, plus antihistamine, steroid and fluids as prescribed", "Treats the reaction."],
+      [1, "Once fully recovered, restart at half the previous rate if the doctor agrees; document and report", "Many patients complete treatment safely."],
+    ]],
+    CLOSE,
+  ]),
+  station(CHEMO, { slug: "onc-discharge-teaching", title: "Discharge teaching after chemotherapy (including oral chemotherapy)", category: "Patient education",
+    scenario: "Mrs M is going home after her first cycle of chemotherapy with capecitabine tablets. Give her discharge teaching." }, [
+    OPEN,
+    ["Medicines", [
+      [2, "Explain how and when to take capecitabine (with food, twice daily, 12 hours apart), what to do with missed doses (do not double) and storage away from children", "Correct use is vital for oral chemotherapy."],
+      [1, "Handle tablets with clean hands or gloves; do not crush; return unused tablets to pharmacy", "Protects carers."],
+      [1, "Take antiemetics regularly as prescribed", "Prevents nausea rather than chasing it."],
+    ]],
+    ["When to call immediately", [
+      [2, "Temperature 38 °C or above, shivering or feeling unwell — call the 24-hour line and come in", "Neutropenic sepsis is an emergency."],
+      [1, "Diarrhoea 4 or more times a day, mouth ulcers stopping eating, painful red palms/soles, bleeding, chest pain or breathlessness", "Early dose interruption prevents severe toxicity."],
+    ]],
+    ["Self-care", [
+      [1, "Hand hygiene, food safety, avoid sick contacts, mouth care with soft brush and saline", "Reduces infection."],
+      [1, "Use condoms and contraception; body fluid precautions for 48 hours", "Protects partner and prevents pregnancy."],
+      [1, "Rest balanced with light activity; good fluids and nutrition", "Reduces fatigue and dehydration."],
+    ]],
+    ["Check understanding", [
+      [1, "Give written information and the emergency phone number; ask her to repeat key points (teach-back)", "Confirms understanding."],
+    ]],
+    CLOSE,
+  ]),
+  station(PALL, { slug: "onc-paracentesis", title: "Assisting with abdominal paracentesis for malignant ascites", category: "Procedures",
+    scenario: "Mrs N with ovarian cancer has tense ascites causing breathlessness. The doctor will perform paracentesis. Prepare and care for her." }, [
+    OPEN,
+    ["Before", [
+      [1, "Ask her to empty her bladder", "Reduces the risk of bladder puncture."],
+      [1, "Check clotting and platelets as requested; measure weight and abdominal girth; record baseline vital signs", "Safety and a baseline for comparison."],
+      [1, "Position semi-recumbent or slightly to the side; prepare sterile trolley, local anaesthetic and drainage bag", "Comfort and readiness."],
+    ]],
+    ["During", [
+      [1, "Assist with aseptic technique and support the patient", "Prevents infection; reduces anxiety."],
+      [2, "Monitor pulse, BP and how she feels; drain at the rate and maximum volume prescribed", "Large rapid drainage can cause hypotension."],
+    ]],
+    ["After", [
+      [1, "Secure the drain/dressing; observe for leakage, bleeding, pain or fever", "Detects complications."],
+      [1, "Record volume and colour of fluid; send samples if requested", "Documentation and diagnosis."],
+      [1, "Repeat weight and girth; assess breathing and comfort", "Evaluates benefit."],
+    ]],
+    CLOSE,
+  ]),
+  station(HAEM, { slug: "onc-bone-marrow-assist", title: "Assisting with bone marrow aspiration and trephine", category: "Procedures",
+    scenario: "Mr O, suspected leukaemia, is having a bone marrow aspirate and trephine. Prepare him and assist the doctor." }, [
+    OPEN,
+    ["Before", [
+      [1, "Explain the procedure, that pressure and brief sharp pain may be felt; check consent", "Reduces anxiety."],
+      [1, "Check platelets and clotting; offer analgesia or sedation as prescribed", "Reduces bleeding and pain."],
+      [1, "Position on the side with knees drawn up (posterior iliac crest)", "Gives access to the site."],
+    ]],
+    ["During", [
+      [1, "Assist with aseptic preparation and local anaesthetic; hand equipment", "Infection prevention."],
+      [1, "Support and talk to the patient; tell him before each step", "Comfort and cooperation."],
+      [1, "Label slides and specimen pots correctly at the bedside and send promptly", "Specimen errors delay diagnosis."],
+    ]],
+    ["After", [
+      [2, "Apply firm pressure for 5–10 minutes (longer if platelets low), then a pressure dressing; lie on the back for 30–60 minutes", "Prevents bleeding and haematoma."],
+      [1, "Observe the site and vital signs; advise to keep dry for 24 hours and report bleeding, fever or increasing pain", "Detects complications."],
+    ]],
+    CLOSE,
+  ]),
+  station(RAD, { slug: "onc-brachytherapy-care", title: "Care of a patient with a sealed radioactive source (brachytherapy)", category: "Radiotherapy",
+    scenario: "Mrs P has intracavitary brachytherapy applicators in place for cervical cancer. Plan and give her nursing care safely." }, [
+    ["Preparation", [
+      [1, "Check the room has a radiation warning sign, lead shield, long-handled forceps and lead container", "Readiness for safe care and source dislodgement."],
+      [1, "Wear your dosimeter badge; confirm you are not pregnant", "Monitors exposure; protects a fetus."],
+    ]],
+    ["Care using time, distance, shielding", [
+      [2, "Plan care in advance and work quickly; stand behind the shield or at the foot of the bed where possible", "Reduces dose received."],
+      [1, "Maintain flat bed rest; log roll for pressure care; keep catheter draining", "Keeps applicators in place."],
+      [1, "Check applicator position and vaginal packing each shift; report displacement", "Displacement changes the dose delivered."],
+      [1, "Low-residue diet and analgesia; anti-embolism measures", "Prevents bowel movement and DVT."],
+    ]],
+    ["Visitors and emergencies", [
+      [1, "Restrict visitors' time and distance; no pregnant women or children", "Protects them."],
+      [2, "If a source falls out, pick it up only with long-handled forceps into the lead container and inform the physicist", "Never touch with hands."],
+    ]],
+    ["After removal", [
+      [1, "Confirm with a survey that all sources are removed; explain expected discharge and the use of vaginal dilators", "Safety and long-term care."],
+      [1, "Document care and any incidents", "Legal record."],
+    ]],
+  ]),
+  station(PALL, { slug: "onc-last-offices", title: "Last offices (care after death)", category: "Palliative care",
+    scenario: "Mr Q has died peacefully on the ward with his family present. Perform last offices." }, [
+    ["Preparation", [
+      [1, "Confirm death has been verified and documented according to policy", "Legal requirement."],
+      [1, "Allow the family time with him; ask about religious and cultural wishes (e.g. washing by family, timing of burial)", "Respect for beliefs and dignity."],
+      [1, "Wear gloves and apron; use cytotoxic precautions if chemotherapy within 48 hours", "Protects staff."],
+    ]],
+    ["Care of the body", [
+      [1, "Lay the body flat, straighten limbs, close eyes and support the jaw", "Before stiffening occurs."],
+      [1, "Remove lines and drains as policy (leave if referred to the coroner/police); cover wounds", "Respect and safety."],
+      [1, "Wash and dress as wishes allow; comb hair; replace dentures if possible", "Dignity and appearance for the family."],
+      [1, "Label the body with identification as per policy; wrap in a sheet", "Correct identification."],
+    ]],
+    ["Belongings and documentation", [
+      [1, "List valuables and property with a witness and hand to the family or store securely", "Prevents loss and disputes."],
+      [1, "Complete documentation and inform relevant staff and services", "Legal record and continuity."],
+      [1, "Support the family, give bereavement information and take care of staff wellbeing", "Grief support."],
+    ]],
+  ]),
 ];
 
 export const ONC_OSCE_KEY_POINTS = [
+  ["Brachytherapy", "Flat bed rest, time-distance-shielding, no pregnant staff or child visitors, forceps and lead pot for a loose source."],
+  ["Monoclonal antibody first dose", "Premedicate, start slowly and escalate, stop at first reaction, adrenaline for anaphylaxis."],
+  ["Last offices", "Verify death, respect cultural wishes, cytotoxic precautions within 48 h, label, list property, support family."],
   ["Vesicant administration", "Fresh cannula in a large forearm vein, check blood return every 2–5 ml, vesicant first, patient reports any pain, stop at once if suspected."],
   ["Extravasation", "Stop, leave cannula, aspirate, remove; cold for anthracyclines, warm for vincas; elevate, mark, photograph, document, follow up."],
   ["Febrile neutropenia", "Temperature ≥ 38 °C after chemotherapy = emergency; cultures and IV antibiotics within 1 hour."],
@@ -361,6 +484,14 @@ export const ONC_VIVA = number([
   item("Vascular access", "🧷", "Skin-tunnelled central catheter (Hickman line)", "“This is a skin-tunnelled central venous catheter, also called a Hickman line.”", "A silicone catheter tunnelled under the chest skin with a Dacron cuff that anchors it; one to three external lumens with clamps.", ["Months of chemotherapy, stem cell transplant, blood products, TPN, frequent blood samples"], ["Aseptic access, scrub the hub, flush each lumen with saline push–pause, clamp; weekly dressing and connector change"], ["Watch for exit-site and tunnel infection, blockage, thrombosis and catheter damage; keep clamps closed when not in use"], [["What is the cuff for?", "Tissue grows into it, anchoring the line and forming a barrier to infection."], ["What do you do if the catheter cracks?", "Clamp it between the damage and the patient, cover with sterile gauze and inform the doctor."]]),
   item("Stoma care", "👝", "Stoma appliances (colostomy, ileostomy and urostomy bags)", "“These are stoma appliances, used to collect output from a colostomy, ileostomy or urostomy.”", "One-piece or two-piece bags with an adhesive flange; closed (colostomy), drainable (ileostomy) or with a tap (urostomy).", ["Collecting stool or urine after bowel or bladder surgery"], ["Measure the stoma, cut the flange 2–3 mm larger, clean with warm water, dry and apply from the bottom up"], ["Empty when one-third full; protect skin; report a dusky stoma, retraction or high output"], [["Which stoma needs a bag with a tap?", "A urostomy (ileal conduit)."], ["Which stoma has the highest risk of dehydration?", "An ileostomy."]]),
   item("Palliative care", "🍼", "Gastrostomy (PEG) tube", "“This is a percutaneous endoscopic gastrostomy (PEG) tube, used for long-term feeding.”", "A tube passing through the abdominal wall into the stomach, held by an internal bumper and external fixation plate.", ["Feeding patients who cannot swallow safely, e.g. head and neck or oesophageal cancer"], ["Check position, flush with water before and after feeds and drugs, feed with the patient sitting up at 30–45°"], ["Rotate and advance the tube daily once healed (if allowed), clean the site, watch for infection, leakage and blockage"], [["Why sit the patient up during feeds?", "To reduce the risk of reflux and aspiration pneumonia."]]),
+  item("Chemotherapy", "🎈", "Elastomeric infusion pump", "“This is an elastomeric pump, a disposable balloon pump used to give continuous infusions at home.”", "A balloon reservoir inside a protective shell that pushes fluid through a flow restrictor at a set rate; no electricity needed.", ["46-hour 5-FU infusions in colorectal cancer; continuous antibiotics"], ["Fill and connect in the unit; keep close to body temperature; the balloon shrinks as it empties"], ["Teach patients not to cool or squeeze it, to keep the line unkinked and what to do if it leaks; disconnect when empty"], [["Why must it stay at body temperature?", "Temperature changes the flow rate — cold slows it, heat speeds it."]]),
+  item("Procedures", "🦴", "Bone marrow aspiration and trephine needles", "“These are bone marrow aspiration and trephine needles, used to sample bone marrow.”", "Strong hollow needles with an inner stylet: the aspiration needle draws liquid marrow; the trephine (e.g. Jamshidi) removes a core of bone.", ["Diagnosing leukaemia, lymphoma and myeloma; staging; checking response"], ["Posterior iliac crest under local anaesthetic, patient on the side; slides made at the bedside"], ["Check platelets and clotting; firm pressure afterwards; observe for bleeding"], [["What is the usual site in adults?", "The posterior iliac crest."]]),
+  item("Radiotherapy", "🪪", "Personal dosimeter badge", "“This is a personal dosimeter badge, used to measure a worker's radiation exposure.”", "A small badge (film, TLD or electronic) worn on the trunk, read monthly or quarterly.", ["Staff working with sealed or unsealed sources and in radiotherapy units"], ["Wear on the chest or waist, under any lead apron; do not share or leave it in radiation areas"], ["Results are reviewed against dose limits; high readings are investigated"], [["Does the badge protect the wearer?", "No. It only measures exposure; protection comes from time, distance and shielding."]]),
+  item("Side effects", "🧊", "Scalp cooling cap", "“This is a scalp cooling cap, used to reduce hair loss during some chemotherapy.”", "A cap through which cold coolant circulates, connected to a refrigeration unit.", ["Reducing alopecia with drugs such as taxanes and anthracyclines in solid tumours"], ["Wet the hair, fit snugly, start before the infusion, continue during and for a set time after"], ["Not used in blood cancers or scalp metastases; may cause headache and cold discomfort"], [["Why is it not used in leukaemia?", "Cancer cells may be circulating in the scalp and would be protected from the drug."]]),
+  item("Procedures", "🫁", "Underwater seal chest drain", "“This is an underwater seal chest drainage system, used to drain air or fluid from the pleural space.”", "Chest tube connected to a collection bottle with a water seal that lets air and fluid out but not back in.", ["Malignant pleural effusion, pneumothorax; before pleurodesis"], ["Keep the bottle below chest level and upright; check swinging, bubbling and drainage; do not clamp routinely"], ["Record drainage; watch for re-expansion pulmonary oedema with fast drainage; analgesia"], [["Why keep the bottle below the chest?", "To prevent fluid and air flowing back into the pleural space."]]),
+  item("Palliative care", "🩹", "Fentanyl transdermal patch", "“This is a fentanyl patch, a strong opioid absorbed through the skin over 72 hours.”", "An adhesive patch releasing fentanyl at a steady rate (micrograms per hour).", ["Stable cancer pain in patients who cannot swallow or have constipation from morphine"], ["Apply to clean, dry, hairless skin; rotate sites; change every 72 hours; fold and dispose safely"], ["Takes 12–24 hours to work; heat (fever, hot water bottles) increases absorption; not for unstable pain"], [["How often is the patch changed?", "Every 72 hours (3 days)."]]),
+  item("Palliative care", "🔘", "Patient-controlled analgesia (PCA) pump", "“This is a PCA pump, which lets the patient give himself small doses of opioid by pressing a button.”", "A programmable pump with a bolus dose, lockout time and hourly limit, and a patient handset.", ["Severe pain after surgery, mucositis after stem cell transplant"], ["Program with two-nurse check; only the patient presses the button; monitor pain, sedation and RR"], ["Watch for respiratory depression; naloxone available; family must not press the button"], [["Why must relatives not press the button?", "Only an awake patient pressing it prevents overdose — sedation stops further doses."]]),
+  item("Procedures", "🧪", "Paracentesis (ascitic drain) set", "“This is an abdominal paracentesis set, used to drain ascitic fluid.”", "A sterile pack with a cannula or pigtail drain, connector, three-way tap and drainage bag.", ["Relieving tense malignant ascites causing pain and breathlessness"], ["Empty bladder, aseptic insertion under local anaesthetic, drain at the prescribed rate"], ["Monitor BP and pulse, record volume, watch for leakage and infection"], [["What must the patient do before the procedure?", "Empty the bladder to avoid puncturing it."]]),
 ]);
 
 export const ONC_ORAL = [
@@ -384,6 +515,24 @@ export const ONC_ORAL = [
     ["What must always be prescribed with regular opioids?", "A laxative."],
     ["What is total pain?", "Pain with physical, psychological, social and spiritual parts (Cicely Saunders)."],
     ["How do you manage noisy secretions in a dying patient?", "Reposition, explain to the family, give hyoscine butylbromide; avoid deep suction."],
+  ] },
+  { title: "Pharmacology and calculations", qa: [
+    ["How do vinca alkaloids and taxanes work?", "Both act on microtubules in M phase — vincas stop them forming, taxanes freeze them — so the cell cannot divide."],
+    ["State the Calvert formula.", "Carboplatin dose (mg) = target AUC × (GFR + 25)."],
+    ["Calculate the dose for BSA 1.7 m² at 100 mg/m².", "1.7 × 100 = 170 mg."],
+    ["Convert 60 mg oral morphine per day to SC.", "About 30 mg SC over 24 hours (divide by 2)."],
+  ] },
+  { title: "Radiotherapy and safety", qa: [
+    ["What are the principles of radiation protection?", "Time, distance and shielding — ALARA."],
+    ["What is the unit of absorbed dose?", "The gray (Gy): 1 joule per kg."],
+    ["Is a patient radioactive after external beam radiotherapy?", "No. Only sealed sources in place or unsealed sources (e.g. iodine-131) make the patient a source."],
+    ["What do you do if a brachytherapy source falls out?", "Do not touch it; pick it up with long-handled forceps, place it in the lead container and inform the physicist."],
+  ] },
+  { title: "Specific cancers", qa: [
+    ["What is triple assessment?", "Clinical examination, imaging and tissue biopsy of a breast lump."],
+    ["Name three AIDS-defining cancers.", "Kaposi sarcoma, non-Hodgkin lymphoma and invasive cervical cancer."],
+    ["Which tumour marker follows a molar pregnancy?", "β-hCG."],
+    ["What are the CRAB features of myeloma?", "High calcium, renal failure, anaemia and bone lesions."],
   ] },
 ];
 
@@ -422,5 +571,32 @@ export const ONC_TOPICS = [
     { title: "Screening", summary: "Who and when.", points: ["HPV vaccine: girls 9–14", "Cervical screening from 30 (25 if HIV-positive)", "Breast self-exam: a week after the period starts", "Liver: ultrasound + AFP 6-monthly in hepatitis B"] },
     { title: "Palliative care", summary: "Doses and rules.", points: ["Breakthrough morphine ≈ 1/6 of 24-h dose", "Oral to SC morphine: divide by 2", "Syringe driver over 24 hours; check 4-hourly", "Respiratory depression: RR < 8/min → naloxone"] },
     { title: "Safe handling", summary: "Protect yourself.", points: ["Body fluid precautions for 48 hours", "Change chemo gloves about every 30 minutes", "Skin/eye exposure: wash or irrigate 15 minutes"] },
+  ] },
+  { id: "onc-regimens", title: "Common Regimens", icon: "🧪", kind: "topics", topics: [
+    { title: "AC → T (breast)", summary: "Doxorubicin + cyclophosphamide, then a taxane.", points: ["Every 2–3 weeks × 4, then paclitaxel/docetaxel", "Watch: heart, neutropenia, neuropathy, alopecia"] },
+    { title: "R-CHOP (non-Hodgkin lymphoma)", summary: "Rituximab, cyclophosphamide, doxorubicin, vincristine, prednisolone.", points: ["Every 21 days × 6", "Watch: infusion reactions, TLS, neuropathy, hepatitis B reactivation"] },
+    { title: "ABVD (Hodgkin lymphoma)", summary: "Doxorubicin, bleomycin, vinblastine, dacarbazine.", points: ["Days 1 and 15 every 28 days", "Watch: lung toxicity (bleomycin), heart, nausea"] },
+    { title: "BEP (testicular cancer)", summary: "Bleomycin, etoposide, cisplatin.", points: ["Very high cure rate", "Hydration, magnesium, hearing, lung checks; sperm banking first"] },
+    { title: "FOLFOX / CAPOX (colorectal)", summary: "5-FU or capecitabine with oxaliplatin and folinic acid.", points: ["46-hour pump for 5-FU", "Watch: cold-induced neuropathy, diarrhoea, hand–foot syndrome"] },
+    { title: "Weekly cisplatin + radiotherapy (cervix, head and neck)", summary: "Chemoradiation.", points: ["Cisplatin 40 mg/m² weekly", "Hydration, kidney function, antiemetics, mucositis/skin care"] },
+    { title: "Carboplatin + paclitaxel (ovary, lung)", summary: "Every 21 days.", points: ["Carboplatin by Calvert formula", "Watch: hypersensitivity, neuropathy, low platelets"] },
+  ] },
+  { id: "onc-markers-labs", title: "Tumour Markers & Blood Results", icon: "🩸", kind: "topics", topics: [
+    { title: "Tumour markers", summary: "Mainly for monitoring.", points: ["PSA — prostate", "CA-125 — ovary", "AFP — liver, germ cell", "β-hCG — GTD, germ cell", "CEA — colorectal", "CA 19-9 — pancreas", "CA 15-3 — breast"] },
+    { title: "Full blood count", summary: "Before every cycle.", points: ["Hb men 13–17, women 12–15 g/dl", "WCC 4–11 × 10⁹/L", "Neutrophils 2–7.5 × 10⁹/L", "Platelets 150–400 × 10⁹/L", "ANC = WCC × (% neutrophils + % bands)"] },
+    { title: "Electrolytes", summary: "Emergencies show here first.", points: ["K 3.5–5.0 (high in TLS)", "Na 135–145 (low in SIADH)", "Corrected Ca 2.2–2.6 (high in bone metastases)", "Mg 0.7–1.0 (low after cisplatin)", "Phosphate high and Ca low in TLS"] },
+  ] },
+  { id: "onc-toxicity-organ", title: "Toxicity by Organ", icon: "🫀", kind: "topics", topics: [
+    { title: "Heart", summary: "Monitor with echo.", points: ["Doxorubicin and other anthracyclines (lifetime limit)", "Trastuzumab", "5-FU (coronary spasm, chest pain)"] },
+    { title: "Lungs", summary: "Report cough and breathlessness.", points: ["Bleomycin (fibrosis)", "Methotrexate (pneumonitis)", "Checkpoint inhibitors (pneumonitis)", "Chest radiotherapy"] },
+    { title: "Kidneys and bladder", summary: "Hydrate and measure output.", points: ["Cisplatin, methotrexate, ifosfamide (kidney)", "Cyclophosphamide/ifosfamide — haemorrhagic cystitis (mesna)"] },
+    { title: "Nerves and ears", summary: "Assess before each dose.", points: ["Vincristine, vinblastine", "Paclitaxel, docetaxel", "Oxaliplatin (cold-induced)", "Cisplatin (neuropathy and hearing loss)"] },
+    { title: "Skin, mouth and gut", summary: "Daily checks.", points: ["5-FU, capecitabine — mucositis, diarrhoea, hand–foot syndrome", "Irinotecan — early and delayed diarrhoea", "Methotrexate — mucositis"] },
+  ] },
+  { id: "onc-prevention-schedule", title: "Prevention & Screening Schedule", icon: "🛡️", kind: "topics", topics: [
+    { title: "Vaccines that prevent cancer", summary: "Primary prevention.", points: ["Hepatitis B — birth dose within 24 hours + infant series", "HPV — girls 9–14 years (single dose in Nigeria's programme)"] },
+    { title: "Screening", summary: "Secondary prevention.", points: ["Cervix — from 30 (25 if HIV), VIA/HPV test", "Breast — monthly breast awareness, clinical breast exam, mammography where available", "Colorectal — from about 45–50; FAP from 10–12", "Liver — 6-monthly ultrasound + AFP in hepatitis B/cirrhosis", "Prostate — PSA after counselling"] },
+    { title: "WHO cervical cancer elimination 90-70-90", summary: "Targets for 2030.", points: ["90% of girls HPV-vaccinated by 15", "70% of women screened at 35 and 45", "90% of women with disease treated"] },
+    { title: "Awareness days", summary: "Health education campaigns.", points: ["World Cancer Day — 4 February", "Breast Cancer Awareness Month — October", "Cervical Cancer Elimination Day of Action — 17 November", "World Hospice and Palliative Care Day — second Saturday of October"] },
   ] },
 ];
