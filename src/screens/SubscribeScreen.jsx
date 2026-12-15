@@ -25,7 +25,9 @@ function PlanCard({ id, onSubscribe, busy }) {
       <div style={{ fontSize: 13, fontWeight: 700, color: t.navy, textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 4 }}>{p.label}</div>
       <div style={{ display: "flex", alignItems: "baseline", gap: 6, marginBottom: 2 }}>
         <div className="f-serif" style={{ fontSize: 30, fontWeight: 700, color: t.text }}>₦{p.amountNaira.toLocaleString()}</div>
+        {p.normalNaira > p.amountNaira && <div style={{ fontSize: 15, color: t.textFaint, textDecoration: "line-through" }}>₦{p.normalNaira.toLocaleString()}</div>}
       </div>
+      {p.normalNaira > p.amountNaira && <div style={{ fontSize: 12, fontWeight: 700, color: t.emerald, marginBottom: 2 }}>Holiday price until 31 December 2026</div>}
       <div style={{ fontSize: 12, color: t.textFaint, marginBottom: 16 }}>≈ ₦{perMonth}/month</div>
       <Button variant={id === "1year" ? "primary" : "soft"} full disabled={busy} icon={busy ? Loader2 : Crown} onClick={() => onSubscribe(id)}>
         {busy ? "Processing…" : `Subscribe — ₦${p.amountNaira.toLocaleString()}`}

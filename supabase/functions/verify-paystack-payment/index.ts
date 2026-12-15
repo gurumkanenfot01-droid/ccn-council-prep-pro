@@ -18,13 +18,24 @@ const CORS_HEADERS = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-// Current prices (Dec 2026): 6 months = N4,000, 1 year = N8,000.
+// Normal prices: 6 months = N4,000, 1 year = N8,000.
+// Holiday offer until 1 Jan 2027 00:00 Nigeria time: 6 months = N2,000, 1 year = N4,000.
+// Offer amounts are accepted only for payments made before the offer ends,
+// plus one day's grace for checkouts already in progress at midnight.
+const OFFER_ENDS_MS = Date.parse("2027-01-02T00:00:00+01:00");
 const PLANS = {
-  "6month": { plan: "6month", days: 182, amounts: [400000, 200000] }, // 200000 = old N2,000 price, kept for payments started before the change
-  "1year": { plan: "1year", days: 365, amounts: [800000] },
+  "6month": { plan: "6month", days: 182, amounts: [400000], offerAmounts: [200000] },
+  "1year": { plan: "1year", days: 365, amounts: [800000], offerAmounts: [400000] },
 };
+function paidAtMs(tx) {
+  const t = Date.parse(tx.paid_at || tx.paidAt || tx.transaction_date || tx.created_at || "");
+  return Number.isNaN(t) ? Date.now() : t;
+}
+function amountsFor(p, tx) {
+  return paidAtMs(tx) < OFFER_ENDS_MS ? [...p.amounts, ...p.offerAmounts] : p.amounts;
+}
 
-// N4,000 used to be the 1-year price and is now the 6-month price, so the
+// N4,000 is both the normal 6-month price and the holiday 1-year price, so the
 // amount alone is ambiguous. Use the plan the checkout sent in metadata, but
 // only if the amount paid matches that plan's price; otherwise fall back to
 // whichever plan the amount belongs to (never a longer plan than was paid for).
@@ -41,8 +52,8 @@ function resolvePlan(tx) {
   let meta = tx.metadata;
   if (typeof meta === "string") { try { meta = JSON.parse(meta); } catch { meta = null; } }
   const asked = PLANS[meta?.plan];
-  if (asked && asked.amounts.includes(tx.amount)) return asked;
-  return Object.values(PLANS).find((p) => p.amounts.includes(tx.amount)) || null;
+  if (asked && amountsFor(asked, tx).includes(tx.amount)) return asked;
+  return Object.values(PLANS).find((p) => amountsFor(p, tx).includes(tx.amount)) || null;
 }
 
 Deno.serve(async (req) => {

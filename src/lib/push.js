@@ -1,4 +1,5 @@
 import { supabase } from "./supabase.js";
+import { PROGRAMME_ID } from "../programmes.js";
 
 // Public VAPID key — safe to expose client-side (this is how web push identifies
 // the sending application to the browser's push service). The matching private
@@ -42,15 +43,12 @@ export async function subscribeToPush(userId) {
     });
   }
   const json = sub.toJSON();
-  const { error } = await supabase.from("push_subscriptions").upsert(
-    {
-      user_id: userId,
-      endpoint: json.endpoint,
-      p256dh: json.keys.p256dh,
-      auth: json.keys.auth,
-    },
-    { onConflict: "endpoint" }
-  );
+  const row = { user_id: userId, endpoint: json.endpoint, p256dh: json.keys.p256dh, auth: json.keys.auth };
+  // Tag the device with this app so each app only notifies its own users.
+  let { error } = await supabase.from("push_subscriptions").upsert({ ...row, programme: PROGRAMME_ID }, { onConflict: "endpoint" });
+  if (error && (error.code === "42703" || /programme/.test(error.message || ""))) {
+    ({ error } = await supabase.from("push_subscriptions").upsert(row, { onConflict: "endpoint" }));
+  }
   if (error) throw error;
   return sub;
 }

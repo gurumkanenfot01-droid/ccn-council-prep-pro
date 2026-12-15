@@ -45,7 +45,11 @@ Deno.serve(async (req) => {
       if (profile?.role !== "admin") return json({ success: false, error: "Admins only" }, 403);
     }
 
-    const { title, body, url, audience, exclude_juth } = await req.json();
+    const { title, body, url, audience, exclude_juth, programme: reqProgramme } = await req.json();
+    // Each app notifies only its own users. Calls without a programme (older
+    // apps, scheduled reminders) are for Critical Care, the original app.
+    const PROGRAMMES = ["ccn", "anaes", "periop", "neph", "onc", "gen", "mid", "ae", "phn", "paed", "geri", "psych"];
+    const programme = PROGRAMMES.includes(reqProgramme) ? reqProgramme : "ccn";
     if (!title || !body) throw new Error("title and body are required");
 
     webpush.setVapidDetails(
@@ -64,6 +68,7 @@ Deno.serve(async (req) => {
       const { data: activeSubs, error: activeErr } = await admin
         .from("subscriptions")
         .select("user_id")
+        .eq("programme", programme)
         .eq("status", "active")
         .gt("expires_at", new Date().toISOString());
       if (activeErr) throw activeErr;
@@ -80,6 +85,16 @@ Deno.serve(async (req) => {
       ({ data: subs, error: subsErr } = await admin.from("push_subscriptions").select("id, endpoint, p256dh, auth"));
     }
     if (subsErr) throw subsErr;
+
+    // Keep only devices registered from this app (push_subscriptions.programme,
+    // added by supabase/schema_programme_members.sql; skipped if not run yet).
+    if (subs?.length) {
+      const { data: tagged, error: tagErr } = await admin.from("push_subscriptions").select("id").eq("programme", programme);
+      if (!tagErr) {
+        const keep = new Set((tagged || []).map((r) => r.id));
+        subs = subs.filter((x) => keep.has(x.id));
+      }
+    }
 
     // exclude_juth: leave out devices of members whose school or hospital is JUTH
     // (Jos University Teaching Hospital), e.g. for the private-class promotion.

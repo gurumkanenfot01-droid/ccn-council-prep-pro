@@ -29,6 +29,31 @@ export function setCurrentUserId(id) {
   currentUserId = id;
   unloadedKeys.clear();
   notifyOutbox();
+  if (id) recordProgrammeVisit(id);
+}
+
+// ---- app membership ----
+// All apps share one login system. programme_members records which app(s)
+// each account uses, so every app's admin pages count only its own members.
+// Missing table (supabase/schema_programme_members.sql not run yet) is ignored.
+function recordProgrammeVisit(userId) {
+  supabase.from("programme_members")
+    .upsert({ user_id: userId, programme: PROGRAMME_ID, last_seen_at: new Date().toISOString() }, { onConflict: "user_id,programme" })
+    .then(() => {}, () => {});
+}
+
+// Ids of this app's members, or null if membership isn't set up yet (the
+// caller then shows everyone, as before).
+export async function loadProgrammeMemberIds() {
+  const ids = new Set();
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await supabase.from("programme_members").select("user_id")
+      .eq("programme", PROGRAMME_ID).range(from, from + 999);
+    if (error) return null;
+    for (const r of data || []) ids.add(r.user_id);
+    if (!data || data.length < 1000) break;
+  }
+  return ids;
 }
 
 function requireUserId() {

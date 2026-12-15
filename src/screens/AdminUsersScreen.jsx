@@ -3,7 +3,7 @@ import { User, Search, Mail, ShieldCheck, Ban, RotateCcw, Trash2, Crown, XCircle
 import { Card, SectionHeader, EmptyState, Button, useApp } from "../ui/kit.jsx";
 import { PROGRAMME_ID } from "../programmes.js";
 import { supabase } from "../lib/supabase.js";
-import { scopedQuery } from "../lib/dataStore.js";
+import { scopedQuery, loadProgrammeMemberIds } from "../lib/dataStore.js";
 
 export default function AdminUsersScreen() {
   const { t, userId: myId } = useApp();
@@ -17,11 +17,12 @@ export default function AdminUsersScreen() {
 
   async function load() {
     setLoading(true);
-    const { data, error } = await supabase
-      .from("profiles")
-      .select("id, name, email, role, disabled")
-      .order("name");
-    if (!error && data) setRows(data);
+    const [{ data, error }, memberIds] = await Promise.all([
+      supabase.from("profiles").select("id, name, email, role, disabled").order("name"),
+      loadProgrammeMemberIds(),
+    ]);
+    // Only this app's members (all accounts if membership isn't set up yet).
+    if (!error && data) setRows(data.filter(p => !memberIds || memberIds.has(p.id)));
     const { data: subRows } = await scopedQuery(scope => scope(supabase
       .from("subscriptions")
       .select("user_id, expires_at"))

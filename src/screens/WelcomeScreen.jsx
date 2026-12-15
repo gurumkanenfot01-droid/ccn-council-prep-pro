@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Compass, ClipboardList, Grid3x3, GraduationCap, BookOpen, BarChart3, Award, Layers, Stethoscope, Microscope, XCircle, Sparkles, Crown, Calculator, LifeBuoy, CheckCircle2, ArrowRight } from "lucide-react";
 import { Card, SectionHeader, useApp } from "../ui/kit.jsx";
 import { PROGRAMME, viewEnabled } from "../programmes.js";
+import { PLANS } from "../lib/paystack.js";
 
 // Shown once to new students (and always available from the menu as "Getting Started").
 export const WELCOME_KEY = "welcome-seen";
@@ -84,11 +85,11 @@ export default function WelcomeScreen({ go }) {
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap", margin: "4px 0 10px" }}>
             <div style={{ flex: "1 1 140px", border: `1px solid ${t.cardBorder}`, borderRadius: 12, padding: "10px 12px" }}>
               <div style={{ fontSize: 12, color: t.textMuted, fontWeight: 700 }}>6 months</div>
-              <div style={{ fontSize: 20, fontWeight: 800, color: t.navy }}>₦4,000</div>
+              <div style={{ fontSize: 20, fontWeight: 800, color: t.navy }}>₦{PLANS["6month"].amountNaira.toLocaleString()}</div>
             </div>
             <div style={{ flex: "1 1 140px", border: `1px solid ${t.emerald}`, borderRadius: 12, padding: "10px 12px", background: t.emeraldSoft }}>
               <div style={{ fontSize: 12, color: t.textMuted, fontWeight: 700 }}>1 year · best value</div>
-              <div style={{ fontSize: 20, fontWeight: 800, color: t.emerald }}>₦8,000</div>
+              <div style={{ fontSize: 20, fontWeight: 800, color: t.emerald }}>₦{PLANS["1year"].amountNaira.toLocaleString()}</div>
             </div>
           </div>
           <div style={{ fontSize: 13, color: t.textMuted }}>Payment is made securely through Paystack. Your access starts as soon as the payment is confirmed.</div>

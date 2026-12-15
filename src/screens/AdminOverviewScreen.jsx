@@ -3,7 +3,7 @@ import { LayoutDashboard, Users, CreditCard, School, Search, Gift, Trophy } from
 import { Card, SectionHeader, EmptyState, StatCard, useApp } from "../ui/kit.jsx";
 import { matchSchool } from "../data/ccnSchools.js";
 import { supabase } from "../lib/supabase.js";
-import { scopedQuery, PROGRAMME_FIELDS } from "../lib/dataStore.js";
+import { scopedQuery, PROGRAMME_FIELDS, loadProgrammeMemberIds } from "../lib/dataStore.js";
 
 const MEDALS = ["🥇", "🥈", "🥉"];
 
@@ -20,13 +20,15 @@ export default function AdminOverviewScreen() {
       const monthStart = new Date();
       monthStart.setDate(1);
       monthStart.setHours(0, 0, 0, 0);
-      const [{ data: profileRows }, { data: subRows }, { data: leaderRows }] = await Promise.all([
+      const [{ data: profileRows }, { data: subRows }, { data: leaderRows }, memberIds] = await Promise.all([
         supabase.from("profiles").select("id, name, email, school, role, disabled, created_at, referral_code, referred_by"),
         scopedQuery(scope => scope(supabase.from("subscriptions").select("user_id, plan, status, expires_at")).eq("status", "active")),
         scopedQuery(scope => scope(supabase.from("leaderboard_entries").select("name, pct, correct, total, created_at"))
           .gte("created_at", monthStart.toISOString()).order("pct", { ascending: false }).limit(3)),
+        loadProgrammeMemberIds(),
       ]);
-      setProfiles(profileRows || []);
+      // Only this app's members (all accounts if membership isn't set up yet).
+      setProfiles((profileRows || []).filter(p => !memberIds || memberIds.has(p.id)));
       setSubs(subRows || []);
       setTopPerformers(leaderRows || []);
       setLoading(false);

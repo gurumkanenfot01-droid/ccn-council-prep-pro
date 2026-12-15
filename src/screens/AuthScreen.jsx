@@ -4,6 +4,7 @@ import SchoolPicker from "../ui/SchoolPicker.jsx";
 import { PROGRAMME } from "../programmes.js";
 import { Card, Button, Field } from "../ui/kit.jsx";
 import { supabase } from "../lib/supabase.js";
+import { PLANS, OFFER_ON } from "../lib/paystack.js";
 
 export default function AuthScreen({ t, signOutNotice }) {
   const [mode, setMode] = useState("login"); // login | signup | forgot
@@ -73,7 +74,7 @@ export default function AuthScreen({ t, signOutNotice }) {
           email, password,
           // Confirmation link returns to the site they signed up on (each
           // programme has its own site; the address must be in Supabase's Redirect URLs).
-          options: { data: { name: fullName.trim(), school: school.trim() }, emailRedirectTo: window.location.origin },
+          options: { data: { name: fullName.trim(), school: school.trim(), programme: PROGRAMME.id }, emailRedirectTo: window.location.origin },
         });
         if (error) throw error;
         // With email confirmation on, Supabase answers a sign-up for an existing
@@ -206,7 +207,7 @@ export function LegalFooter({ t }) {
   const links = [["pricing", "Pricing"], ["terms", "Terms"], ["refund-policy", "Refund Policy"], ["privacy-policy", "Privacy"], ["contact", "Contact"]];
   return (
     <div style={{ textAlign: "center", marginTop: 18, fontSize: 12, color: t.textFaint, lineHeight: 1.6 }}>
-      <div>Online exam preparation for the {PROGRAMME.name} Council examination. Free preview; full access from ₦4,000 (6 months) or ₦8,000 (1 year), one-time payment via Paystack.</div>
+      <div>Online exam preparation for the {PROGRAMME.name} Council examination. Free preview; full access from ₦{PLANS["6month"].amountNaira.toLocaleString()} (6 months) or ₦{PLANS["1year"].amountNaira.toLocaleString()} (1 year){OFFER_ON ? " — holiday price until 31 December 2026" : ""}, one-time payment via Paystack.</div>
       <div style={{ marginTop: 8, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "4px 12px" }}>
         {links.map(([href, label]) => (
           <a key={href} href={`/legal/${href}.html`} style={{ color: t.navy, fontWeight: 600, textDecoration: "none" }}>{label}</a>

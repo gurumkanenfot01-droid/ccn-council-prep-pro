@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Bell, Send, Loader2, Type, Gift } from "lucide-react";
 import { Card, Button, SectionHeader, Field, useApp } from "../ui/kit.jsx";
 import { supabase } from "../lib/supabase.js";
+import { PROGRAMME_ID } from "../programmes.js";
 
 const CLASS_TEMPLATE = {
   title: "One-Week Private Preparation Class: new batch open",
@@ -42,7 +43,7 @@ export default function AdminNotifyScreen() {
     setBusy(true);
     try {
       const { data, error: fnError } = await supabase.functions.invoke("send-push", {
-        body: { title: title.trim(), body: body.trim(), audience, exclude_juth: excludeJuth },
+        body: { title: title.trim(), body: body.trim(), audience, exclude_juth: excludeJuth, programme: PROGRAMME_ID },
       });
       if (fnError) throw new Error(fnError.message || "Failed to send.");
       if (!data?.success) throw new Error(data?.error || "Failed to send.");
