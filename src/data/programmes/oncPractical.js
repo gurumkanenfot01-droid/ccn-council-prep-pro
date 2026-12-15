@@ -23,7 +23,8 @@ const CLOSE = ["Completion", [
 ]];
 
 const SCR = "Oncology · Prevention, Screening & Diagnosis", CHEMO = "Oncology · Chemotherapy & Safe Handling",
-  SIDE = "Oncology · Side Effects & Symptom Management", EMERG = "Oncology · Oncologic Emergencies", PALL = "Oncology · Palliative & End-of-Life Care";
+  SIDE = "Oncology · Side Effects & Symptom Management", EMERG = "Oncology · Oncologic Emergencies", PALL = "Oncology · Palliative & End-of-Life Care",
+  VAN = "Oncology · Vascular Access & Nutrition", GI = "Oncology · Common Cancers", HAEM = "Oncology · Haematological Cancers & Transplant", PSY = "Oncology · Psychosocial Care, Ethics & Research";
 
 export const ONC_OSCE = [
   station(CHEMO, { slug: "onc-iv-chemo", title: "Safe administration of IV chemotherapy (peripheral vesicant)", category: "Chemotherapy",
@@ -235,6 +236,94 @@ export const ONC_OSCE = [
       [0.5, "Ask questions to check understanding, summarise and tell them where and when screening is available", "Confirms learning and leads to action."],
     ]],
   ]),
+  station(VAN, { slug: "onc-picc-care", title: "PICC dressing change and flush", category: "Vascular access",
+    scenario: "Mr H has a PICC in his left arm for chemotherapy. The dressing is due to be changed. Change the dressing and flush the line." }, [
+    OPEN,
+    ["Assessment", [
+      [1, "Inspect the site for redness, swelling, pus, leakage or tenderness; ask about pain, fever or arm swelling", "Detects infection and thrombosis."],
+      [1, "Measure the external catheter length and the upper arm circumference and compare with insertion records", "A change suggests migration or thrombosis."],
+    ]],
+    ["Dressing change (ANTT)", [
+      [1, "Remove the old dressing towards the insertion site, holding the catheter to prevent pulling it out", "Prevents dislodgement."],
+      [1, "Decontaminate hands and put on sterile gloves", "Asepsis."],
+      [2, "Clean the site and catheter with 2% chlorhexidine in 70% alcohol using friction for 30 seconds and allow to dry completely", "Reduces skin organisms; drying lets it work and prevents skin damage."],
+      [1, "Secure with a securement device and apply a sterile transparent dressing; date it", "Prevents movement; site remains visible."],
+    ]],
+    ["Flushing", [
+      [1, "Scrub the needle-free connector for 15–30 seconds and let it dry; change the connector weekly", "\"Scrub the hub\" prevents bloodstream infection."],
+      [2, "Check blood return, then flush with 10 ml 0.9% saline in a 10 ml syringe using push–pause; clamp with positive pressure", "Confirms patency; turbulence clears the lumen; prevents backflow."],
+    ]],
+    ["Teaching", [
+      [1, "Keep the dressing dry; no BP or tight clothing on that arm; avoid heavy lifting and swimming", "Protects the line."],
+      [1, "Report fever, rigors, arm swelling, pain, leaking or a damaged catheter immediately", "Early treatment of complications."],
+    ]],
+    CLOSE,
+  ]),
+  station(GI, { slug: "onc-stoma-change", title: "Changing a stoma appliance", category: "Stoma care",
+    scenario: "Mrs I had an anterior resection with a colostomy 5 days ago for rectal cancer. Change her stoma bag and begin teaching her." }, [
+    OPEN,
+    ["Removal and inspection", [
+      [1, "Put on gloves and apron; empty the bag if drainable", "Reduces mess and spillage."],
+      [1, "Remove the bag gently from top to bottom, supporting the skin (adhesive remover if needed)", "Prevents skin stripping."],
+      [2, "Inspect the stoma (pink/red, moist, slightly raised) and surrounding skin; note output", "Dusky or black stoma, retraction or skin damage must be reported."],
+    ]],
+    ["Cleaning and fitting", [
+      [1, "Clean the stoma and skin with warm water and gauze, from outside inwards; dry thoroughly — no soap or antiseptic", "Soap and antiseptics irritate the skin and stop adhesion."],
+      [2, "Measure the stoma with a guide and cut the new flange 2–3 mm larger", "Stomas shrink for 6–8 weeks; correct fit protects skin."],
+      [1, "Apply the bag from the bottom upwards, smoothing the flange; hold your hand over it for 30 seconds", "Warmth improves adhesion."],
+    ]],
+    ["Teaching and support", [
+      [1, "Involve her: let her look at, touch and gradually do the change herself", "Promotes acceptance and independence."],
+      [1, "Teach emptying (when one-third full), disposal, diet, fluids and signs of problems", "Self-care at home."],
+      [1, "Discuss body image, intimacy and returning to normal activities; refer to stoma nurse and support group", "Psychological adjustment."],
+    ]],
+    CLOSE,
+  ]),
+  station(HAEM, { slug: "onc-blood-transfusion", title: "Blood transfusion for an oncology patient", category: "Haematology",
+    scenario: "Mrs J, receiving chemotherapy for leukaemia, has Hb 6.8 g/dl. One unit of irradiated red cells has been prescribed. Administer the transfusion." }, [
+    OPEN,
+    ["Before", [
+      [1, "Check the prescription, indication, special requirements (irradiated) and consent", "Wrong blood and missed special requirements are serious errors."],
+      [2, "Record baseline temperature, pulse, BP, RR and SpO₂ within 60 minutes before starting", "Baseline to detect reactions."],
+      [1, "Ensure patent IV access and collect the unit only when ready (start within 30 minutes of removal from the fridge)", "Keeps the blood safe."],
+    ]],
+    ["Bedside check", [
+      [2, "At the bedside, with a second checker, ask the patient to state full name and date of birth and match ID band, prescription, compatibility label and unit number, blood group, expiry and bag integrity", "The bedside check is the last chance to prevent ABO-incompatible transfusion."],
+    ]],
+    ["Administration and monitoring", [
+      [1, "Use a blood administration set with filter; prime with the blood (or saline)", "Filters clots and debris."],
+      [2, "Observe closely and record observations at 15 minutes after starting and at the end (and as policy)", "Most severe reactions occur early."],
+      [1, "Complete the unit within 4 hours", "Reduces bacterial growth."],
+      [1, "If fever, rigors, rash, breathlessness, back pain or hypotension occur: STOP, keep the line open with saline, call the doctor, recheck identity and return the bag", "Prompt action in transfusion reactions."],
+    ]],
+    ["After", [
+      [1, "Record the unit number, times, volume and observations; retain the traceability label", "Legal traceability."],
+    ]],
+    CLOSE,
+  ]),
+  station(PSY, { slug: "onc-breaking-bad-news", title: "Communication: breaking bad news (SPIKES)", category: "Communication",
+    scenario: "Mr K, 52, had a biopsy of a neck lump. The doctor has confirmed lymphoma and asked you to be present and support him. Demonstrate how the news is broken and how you respond." }, [
+    ["Setting", [
+      [1, "Arrange a private, quiet room; sit down; switch off phones; invite a relative if he wishes; have tissues", "Privacy and time show respect."],
+    ]],
+    ["Perception and invitation", [
+      [1, "Ask what he understands about why the test was done", "Starts from his knowledge."],
+      [1, "Ask how much he would like to know about the results", "Respects his wishes."],
+    ]],
+    ["Knowledge", [
+      [1, "Give a warning shot ('I'm afraid the results are more serious than we hoped')", "Prepares him."],
+      [2, "Explain the diagnosis in plain words, in small chunks, avoiding jargon, and pause", "Allows understanding."],
+      [1, "Check understanding (teach-back)", "Confirms the message was received."],
+    ]],
+    ["Emotions", [
+      [2, "Allow silence and tears; acknowledge emotions ('I can see this is a shock'); avoid false reassurance", "Empathy builds trust."],
+    ]],
+    ["Strategy and summary", [
+      [1, "Explain the next steps (staging tests, treatment options, that lymphoma is often treatable)", "Gives realistic hope and a plan."],
+      [1, "Summarise, ask for questions, give written information and a contact number", "Supports him after he leaves."],
+      [1, "Document what was said and who was present; inform the team", "Continuity of communication."],
+    ]],
+  ]),
 ];
 
 export const ONC_OSCE_KEY_POINTS = [
@@ -269,6 +358,9 @@ export const ONC_VIVA = number([
   item("Chemotherapy", "🧊", "Extravasation kit", "“This is an extravasation kit, used to treat leakage of chemotherapy into the tissues.”", "Contains syringes, gauze, cold and warm packs, marker pen, antidotes such as hyaluronidase (and dexrazoxane where available), documentation forms and the policy.", ["Suspected or confirmed extravasation of vesicants and irritants"], ["Stop, aspirate, remove cannula, apply cold (anthracyclines) or warm (vincas) compress, give antidote as prescribed"], ["Check the kit is complete and in date; know where it is in every area giving chemotherapy"], [["Which drugs need a warm compress?", "Vinca alkaloids (vincristine, vinblastine) and oxaliplatin."]]),
   item("Radiotherapy", "🧲", "Lead container and long-handled forceps", "“This is a lead container with long-handled forceps, used if a radioactive source is dislodged.”", "A heavy lead-lined pot and long forceps kept in the room of a patient with a sealed radioactive implant.", ["Retrieving a dislodged brachytherapy source"], ["Pick up the source with the forceps — never by hand — place it in the container, close it and call the physicist"], ["Apply time, distance and shielding; no pregnant staff or child visitors"], [["What are the three principles of radiation protection?", "Time, distance and shielding."]]),
   item("Palliative care", "📒", "Controlled drug register", "“This is the controlled drug register, used to record opioids such as morphine.”", "A bound book with pages for each drug and strength, recording receipt, administration and stock balance.", ["Recording every controlled drug given or received"], ["Two nurses check stock, dose and patient; both sign after giving; balance checked"], ["Errors are reported; no erasing — cross out with a single line and sign"], [["Who signs the register when morphine is given?", "The nurse giving it and a second checking nurse (witness)."]]),
+  item("Vascular access", "🧷", "Skin-tunnelled central catheter (Hickman line)", "“This is a skin-tunnelled central venous catheter, also called a Hickman line.”", "A silicone catheter tunnelled under the chest skin with a Dacron cuff that anchors it; one to three external lumens with clamps.", ["Months of chemotherapy, stem cell transplant, blood products, TPN, frequent blood samples"], ["Aseptic access, scrub the hub, flush each lumen with saline push–pause, clamp; weekly dressing and connector change"], ["Watch for exit-site and tunnel infection, blockage, thrombosis and catheter damage; keep clamps closed when not in use"], [["What is the cuff for?", "Tissue grows into it, anchoring the line and forming a barrier to infection."], ["What do you do if the catheter cracks?", "Clamp it between the damage and the patient, cover with sterile gauze and inform the doctor."]]),
+  item("Stoma care", "👝", "Stoma appliances (colostomy, ileostomy and urostomy bags)", "“These are stoma appliances, used to collect output from a colostomy, ileostomy or urostomy.”", "One-piece or two-piece bags with an adhesive flange; closed (colostomy), drainable (ileostomy) or with a tap (urostomy).", ["Collecting stool or urine after bowel or bladder surgery"], ["Measure the stoma, cut the flange 2–3 mm larger, clean with warm water, dry and apply from the bottom up"], ["Empty when one-third full; protect skin; report a dusky stoma, retraction or high output"], [["Which stoma needs a bag with a tap?", "A urostomy (ileal conduit)."], ["Which stoma has the highest risk of dehydration?", "An ileostomy."]]),
+  item("Palliative care", "🍼", "Gastrostomy (PEG) tube", "“This is a percutaneous endoscopic gastrostomy (PEG) tube, used for long-term feeding.”", "A tube passing through the abdominal wall into the stomach, held by an internal bumper and external fixation plate.", ["Feeding patients who cannot swallow safely, e.g. head and neck or oesophageal cancer"], ["Check position, flush with water before and after feeds and drugs, feed with the patient sitting up at 30–45°"], ["Rotate and advance the tube daily once healed (if allowed), clean the site, watch for infection, leakage and blockage"], [["Why sit the patient up during feeds?", "To reduce the risk of reflux and aspiration pneumonia."]]),
 ]);
 
 export const ONC_ORAL = [
