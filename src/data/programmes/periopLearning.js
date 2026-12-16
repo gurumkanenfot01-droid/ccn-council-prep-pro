@@ -4,6 +4,7 @@
 import { PERIOP_CURRICULUM_LESSON, PERIOP_COURSE_LESSONS } from "./periopLessons.js";
 import { PERIOP_CLASS_NOTES_LESSONS } from "./periopClassNotes.js";
 import { PERIOP_NOTES2_MODULE } from "./periopNotes2.js";
+import { PERIOP_NOTES3_MODULE } from "./periopNotes3.js";
 import { PREOP_PREP_LESSON, THEATRE_MGMT_LESSON, INSTRUMENTS_DECON_LESSON, SUTURES_HAEMOSTASIS_LESSON, POSITIONING_LESSON, DIATHERMY_FIRE_LESSON } from "./periopDepth1.js";
 import { LAPAROSCOPY_LESSON, THEATRE_EMERGENCIES_LESSON, FLUIDS_BLOOD_LESSON, PAIN_PONV_LESSON, SPECIALTY_DEPTH_LESSON, LEGAL_DOC_LESSON } from "./periopDepth2.js";
 import { NAP410_430_LESSON, NAP413_431_LESSON, NAP414_LESSON, NAP421_LESSON, NAP422_LESSON, NAP423_LESSON, NAP432_LESSON, NAP425_LESSON, NAP433_LESSON } from "./anaesLessons.js";
@@ -55,6 +56,7 @@ export const PERIOP_LEARNING_MODULES = [
     description: "ENT, gynaecological and obstetric surgery, neurosurgery, paediatric surgery and spina bifida, cleft lip/palate and the eye, orthopaedics, colour coding and ergonomics, written from your class notes. Practise them in Categories.",
     lessons: PERIOP_CLASS_NOTES_LESSONS },
   { ...PERIOP_NOTES2_MODULE, featured: true },
+  { ...PERIOP_NOTES3_MODULE, featured: true },
   { id: "periop-anaesthesia", featured: true, title: "Anaesthesia for Theatre Nurses (PAN 412, 414)", icon: "💉",
     description: `Anaesthetic drugs, machine and airway, general and regional anaesthesia, RSI, difficult airway, special surgery. ${SHARED}`,
     lessons: [NAP414_LESSON, NAP421_LESSON, NAP413_431_LESSON, NAP423_LESSON, NAP432_LESSON, NAP425_LESSON, NAP433_LESSON] },
