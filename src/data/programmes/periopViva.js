@@ -10,7 +10,7 @@ function inst(category, icon, name, sayFirst, description, uses, howTo, nursing,
 }
 
 const CUT = "Cutting & dissecting", HOLD = "Grasping & holding", CLAMP = "Clamping (haemostatic)", RET = "Retractors",
-  SUT = "Suturing & sharps", SUC = "Suction & accessories", GYN = "Obstetrics & gynaecology", ENT = "ENT & airway", ORTH = "Orthopaedics", URO = "Urology & drains", LAP = "Laparoscopic", MAXF = "Maxillofacial & dental";
+  SUT = "Suturing & sharps", SUC = "Suction & accessories", GYN = "Obstetrics & gynaecology", ENT = "ENT & airway", ORTH = "Orthopaedics", URO = "Urology & drains", LAP = "Laparoscopic", MAXF = "Maxillofacial & dental", THOR = "Cardiothoracic", NEURO = "Neurosurgery";
 
 export const PERIOP_VIVA_ITEMS = [
   inst(CUT, "🔪", "Bard-Parker scalpel handle and blades", "“This is a Bard-Parker scalpel handle with a detachable blade, used for making skin incisions and sharp dissection.”",
@@ -409,6 +409,42 @@ export const PERIOP_VIVA_ITEMS = [
     ["Used with the periosteal elevator, mastoid drill/gouge, curettes and fine suction"],
     ["Watch for facial nerve injury after mastoid surgery — check facial movement"],
     [["What landmark marks the mastoid antrum?", "MacEwen's (suprameatal) triangle."]]),
+  inst(THOR, "🦴", "Finochietto rib spreader", "“This is a Finochietto rib spreader, a self-retaining retractor used to spread the ribs during thoracotomy.”",
+    "Two blades on a toothed rack bar moved apart by a crank handle; blade sizes vary for adults and children.",
+    ["Spreading the ribs to open the chest in posterolateral or anterolateral thoracotomy", "Emergency (resuscitative) thoracotomy"],
+    ["Blades placed under the ribs either side of the intercostal incision, then opened slowly with the crank", "Opened gradually to avoid rib fractures"],
+    ["Count it as part of the set; check the rack and crank work smoothly before use", "Rib fractures and severe pain are linked to over-spreading — good analgesia is needed after thoracotomy"],
+    [["Name the incision in which a rib spreader is used.", "Thoracotomy, e.g. posterolateral thoracotomy through the 5th intercostal space."], ["Which instrument brings the ribs together at closure?", "The Bailey rib approximator."]]),
+  inst(THOR, "🪢", "Bailey rib approximator", "“This is a Bailey rib approximator, used to bring the ribs together when closing a thoracotomy.”",
+    "Two hooked arms on a sliding ratchet; the hooks go around the ribs above and below the incision.",
+    ["Approximating the ribs so pericostal sutures can be tied without tension at thoracotomy closure"],
+    ["Hooks placed around the ribs, ratchet closed gently, sutures tied, then the approximator released and removed"],
+    ["Check it is removed and counted before skin closure", "Chest drains are placed before the chest is closed"],
+    [["When is the Bailey approximator used?", "At closure of a thoracotomy, to bring the ribs together."]]),
+  inst(THOR, "🪚", "Sternal saw, sternal retractor and sternal wires", "“This is a sternal saw used to split the sternum in median sternotomy; the sternum is closed with stainless steel wires.”",
+    "Powered oscillating or reciprocating saw (or a Lebsche knife and mallet); a sternal (e.g. Ankeney or Morse) retractor spreads the cut edges; heavy stainless steel wires close the sternum.",
+    ["Median sternotomy for CABG, valve replacement, heart transplant and anterior mediastinal surgery"],
+    ["Ventilation is paused briefly as the saw cuts so the lungs are not injured", "Wires passed around or through the sternum, twisted with a wire twister and cut"],
+    ["Bone wax ready for sternal edge bleeding", "Count wire needles as sharps", "After surgery: sternal precautions — no heavy lifting or pushing up with the arms for about 6–8 weeks; watch for sternal clicking or wound infection (mediastinitis)"],
+    [["Where does a median sternotomy run?", "From the suprasternal notch to the xiphoid process, splitting the sternum."], ["How is the sternum closed?", "With stainless steel wires."]]),
+  inst(URO, "🪨", "Randall's kidney stone forceps", "“These are Randall's stone forceps, curved forceps used to grasp and remove stones from the renal pelvis and calyces.”",
+    "Long forceps with curved, cupped (fenestrated) jaws at different angles of curve, with no ratchet so the stone is not crushed.",
+    ["Removing calculi at pyelolithotomy and nephrolithotomy"],
+    ["Introduced through the pyelotomy incision with the curve following the calyx; the stone is gently grasped and lifted out"],
+    ["Keep all stones as a specimen for analysis; count fragments if asked", "Check the kidney for residual stones (X-ray or nephroscope)"],
+    [["What is a pyelolithotomy?", "Opening the renal pelvis to remove a stone."], ["Why are stones sent to the laboratory?", "To analyse the stone type and guide prevention of recurrence."]]),
+  inst(URO, "🔭", "Cystoscope and resectoscope", "“This is a cystoscope, used to look inside the urethra and bladder; the resectoscope carries a diathermy loop for transurethral resection (TURP or TURBT).”",
+    "Rigid sheath with obturator, telescope (0°, 30°, 70°), light cable and irrigation channels; the resectoscope adds a working element with a cutting loop.",
+    ["Diagnostic cystoscopy and biopsy (painless haematuria, tumours, strictures)", "Ureteric stent insertion and retrograde studies", "TURBT and TURP with the resectoscope"],
+    ["Lithotomy position; water-soluble lubricant and local anaesthetic gel", "Irrigation with glycine (monopolar) or saline (bipolar resection)"],
+    ["Heat-sensitive telescopes: low-temperature sterilisation or high-level disinfection as per manufacturer", "Watch for TUR syndrome (fluid absorption — confusion, low sodium) and bleeding with clots afterwards"],
+    [["What is the most reliable test for bladder cancer?", "Cystoscopy with biopsy."], ["Why is saline used for bipolar resection?", "Bipolar current does not need a non-conducting fluid, so saline can be used, reducing the risk of TUR syndrome."]]),
+  inst(NEURO, "🧠", "Mayfield skull clamp (three-pin head holder)", "“This is a Mayfield skull clamp, a three-pin head holder that fixes the head rigidly during cranial and cervical spine surgery.”",
+    "A C-shaped clamp with three sterile skull pins (one on one side, two on the other) and a torque screw, attached to the table by an adaptor.",
+    ["Rigid head fixation for craniotomy, posterior fossa and cervical spine surgery", "Allows precise neuro-navigation and microscope work"],
+    ["Pins are applied after induction; the surgeon sets the pin pressure on the torque scale", "The anaesthetist expects a rise in BP and heart rate at pinning — local anaesthetic or extra analgesia is given"],
+    ["Pins are single-use and sterile; check the clamp locks are tight", "The patient must never move while pinned — muscle relaxation is maintained", "Check pin sites for bleeding and infection after removal"],
+    [["Why is the head fixed in a Mayfield clamp?", "To hold it completely still for microsurgery and navigation."], ["What happens to the BP when the pins are applied?", "It rises sharply from the painful stimulus, so analgesia or local anaesthetic is given first."]]),
 ];
 
 // Photos sent by students (labels follow each poster's numbered parts).
