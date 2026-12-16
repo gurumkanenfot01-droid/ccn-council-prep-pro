@@ -3,6 +3,7 @@
 // also on the anaesthesia syllabus, grouped by the NAP course they support.
 // Course codes and titles match the Anaesthesia Exam Room papers.
 import { ANAES_COURSE_LESSONS } from "./anaesLessons.js";
+import { ANAES_NOTES1_MODULE } from "./anaesNotes1.js";
 import { PULMONARY_LESSON, CARDIAC_LESSON, NEURO_TEN_LESSON, CCN421_EXTRAS_LESSON, OBSTETRIC_EMERG_LESSON } from "../lessons/curriculumGaps2.js";
 import { BLS_LESSON } from "../lessons/blsExplained.js";
 import { SHOCK_LESSON } from "../lessons/shockExplained.js";
@@ -114,6 +115,7 @@ export const ANAES_LEARNING_MODULES = [
     description: "One lesson for each NAP course: anatomy, fundamentals, physics, pharmacology, practice, chemical pathology, general anaesthesia I and II, and special surgery — every point in simple words with exam questions.",
     lessons: ANAES_COURSE_LESSONS,
   },
+  { ...ANAES_NOTES1_MODULE, featured: true },
   {
     id: "anaes-resus-icu",
     featured: true,
