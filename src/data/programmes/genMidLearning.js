@@ -6,6 +6,7 @@ import { GEN_CLASS_NOTES_MODULE } from "./genClassNotes.js";
 import { GEN_COURSES_MODULE } from "./genCurriculumCourses.js";
 import { MID_RH_MODULE } from "./midRhLessons.js";
 import { MID_POSTNATAL_NOTES_MODULE } from "./midPostnatalNotes.js";
+import { GEN_COUNCIL_QA_MODULE, CQA_MIDWIFERY_LESSON } from "./genCouncilQaNotes.js";
 import { NURSING_THEORIES_LESSON, OBSTETRIC_EMERG_LESSON } from "../lessons/curriculumGaps2.js";
 import { BLS_LESSON } from "../lessons/blsExplained.js";
 import { SHOCK_LESSON } from "../lessons/shockExplained.js";
@@ -41,6 +42,7 @@ export const GEN_ALL_MODULES = [
     description: "Reproductive anatomy, antenatal care, labour, puerperium and breastfeeding, the newborn, complications, obstetric emergencies, family planning, drugs, maternal nutrition, the Labour Care Guide and the midwife's role." },
   MID_RH_MODULE,
   { ...MID_POSTNATAL_NOTES_MODULE, featured: true },
+  { ...GEN_COUNCIL_QA_MODULE, featured: true },
   GEN_CLASS_NOTES_MODULE,
   GEN_COURSES_MODULE,
   { id: "gen-emergencies", title: "Emergencies & Acute Care", icon: "🚨",
@@ -58,6 +60,9 @@ export const MID_ALL_MODULES = [
   ...MID_LEARNING_MODULES,
   MID_RH_MODULE,
   { ...MID_POSTNATAL_NOTES_MODULE, featured: true },
+  { id: "mid-council-qa-review", title: "Midwifery Exam Q&A Review", icon: "📝", featured: true,
+    description: "From your past-question books: high-yield midwifery facts for objective questions — pelvis and skull, pregnancy diagnosis, antenatal care, labour and the partograph, malpresentations, puerperium, the newborn, PPH, PAC and family planning.",
+    lessons: [CQA_MIDWIFERY_LESSON] },
   { id: "mid-emergencies", title: "Emergencies & Acute Care", icon: "🚨",
     description: `Obstetric emergencies in critical care, resuscitation, shock, sepsis, anaphylaxis, fluids, blood transfusion and DIC. ${SHARED}`,
     lessons: [OBSTETRIC_EMERG_LESSON, BLS_LESSON, SHOCK_LESSON, SEPSIS_LESSON, ANAPHYLAXIS_LESSON, FLUIDS_LESSON, HAEM_LESSON] },
