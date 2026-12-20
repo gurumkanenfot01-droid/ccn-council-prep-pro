@@ -1,0 +1,87 @@
+name: Apply new question seeds to Supabase
+
+# When a merge to main adds or changes question seed files (supabase/seed_*.sql),
+# this runs exactly those files against the database, so nobody has to paste
+# them into the SQL Editor. Every seed file skips questions that are already in
+# that app's bank, so running one again adds nothing.
+#
+# Uses the same SUPABASE_DB_URL secret as "Apply database updates to Supabase".
+# To run files by hand: Actions → "Apply new question seeds to Supabase" →
+# Run workflow, and give a file name pattern (e.g. seed_gen_practice_bank_1*.sql).
+
+on:
+  workflow_dispatch:
+    inputs:
+      pattern:
+        description: "Seed files to run, as a pattern inside supabase/ (e.g. seed_gen_practice_bank_*.sql)"
+        required: true
+        default: "seed_gen_practice_bank_*.sql"
+  push:
+    branches: [main]
+    paths:
+      - "supabase/seed_*.sql"
+
+concurrency:
+  group: apply-seeds
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check the database secret is set
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then
+            echo "::error::The SUPABASE_DB_URL secret is missing. Add it in Settings → Secrets and variables → Actions, then run this again."
+            exit 1
+          fi
+
+      - name: Work out which seed files to run
+        id: files
+        env:
+          EVENT: ${{ github.event_name }}
+          PATTERN: ${{ github.event.inputs.pattern }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          set -o pipefail
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            case "$PATTERN" in
+              */*|*..*) echo "::error::Give a file name pattern only, without folders"; exit 1 ;;
+            esac
+            ls supabase/$PATTERN 2>/dev/null | grep -E '^supabase/seed_[A-Za-z0-9_.-]+\.sql$' | sort > files.txt || true
+          else
+            if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+              git diff-tree --no-commit-id --name-only --diff-filter=AM -r "$AFTER" > all.txt
+            else
+              git diff --name-only --diff-filter=AM "$BEFORE" "$AFTER" > all.txt
+            fi
+            grep -E '^supabase/seed_[A-Za-z0-9_.-]+\.sql$' all.txt | sort > files.txt || true
+          fi
+          echo "Files to run:"; cat files.txt
+          echo "count=$(wc -l < files.txt | tr -d ' ')" >> "$GITHUB_OUTPUT"
+
+      - name: Install psql
+        if: steps.files.outputs.count != '0'
+        run: command -v psql >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client)
+
+      - name: Apply seed files
+        if: steps.files.outputs.count != '0'
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          set -o pipefail
+          echo "## Question seeds applied" >> "$GITHUB_STEP_SUMMARY"
+          while IFS= read -r f; do
+            echo "### $f" | tee -a "$GITHUB_STEP_SUMMARY"
+            out=$(psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -qtA -F ' : ' -f "$f" 2>&1) || { echo "$out"; echo "::error::$f failed"; echo "FAILED" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
+            echo "$out"
+            echo "$out" | sed 's/^/- /' >> "$GITHUB_STEP_SUMMARY"
+          done < files.txt
