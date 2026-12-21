@@ -11,7 +11,7 @@ import LogoMark from "./ui/Logo.jsx";
 import SubscribeScreen from "./screens/SubscribeScreen.jsx";
 import PaywallGate from "./screens/PaywallGate.jsx";
 import NewQuestionsScreen from "./screens/NewQuestionsScreen.jsx";
-import SupportScreen, { WHATSAPP_NUMBER, WHATSAPP_DISPLAY } from "./screens/SupportScreen.jsx";
+import SupportScreen, { WHATSAPP_NUMBER, WHATSAPP_DISPLAY, TELEGRAM_URL, TELEGRAM_HANDLE } from "./screens/SupportScreen.jsx";
 import UpsellModal from "./screens/UpsellModal.jsx";
 import SchoolPicker from "./ui/SchoolPicker.jsx";
 import { PROGRAMME, viewEnabled } from "./programmes.js";
@@ -25,7 +25,7 @@ import {
   PlayCircle, PauseCircle, ArrowRight, Sparkles, Flame, ChevronDown, ChevronUp,
   Grid3x3, Hash, Timer as TimerIcon, TrendingDown, Medal, Crown, Lock,
   Stethoscope, Microscope, Info, Compass, ClipboardCheck, BadgePlus, LifeBuoy, CalendarCheck, Bell, BellOff, WifiOff, Download, Share,
-  LayoutDashboard, Copy, Gift, Eye, Heart,
+  LayoutDashboard, Copy, Gift, Eye, Heart, Send,
 } from "lucide-react";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line } from "recharts";
 // Bigger screens load only when first opened, so the first download is smaller
@@ -546,6 +546,16 @@ function HomeScreen({ go, startQuiz }) {
           </div>
           <ChevronRight size={17} color={t.textFaint} />
         </Card>
+        <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none" }}>
+          <Card hover style={{ padding: "14px 16px", display: "flex", alignItems: "center", gap: 12, height: "100%", boxSizing: "border-box" }}>
+            <IconBadge icon={Send} color="#fff" bg="#229ED9" size={40} />
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div style={{ fontSize: 14, fontWeight: 800, color: t.text }}>Join our Telegram</div>
+              <div style={{ fontSize: 12.5, color: t.textMuted }}>Daily questions and updates · {TELEGRAM_HANDLE}</div>
+            </div>
+            <ChevronRight size={17} color={t.textFaint} />
+          </Card>
+        </a>
         {(isAdmin || !isJuth(profile)) && (
           <a href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(CLASS_WA_TEXT)}`} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none" }}>
             <Card hover style={{ padding: "14px 16px", display: "flex", alignItems: "center", gap: 12, height: "100%", boxSizing: "border-box" }}>
