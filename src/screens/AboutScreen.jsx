@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { Mail, MessageCircle, ShieldCheck, MapPin, BadgeCheck, ClipboardList, Grid3x3, GraduationCap, Stethoscope, Microscope, Layers, ClipboardCheck, Heart, Info } from "lucide-react";
+import { Mail, MessageCircle, Send, ShieldCheck, MapPin, BadgeCheck, ClipboardList, Grid3x3, GraduationCap, Stethoscope, Microscope, Layers, ClipboardCheck, Heart, Info } from "lucide-react";
 import { Card, SectionHeader, useApp } from "../ui/kit.jsx";
 import { PROGRAMME } from "../programmes.js";
 import { CATEGORY_LIST, QUESTION_BANK } from "../App.jsx";
 import { LegalFooter } from "./AuthScreen.jsx";
+import { TELEGRAM_URL } from "./SupportScreen.jsx";
 
 const APP_VERSION = "1.0.0";
 const BUSINESS_NAME = `${PROGRAMME.appName} Learning Services`;
@@ -130,6 +131,9 @@ export default function AboutScreen() {
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
           <a href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noreferrer" className="press" style={{ flex: "1 1 140px", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, padding: "12px 14px", borderRadius: 12, background: "#1FA855", color: "#fff", fontWeight: 700, fontSize: 14, textDecoration: "none" }}>
             <MessageCircle size={17} /> WhatsApp
+          </a>
+          <a href={TELEGRAM_URL} target="_blank" rel="noreferrer" className="press" style={{ flex: "1 1 140px", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, padding: "12px 14px", borderRadius: 12, background: "#229ED9", color: "#fff", fontWeight: 700, fontSize: 14, textDecoration: "none" }}>
+            <Send size={17} /> Telegram
           </a>
           <a href={`mailto:${CONTACT_EMAIL}`} className="press" style={{ flex: "1 1 140px", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, padding: "12px 14px", borderRadius: 12, border: `1px solid ${t.cardBorder}`, background: t.bgAlt, color: t.text, fontWeight: 700, fontSize: 14, textDecoration: "none" }}>
             <Mail size={17} /> Email

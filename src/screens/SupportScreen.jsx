@@ -1,9 +1,11 @@
-import { LifeBuoy, MessageCircle, Mail, HelpCircle, Clock } from "lucide-react";
+import { LifeBuoy, MessageCircle, Mail, HelpCircle, Clock, Send } from "lucide-react";
 import { Card, SectionHeader, useApp } from "../ui/kit.jsx";
 import { PROGRAMME } from "../programmes.js";
 
 export const WHATSAPP_NUMBER = "2347073813109";
 export const WHATSAPP_DISPLAY = "+234 707 381 3109";
+export const TELEGRAM_URL = "https://t.me/PassCouncilNG";
+export const TELEGRAM_HANDLE = "@PassCouncilNG";
 const SUPPORT_EMAIL = "gurumkanenfot01@gmail.com";
 
 const FAQS = [
@@ -36,6 +38,19 @@ export default function SupportScreen() {
           <div>
             <div style={{ fontSize: 11.5, fontWeight: 700, color: t.textFaint, textTransform: "uppercase", letterSpacing: 0.4 }}>WhatsApp</div>
             <div style={{ fontSize: 15, fontWeight: 700, color: t.text }}>{WHATSAPP_DISPLAY}</div>
+          </div>
+        </Card>
+      </a>
+
+      <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none" }}>
+        <Card style={{ padding: 18, marginBottom: 14, display: "flex", alignItems: "center", gap: 14 }}>
+          <div style={{ width: 44, height: 44, borderRadius: 12, background: "#229ED9", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+            <Send size={20} color="#fff" />
+          </div>
+          <div>
+            <div style={{ fontSize: 11.5, fontWeight: 700, color: t.textFaint, textTransform: "uppercase", letterSpacing: 0.4 }}>Telegram channel</div>
+            <div style={{ fontSize: 15, fontWeight: 700, color: t.text }}>{TELEGRAM_HANDLE}</div>
+            <div style={{ fontSize: 12.5, color: t.textMuted }}>Daily questions, updates and the student group</div>
           </div>
         </Card>
       </a>
