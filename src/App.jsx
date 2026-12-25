@@ -13,6 +13,7 @@ import PaywallGate from "./screens/PaywallGate.jsx";
 import NewQuestionsScreen from "./screens/NewQuestionsScreen.jsx";
 import SupportScreen, { WHATSAPP_NUMBER, WHATSAPP_DISPLAY, TELEGRAM_URL, TELEGRAM_HANDLE } from "./screens/SupportScreen.jsx";
 import UpsellModal from "./screens/UpsellModal.jsx";
+import StudyPlannerScreen, { TodayPlanCard } from "./screens/StudyPlannerScreen.jsx";
 import SchoolPicker from "./ui/SchoolPicker.jsx";
 import { PROGRAMME, viewEnabled } from "./programmes.js";
 import HeroArt from "./ui/HeroArt.jsx";
@@ -520,6 +521,8 @@ function HomeScreen({ go, startQuiz }) {
         </div>
         <ChevronRight size={20} />
       </div>
+
+      <TodayPlanCard go={go} />
 
       {/* Practise */}
       <SectionHeader icon={Zap} title="Practise" />
@@ -1764,6 +1767,7 @@ function SearchScreen() {
 const NAV_MAIN = [
   { id: "home", label: "Home", icon: Home },
   { id: "setup", label: "Mock Exam", icon: ClipboardList },
+  { id: "planner", label: "Study Planner", icon: CalendarCheck },
   { id: "categories", label: "Categories", icon: Grid3x3 },
   { id: "learning", label: "Learning", icon: GraduationCap },
   { id: "calculators", label: "Calculators", icon: Calculator },
@@ -2318,6 +2322,7 @@ export default function App() {
                 {view === "leaderboard" && <LeaderboardScreen />}
                 {view === "flashcards" && <FlashcardsScreen />}
                 {view === "daily" && <DailyChallengeScreen startQuiz={startQuiz} />}
+                {view === "planner" && <StudyPlannerScreen go={go} startQuiz={startQuiz} />}
                 {view === "random" && <RandomQuestionScreen />}
                 {view === "wrongreview" && <WrongReviewScreen startQuiz={startQuiz} />}
                 {view === "search" && <SearchScreen />}
