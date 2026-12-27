@@ -4,6 +4,7 @@
 // Course codes and titles match the Anaesthesia Exam Room papers.
 import { ANAES_COURSE_LESSONS } from "./anaesLessons.js";
 import { ANAES_NOTES1_MODULE } from "./anaesNotes1.js";
+import { ANAES_ILLUSTRATED_MODULE } from "./anaesIllustrated.js";
 import { BEHAV_NOTES1_MODULE } from "./behaviourNotes1.js";
 import { PULMONARY_LESSON, CARDIAC_LESSON, NEURO_TEN_LESSON, CCN421_EXTRAS_LESSON, OBSTETRIC_EMERG_LESSON } from "../lessons/curriculumGaps2.js";
 import { BLS_LESSON } from "../lessons/blsExplained.js";
@@ -108,6 +109,7 @@ export const ANAES_LEARNING_MODULES = [
     description: "Start here: every course in your programme and where to practise it.",
     lessons: [ANAES_CURRICULUM_LESSON],
   },
+  ANAES_ILLUSTRATED_MODULE,
   {
     id: "anaes-courses-explained",
     featured: true,
