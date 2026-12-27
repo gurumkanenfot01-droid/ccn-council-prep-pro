@@ -11,6 +11,7 @@ import { MID_OSCE_PRACTICALS_MODULE } from "./midOscePracticals.js";
 import { GEN_ILLUSTRATED_MODULE } from "./genIllustrated.js";
 import { GEN_MENTAL_HEALTH_MODULE } from "./genMentalHealth.js";
 import { GEN_MEDSURG_SYSTEMS_MODULE } from "./genMedSurgSystems.js";
+import { GEN_ANATOMY_MODULE } from "./genAnatomy.js";
 import { NURSING_THEORIES_LESSON, OBSTETRIC_EMERG_LESSON } from "../lessons/curriculumGaps2.js";
 import { BLS_LESSON } from "../lessons/blsExplained.js";
 import { SHOCK_LESSON } from "../lessons/shockExplained.js";
@@ -45,6 +46,7 @@ export const GEN_ALL_MODULES = [
   GEN_ILLUSTRATED_MODULE,
   GEN_MENTAL_HEALTH_MODULE,
   GEN_MEDSURG_SYSTEMS_MODULE,
+  GEN_ANATOMY_MODULE,
   { ...MID_SECTION, title: "Midwifery Section", icon: "🤰", featured: true,
     description: "Reproductive anatomy, antenatal care, labour, puerperium and breastfeeding, the newborn, complications, obstetric emergencies, family planning, drugs, maternal nutrition, the Labour Care Guide and the midwife's role." },
   MID_RH_MODULE,
