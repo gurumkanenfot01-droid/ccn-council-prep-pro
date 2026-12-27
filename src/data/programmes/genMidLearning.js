@@ -13,6 +13,7 @@ import { GEN_MENTAL_HEALTH_MODULE } from "./genMentalHealth.js";
 import { GEN_MEDSURG_SYSTEMS_MODULE } from "./genMedSurgSystems.js";
 import { GEN_ANATOMY_MODULE } from "./genAnatomy.js";
 import { GEN_CHILD_HEALTH_MODULE } from "./genChildHealth.js";
+import { MID_ILLUSTRATED2_MODULE } from "./midIllustrated2.js";
 import { GEN_PHARMACOLOGY_MODULE } from "./genPharmacology.js";
 import { GEN_MICROBIOLOGY_MODULE } from "./genMicrobiology.js";
 import { GEN_NUTRITION_MODULE } from "./genNutrition.js";
@@ -54,6 +55,7 @@ export const GEN_ALL_MODULES = [
   GEN_MEDSURG_SYSTEMS_MODULE,
   GEN_ANATOMY_MODULE,
   GEN_CHILD_HEALTH_MODULE,
+  { ...MID_ILLUSTRATED2_MODULE, id: "gen-mid-illustrated-2" },
   GEN_PHARMACOLOGY_MODULE,
   GEN_MICROBIOLOGY_MODULE,
   GEN_NUTRITION_MODULE,
@@ -83,6 +85,7 @@ export const GEN_ALL_MODULES = [
 export const MID_ALL_MODULES = [
   ...MID_LEARNING_MODULES,
   { ...GEN_ILLUSTRATED_MODULE, id: "mid-illustrated" },
+  MID_ILLUSTRATED2_MODULE,
   { ...GEN_CHILD_HEALTH_MODULE, id: "mid-child-health" },
   MID_RH_MODULE,
   { ...MID_POSTNATAL_NOTES_MODULE, featured: true },
