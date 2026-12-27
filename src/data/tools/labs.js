@@ -1,0 +1,55 @@
+// Normal adult reference ranges commonly used in Nigerian nursing exams.
+// Ranges differ slightly between laboratories; always use the local lab's range.
+export const LAB_GROUPS = [
+  { id: "fbc", label: "Full blood count", rows: [
+    ["Haemoglobin (female)", "12–16 g/dL", "Low: anaemia. In pregnancy below 11 g/dL is anaemia."],
+    ["Haemoglobin (male)", "13–17 g/dL", ""],
+    ["Packed cell volume (PCV)", "36–46% (F), 40–52% (M)", "PCV ÷ 3 ≈ Hb."],
+    ["White blood cells", "4–11 × 10⁹/L", "High: infection, leukaemia. Low: bone marrow suppression."],
+    ["Neutrophils", "2–7.5 × 10⁹/L", "Below 0.5 = severe neutropenia (sepsis risk)."],
+    ["Platelets", "150–400 × 10⁹/L", "Below 50: bleeding risk; below 20: spontaneous bleeding."],
+    ["ESR", "Under 20 mm/h", "Raised in inflammation, TB, myeloma."],
+  ] },
+  { id: "eucr", label: "Electrolytes, urea and creatinine", rows: [
+    ["Sodium", "135–145 mmol/L", "Low: confusion, fits. High: thirst, confusion."],
+    ["Potassium", "3.5–5.0 mmol/L", "Above 6.5 or below 2.5 is an emergency (arrhythmias)."],
+    ["Chloride", "98–106 mmol/L", ""],
+    ["Bicarbonate", "22–28 mmol/L", "Low in metabolic acidosis (DKA, kidney failure)."],
+    ["Urea", "2.5–7.5 mmol/L", "High: kidney failure, dehydration, GI bleeding."],
+    ["Creatinine", "60–110 µmol/L", "Best simple marker of kidney function."],
+    ["Calcium (total)", "2.2–2.6 mmol/L", "Low: tetany, Chvostek and Trousseau signs."],
+    ["Magnesium", "0.7–1.0 mmol/L", "Therapeutic level in eclampsia 2–3.5 mmol/L."],
+  ] },
+  { id: "glucose", label: "Blood glucose and diabetes", rows: [
+    ["Fasting blood glucose", "3.9–5.5 mmol/L (70–100 mg/dL)", "7.0 or more on two occasions = diabetes."],
+    ["Random blood glucose", "Under 7.8 mmol/L", "11.1 or more with symptoms = diabetes."],
+    ["HbA1c", "Under 42 mmol/mol (6.0%)", "48 (6.5%) or more = diabetes."],
+    ["Hypoglycaemia", "Below 4.0 mmol/L (72 mg/dL)", "Treat: 15–20 g fast sugar, recheck in 15 min."],
+    ["Neonatal hypoglycaemia", "Below 2.6 mmol/L", "Feed and recheck; IV dextrose if persistent."],
+  ] },
+  { id: "abg", label: "Arterial blood gases", rows: [
+    ["pH", "7.35–7.45", "Below 7.35 acidosis; above 7.45 alkalosis."],
+    ["PaCO₂", "4.7–6.0 kPa (35–45 mmHg)", "Respiratory component."],
+    ["PaO₂ (on air)", "10–13 kPa (75–100 mmHg)", "Below 8 kPa = respiratory failure."],
+    ["HCO₃⁻", "22–26 mmol/L", "Metabolic component."],
+    ["Base excess", "−2 to +2", ""],
+    ["Lactate", "Under 2 mmol/L", "Above 4 suggests severe sepsis or shock."],
+  ] },
+  { id: "lft", label: "Liver function and others", rows: [
+    ["Bilirubin (total)", "3–21 µmol/L", "Jaundice visible above about 40–50 µmol/L."],
+    ["ALT", "5–40 U/L", "Raised in liver cell damage (hepatitis)."],
+    ["Alkaline phosphatase", "30–130 U/L", "Raised in biliary obstruction, bone disease, pregnancy."],
+    ["Albumin", "35–50 g/L", "Low: malnutrition, liver or kidney disease, oedema."],
+    ["INR", "0.9–1.2 (2–3 on warfarin)", ""],
+    ["Total cholesterol", "Under 5.2 mmol/L", ""],
+  ] },
+  { id: "urine", label: "Urine and vital signs", rows: [
+    ["Urine output", "At least 0.5 ml/kg/h (about 30 ml/h)", "Below this suggests poor kidney perfusion."],
+    ["Urine specific gravity", "1.005–1.030", "High: dehydration. Fixed low: kidney failure."],
+    ["Adult pulse", "60–100 beats/min", "Newborn 120–160; child 80–120."],
+    ["Adult respiratory rate", "12–20 breaths/min", "Newborn 30–60."],
+    ["Blood pressure", "Below 120/80 mmHg ideal", "140/90 or more = hypertension (and in pregnancy)."],
+    ["Temperature", "36.1–37.5 °C", "38 °C or more = fever."],
+    ["Oxygen saturation", "94–98% (88–92% in COPD)", ""],
+  ] },
+];

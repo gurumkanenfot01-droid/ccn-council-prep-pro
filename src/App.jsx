@@ -14,6 +14,7 @@ import NewQuestionsScreen from "./screens/NewQuestionsScreen.jsx";
 import SupportScreen, { WHATSAPP_NUMBER, WHATSAPP_DISPLAY, TELEGRAM_URL, TELEGRAM_HANDLE } from "./screens/SupportScreen.jsx";
 import UpsellModal from "./screens/UpsellModal.jsx";
 import StudyPlannerScreen, { TodayPlanCard } from "./screens/StudyPlannerScreen.jsx";
+import { DrugGuideScreen, ReadinessScreen, CarePlanScreen, GlossaryScreen, LogbookScreen, AchievementsScreen, FocusTimerScreen, NurseToolkit } from "./screens/NurseToolsScreens.jsx";
 import SchoolPicker from "./ui/SchoolPicker.jsx";
 import { PROGRAMME, viewEnabled } from "./programmes.js";
 import HeroArt from "./ui/HeroArt.jsx";
@@ -27,6 +28,7 @@ import {
   Grid3x3, Hash, Timer as TimerIcon, TrendingDown, Medal, Crown, Lock,
   Stethoscope, Microscope, Info, Compass, ClipboardCheck, BadgePlus, LifeBuoy, CalendarCheck, Bell, BellOff, WifiOff, Download, Share,
   LayoutDashboard, Copy, Gift, Eye, Heart, Send,
+  Pill, FlaskConical, ClipboardPen, BookA, NotebookPen,
 } from "lucide-react";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line } from "recharts";
 // Bigger screens load only when first opened, so the first download is smaller
@@ -523,6 +525,8 @@ function HomeScreen({ go, startQuiz }) {
       </div>
 
       <TodayPlanCard go={go} />
+
+      {PROGRAMME.features.nurseTools && <NurseToolkit go={go} />}
 
       {/* Practise */}
       <SectionHeader icon={Zap} title="Practise" />
@@ -1783,6 +1787,14 @@ const NAV_MORE = [
   { id: "bookmarks", label: "Bookmarks", icon: Bookmark },
   { id: "wrongreview", label: "Wrong Answers", icon: XCircle },
   { id: "flashcards", label: "Flashcards", icon: Layers },
+  { id: "readiness", label: "Exam Readiness", icon: Target },
+  { id: "drugs", label: "Drug Guide", icon: Pill },
+  { id: "labs", label: "Lab Values", icon: FlaskConical },
+  { id: "careplan", label: "Care Plan Builder", icon: ClipboardPen },
+  { id: "glossary", label: "Medical Dictionary", icon: BookA },
+  { id: "logbook", label: "Clinical Logbook", icon: NotebookPen },
+  { id: "badges", label: "Badges & Level", icon: Award },
+  { id: "focus", label: "Focus Timer", icon: TimerIcon },
   { id: "daily", label: "Daily Challenge", icon: Sparkles },
   { id: "random", label: "Random Question", icon: Shuffle },
   { id: "leaderboard", label: "Leaderboard", icon: Trophy },
@@ -1837,7 +1849,7 @@ export default function App() {
   // Links like ...app/#examroom or #subscribe open that page directly.
   const [view, setView] = useState(() => {
     const h = (window.location.hash || "").replace(/^#\/?/, "");
-    if (["examroom", "subscribe", "learning", "calculators"].includes(h) && viewEnabled(h)) return h;
+    if (["examroom", "subscribe", "learning", "calculators", "readiness", "drugs", "labs", "careplan", "glossary", "logbook", "badges", "focus"].includes(h) && viewEnabled(h)) return h;
     return welcomeSeen() ? "home" : "welcome";
   });
   const [viewParams, setViewParams] = useState({});
@@ -2323,6 +2335,14 @@ export default function App() {
                 {view === "flashcards" && <FlashcardsScreen />}
                 {view === "daily" && <DailyChallengeScreen startQuiz={startQuiz} />}
                 {view === "planner" && <StudyPlannerScreen go={go} startQuiz={startQuiz} />}
+                {view === "readiness" && <ReadinessScreen startQuiz={startQuiz} />}
+                {view === "drugs" && <DrugGuideScreen key="drugs" initialTab="drugs" />}
+                {view === "labs" && <DrugGuideScreen key="labs" initialTab="labs" />}
+                {view === "careplan" && <CarePlanScreen />}
+                {view === "glossary" && <GlossaryScreen />}
+                {view === "logbook" && <LogbookScreen />}
+                {view === "badges" && <AchievementsScreen />}
+                {view === "focus" && <FocusTimerScreen />}
                 {view === "random" && <RandomQuestionScreen />}
                 {view === "wrongreview" && <WrongReviewScreen startQuiz={startQuiz} />}
                 {view === "search" && <SearchScreen />}
