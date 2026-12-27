@@ -9,6 +9,7 @@ import { MID_POSTNATAL_NOTES_MODULE } from "./midPostnatalNotes.js";
 import { GEN_COUNCIL_QA_MODULE, CQA_MIDWIFERY_LESSON } from "./genCouncilQaNotes.js";
 import { MID_OSCE_PRACTICALS_MODULE } from "./midOscePracticals.js";
 import { GEN_ILLUSTRATED_MODULE } from "./genIllustrated.js";
+import { GEN_MENTAL_HEALTH_MODULE } from "./genMentalHealth.js";
 import { NURSING_THEORIES_LESSON, OBSTETRIC_EMERG_LESSON } from "../lessons/curriculumGaps2.js";
 import { BLS_LESSON } from "../lessons/blsExplained.js";
 import { SHOCK_LESSON } from "../lessons/shockExplained.js";
@@ -41,6 +42,7 @@ const MID_SECTION = MID_LEARNING_MODULES.find(m => m.id === "mid-core");
 export const GEN_ALL_MODULES = [
   ...GEN_LEARNING_MODULES,
   GEN_ILLUSTRATED_MODULE,
+  GEN_MENTAL_HEALTH_MODULE,
   { ...MID_SECTION, title: "Midwifery Section", icon: "🤰", featured: true,
     description: "Reproductive anatomy, antenatal care, labour, puerperium and breastfeeding, the newborn, complications, obstetric emergencies, family planning, drugs, maternal nutrition, the Labour Care Guide and the midwife's role." },
   MID_RH_MODULE,

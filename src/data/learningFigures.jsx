@@ -1,4 +1,5 @@
 import { MID_FIGURES } from "./midFigures.jsx";
+import { MH_FIGURES } from "./mhFigures.jsx";
 
 // Drawn illustrations for Learning lessons. A lesson uses one with
 //   { type: "figure", name: "<key below>", caption: "..." }
@@ -612,4 +613,4 @@ function SedationDose() {
   );
 }
 
-export const FIGURES = { ...MID_FIGURES, airway: Airway, airTrapping: AirTrapping, circuit: Circuit, ladder: Ladder, drcab: Drcab, chain: Chain, burnZones: BurnZones, burnDepth: BurnDepth, ruleOfNines: RuleOfNines, phScale: PhScale, abgSteps: AbgSteps, shockTypes: ShockTypes, sepsisLadder: SepsisLadder, gcsScale: GcsScale, computerParts: ComputerParts, foodFunctions: FoodFunctions, nephron: Nephron, raas: Raas, peepAlveoli: PeepAlveoli, variables: Variables, nmcnOrg: NmcnOrg, glucoseBalance: GlucoseBalance, emotionTheories: EmotionTheories, sedationDose: SedationDose };
+export const FIGURES = { ...MID_FIGURES, ...MH_FIGURES, airway: Airway, airTrapping: AirTrapping, circuit: Circuit, ladder: Ladder, drcab: Drcab, chain: Chain, burnZones: BurnZones, burnDepth: BurnDepth, ruleOfNines: RuleOfNines, phScale: PhScale, abgSteps: AbgSteps, shockTypes: ShockTypes, sepsisLadder: SepsisLadder, gcsScale: GcsScale, computerParts: ComputerParts, foodFunctions: FoodFunctions, nephron: Nephron, raas: Raas, peepAlveoli: PeepAlveoli, variables: Variables, nmcnOrg: NmcnOrg, glucoseBalance: GlucoseBalance, emotionTheories: EmotionTheories, sedationDose: SedationDose };
