@@ -149,7 +149,7 @@ function Block({ b }) {
       return (
         <div style={{ border: `1px solid ${t.cardBorder}`, borderRadius: 14, overflow: "hidden", margin: "0 0 14px" }}>
           <div style={{ background: t.navySoft, padding: "12px 16px", borderLeft: `4px solid ${t.navy}` }}>
-            <div style={{ fontSize: 11.5, fontWeight: 800, color: t.navy, letterSpacing: 0.6, marginBottom: 4 }}>📖 THE LECTURE SAYS</div>
+            <div style={{ fontSize: 11.5, fontWeight: 800, color: t.navy, letterSpacing: 0.6, marginBottom: 4 }}>{b.label || "📖 THE LECTURE SAYS"}</div>
             <div style={{ ...body, fontWeight: 700 }}><Rich text={b.line} /></div>
           </div>
           <div style={{ padding: "12px 16px", borderLeft: `4px solid ${t.emerald}` }}>
