@@ -386,20 +386,23 @@ async function saveNoteHighlights(value) {
 // pushes one entry then saves the whole (capped) array back, so the newest
 // entry is always the last element after the slice(-500).
 async function loadLeaderboard() {
-  const { data, error } = await scopedQuery(scope => scope(supabase
+  const run = cols => scopedQuery(scope => scope(supabase
     .from("leaderboard_entries")
-    .select("name, pct, correct, total, created_at"))
+    .select(cols))
     .order("pct", { ascending: false })
     .limit(500));
+  // The school column was added for study groups; fall back if it isn't there yet.
+  let { data, error } = await run("name, pct, correct, total, created_at, school");
+  if (error) ({ data, error } = await run("name, pct, correct, total, created_at"));
   if (error || !data) return [];
-  return data.map(r => ({ name: r.name, pct: Number(r.pct), correct: r.correct, total: r.total, date: r.created_at }));
+  return data.map(r => ({ name: r.name, pct: Number(r.pct), correct: r.correct, total: r.total, date: r.created_at, ...(r.school ? { school: r.school } : {}) }));
 }
 
 async function saveLeaderboard(entries) {
   const userId = requireUserId();
   const entry = entries[entries.length - 1];
   if (!entry) return;
-  must(await supabase.from("leaderboard_entries").insert({
+  const row = {
     ...PROGRAMME_FIELDS,
     user_id: userId,
     name: entry.name,
@@ -407,7 +410,12 @@ async function saveLeaderboard(entries) {
     correct: entry.correct,
     total: entry.total,
     created_at: entry.date,
-  }));
+  };
+  if (entry.school) {
+    const { error } = await supabase.from("leaderboard_entries").insert({ ...row, school: String(entry.school).slice(0, 120) });
+    if (!error) return;
+  }
+  must(await supabase.from("leaderboard_entries").insert(row));
 }
 
 // Per-user data that is saved on the device after each successful load, so a

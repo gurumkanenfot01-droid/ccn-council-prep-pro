@@ -45,7 +45,11 @@ self.addEventListener("notificationclick", (event) => {
   event.waitUntil(
     self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((clients) => {
       for (const client of clients) {
-        if ("focus" in client) return client.focus();
+        if ("focus" in client) {
+          // Open the linked page (e.g. today's question) in the app that is already open.
+          if (url !== "/" && "navigate" in client) return client.navigate(url).then((c) => (c || client).focus()).catch(() => client.focus());
+          return client.focus();
+        }
       }
       if (self.clients.openWindow) return self.clients.openWindow(url);
     })
