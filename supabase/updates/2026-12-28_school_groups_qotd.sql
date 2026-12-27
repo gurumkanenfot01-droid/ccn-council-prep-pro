@@ -1,10 +1,11 @@
--- Study groups and Question of the Day (General Nursing & Midwifery app). Safe to run again.
+-- Study groups and Question of the Day for every app. Safe to run again.
 --
 -- 1. leaderboard_entries.school: scores carry the student's school, so the app can show a
 --    "My school" leaderboard (study group).
 -- 2. qotd_pick(programme): today's question, the same one the app shows (questions in id
 --    order, index = days since 1970-01-01 modulo the count).
--- 3. A daily 07:30 Nigeria-time (06:30 UTC) push with today's question for the gen app.
+-- 3. A daily 07:30 Nigeria-time (06:30 UTC) push with today's question for every app
+--    (gen, mid, ccn, anaes, periop, onc), each with its own question.
 --    It reuses the address and cron secret of the existing 'ccn-daily-reminder' job, so no
 --    secret is written in this file. If pg_cron or that job is missing, this step is skipped
 --    with a notice and nothing else is affected.
@@ -26,7 +27,7 @@ revoke all on function public.qotd_pick(text) from public, anon, authenticated;
 
 do $$
 declare
-  cmd text; sec text; endpoint text;
+  cmd text; sec text; endpoint text; prog text;
 begin
   if to_regclass('cron.job') is null then
     raise notice 'Question of the Day push: pg_cron is not installed — skipped';
@@ -43,26 +44,29 @@ begin
     raise notice 'Question of the Day push: reminder job is not fully set up — skipped';
     return;
   end if;
-  begin
-    perform cron.unschedule('gen-question-of-the-day');
-  exception when others then null;
-  end;
-  perform cron.schedule('gen-question-of-the-day', '30 6 * * *', format($job$
-    select net.http_post(
-      url := %L,
-      headers := jsonb_build_object('Content-Type', 'application/json', 'x-cron-secret', %L),
-      body := (select jsonb_build_object(
-        'title', '❓ Question of the day',
-        'body', left(p.q, 170) || case when length(p.q) > 170 then '…' else '' end,
-        'url', '/#qotd/' || p.id,
-        'programme', 'gen') from public.qotd_pick('gen') p)
-    );
-  $job$, endpoint, sec));
-  raise notice 'Question of the Day push scheduled daily at 06:30 UTC for the gen app';
+  foreach prog in array array['gen', 'mid', 'ccn', 'anaes', 'periop', 'onc'] loop
+    begin
+      perform cron.unschedule(prog || '-question-of-the-day');
+    exception when others then null;
+    end;
+    perform cron.schedule(prog || '-question-of-the-day', '30 6 * * *', format($job$
+      select net.http_post(
+        url := %L,
+        headers := jsonb_build_object('Content-Type', 'application/json', 'x-cron-secret', %L),
+        body := (select jsonb_build_object(
+          'title', '❓ Question of the day',
+          'body', left(p.q, 170) || case when length(p.q) > 170 then '…' else '' end,
+          'url', '/#qotd/' || p.id,
+          'programme', %L) from public.qotd_pick(%L) p)
+      );
+    $job$, endpoint, sec, prog, prog));
+  end loop;
+  raise notice 'Question of the Day push scheduled daily at 06:30 UTC for gen, mid, ccn, anaes, periop and onc';
 exception when others then
   raise notice 'Question of the Day push: could not schedule (%) — skipped', sqlerrm;
 end $$;
 
 select 'leaderboard school column' as item, 'ready' as value
 union all
-select 'question of the day (gen)', coalesce((select left(q, 60) from public.qotd_pick('gen')), 'no questions');
+select 'question of the day (' || p || ')', coalesce((select left(q, 60) from public.qotd_pick(p)), 'no questions')
+  from unnest(array['gen', 'mid', 'ccn', 'anaes', 'periop', 'onc']) p;
