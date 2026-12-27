@@ -9,6 +9,7 @@ import { NURSING_PROCESS_LESSON } from "../lessons/nursingProcessPlanning.js";
 import { SURG_NUTRITION_LESSON } from "../lessons/surgicalNutrition.js";
 import { ONC_DEPTH_MODULE } from "./oncLessons2.js";
 import { ONC_NOTES_MODULE } from "./oncLessons3.js";
+import { ONC_ILLUSTRATED_MODULE } from "./oncIllustrated.js";
 
 const L = (id, title, summary, minutes, blocks) => ({ id: "onc-" + id, title, summary, minutes, blocks });
 
@@ -478,6 +479,7 @@ export const ONC_LEARNING_MODULES = [
     description: "Cancer biology, prevention and diagnosis, chemotherapy and safe handling, radiotherapy and other treatments, side effects, emergencies, common cancers and palliative care.",
     lessons: [ONC_BASICS_LESSON, ONC_EMERGENCIES_LESSON, ONC_SCREENING_LESSON, ONC_CHEMO_LESSON, ONC_SAFE_HANDLING_LESSON, ONC_OTHER_TREATMENTS_LESSON, ONC_SIDE_EFFECTS_LESSON, ONC_COMMON_CANCERS_LESSON, ONC_PALLIATIVE_LESSON],
   },
+  ONC_ILLUSTRATED_MODULE,
   ONC_DEPTH_MODULE,
   ONC_NOTES_MODULE,
   {
