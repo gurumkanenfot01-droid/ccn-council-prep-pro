@@ -5,6 +5,7 @@ import { AP_FIGURES } from "./apFigures.jsx";
 import { CH_FIGURES } from "./chFigures.jsx";
 import { MS2_FIGURES } from "./ms2Figures.jsx";
 import { PH_FIGURES } from "./phFigures.jsx";
+import { MB_FIGURES } from "./mbFigures.jsx";
 
 // Drawn illustrations for Learning lessons. A lesson uses one with
 //   { type: "figure", name: "<key below>", caption: "..." }
@@ -618,4 +619,4 @@ function SedationDose() {
   );
 }
 
-export const FIGURES = { ...MID_FIGURES, ...MH_FIGURES, ...MS_FIGURES, ...AP_FIGURES, ...CH_FIGURES, ...MS2_FIGURES, ...PH_FIGURES, airway: Airway, airTrapping: AirTrapping, circuit: Circuit, ladder: Ladder, drcab: Drcab, chain: Chain, burnZones: BurnZones, burnDepth: BurnDepth, ruleOfNines: RuleOfNines, phScale: PhScale, abgSteps: AbgSteps, shockTypes: ShockTypes, sepsisLadder: SepsisLadder, gcsScale: GcsScale, computerParts: ComputerParts, foodFunctions: FoodFunctions, nephron: Nephron, raas: Raas, peepAlveoli: PeepAlveoli, variables: Variables, nmcnOrg: NmcnOrg, glucoseBalance: GlucoseBalance, emotionTheories: EmotionTheories, sedationDose: SedationDose };
+export const FIGURES = { ...MID_FIGURES, ...MH_FIGURES, ...MS_FIGURES, ...AP_FIGURES, ...CH_FIGURES, ...MS2_FIGURES, ...PH_FIGURES, ...MB_FIGURES, airway: Airway, airTrapping: AirTrapping, circuit: Circuit, ladder: Ladder, drcab: Drcab, chain: Chain, burnZones: BurnZones, burnDepth: BurnDepth, ruleOfNines: RuleOfNines, phScale: PhScale, abgSteps: AbgSteps, shockTypes: ShockTypes, sepsisLadder: SepsisLadder, gcsScale: GcsScale, computerParts: ComputerParts, foodFunctions: FoodFunctions, nephron: Nephron, raas: Raas, peepAlveoli: PeepAlveoli, variables: Variables, nmcnOrg: NmcnOrg, glucoseBalance: GlucoseBalance, emotionTheories: EmotionTheories, sedationDose: SedationDose };
