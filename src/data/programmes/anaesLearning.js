@@ -5,6 +5,7 @@
 import { ANAES_COURSE_LESSONS } from "./anaesLessons.js";
 import { ANAES_NOTES1_MODULE } from "./anaesNotes1.js";
 import { ANAES_ILLUSTRATED_MODULE } from "./anaesIllustrated.js";
+import { ANAES_ILLUSTRATED2_MODULE } from "./anaesIllustrated2.js";
 import { BEHAV_NOTES1_MODULE } from "./behaviourNotes1.js";
 import { PULMONARY_LESSON, CARDIAC_LESSON, NEURO_TEN_LESSON, CCN421_EXTRAS_LESSON, OBSTETRIC_EMERG_LESSON } from "../lessons/curriculumGaps2.js";
 import { BLS_LESSON } from "../lessons/blsExplained.js";
@@ -110,6 +111,7 @@ export const ANAES_LEARNING_MODULES = [
     lessons: [ANAES_CURRICULUM_LESSON],
   },
   ANAES_ILLUSTRATED_MODULE,
+  ANAES_ILLUSTRATED2_MODULE,
   {
     id: "anaes-courses-explained",
     featured: true,
