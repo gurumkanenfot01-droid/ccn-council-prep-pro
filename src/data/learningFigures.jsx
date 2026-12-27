@@ -15,6 +15,7 @@ import { ON_FIGURES } from "./onFigures.jsx";
 import { MW2_FIGURES } from "./mw2Figures.jsx";
 import { PO2_FIGURES } from "./po2Figures.jsx";
 import { AN2_FIGURES } from "./an2Figures.jsx";
+import { ON2_FIGURES } from "./on2Figures.jsx";
 
 // Drawn illustrations for Learning lessons. A lesson uses one with
 //   { type: "figure", name: "<key below>", caption: "..." }
@@ -628,4 +629,4 @@ function SedationDose() {
   );
 }
 
-export const FIGURES = { ...MID_FIGURES, ...MH_FIGURES, ...MS_FIGURES, ...AP_FIGURES, ...CH_FIGURES, ...MS2_FIGURES, ...PH_FIGURES, ...MB_FIGURES, ...NU_FIGURES, ...CM_FIGURES, ...FN_FIGURES, ...PO_FIGURES, ...AN_FIGURES, ...ON_FIGURES, ...MW2_FIGURES, ...PO2_FIGURES, ...AN2_FIGURES, airway: Airway, airTrapping: AirTrapping, circuit: Circuit, ladder: Ladder, drcab: Drcab, chain: Chain, burnZones: BurnZones, burnDepth: BurnDepth, ruleOfNines: RuleOfNines, phScale: PhScale, abgSteps: AbgSteps, shockTypes: ShockTypes, sepsisLadder: SepsisLadder, gcsScale: GcsScale, computerParts: ComputerParts, foodFunctions: FoodFunctions, nephron: Nephron, raas: Raas, peepAlveoli: PeepAlveoli, variables: Variables, nmcnOrg: NmcnOrg, glucoseBalance: GlucoseBalance, emotionTheories: EmotionTheories, sedationDose: SedationDose };
+export const FIGURES = { ...MID_FIGURES, ...MH_FIGURES, ...MS_FIGURES, ...AP_FIGURES, ...CH_FIGURES, ...MS2_FIGURES, ...PH_FIGURES, ...MB_FIGURES, ...NU_FIGURES, ...CM_FIGURES, ...FN_FIGURES, ...PO_FIGURES, ...AN_FIGURES, ...ON_FIGURES, ...MW2_FIGURES, ...PO2_FIGURES, ...AN2_FIGURES, ...ON2_FIGURES, airway: Airway, airTrapping: AirTrapping, circuit: Circuit, ladder: Ladder, drcab: Drcab, chain: Chain, burnZones: BurnZones, burnDepth: BurnDepth, ruleOfNines: RuleOfNines, phScale: PhScale, abgSteps: AbgSteps, shockTypes: ShockTypes, sepsisLadder: SepsisLadder, gcsScale: GcsScale, computerParts: ComputerParts, foodFunctions: FoodFunctions, nephron: Nephron, raas: Raas, peepAlveoli: PeepAlveoli, variables: Variables, nmcnOrg: NmcnOrg, glucoseBalance: GlucoseBalance, emotionTheories: EmotionTheories, sedationDose: SedationDose };
