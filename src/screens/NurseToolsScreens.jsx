@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   Pill, FlaskConical, Search, ChevronDown, ChevronUp, Target, CalendarClock, PlayCircle, ClipboardPen, BookA, Trophy,
-  NotebookPen, Timer, Plus, Trash2, CheckCircle2, Circle, Pause, RotateCcw, Award, Lock, Share2,
+  NotebookPen, Timer, Calculator, MessagesSquare, ScrollText, GraduationCap, WifiOff, Plus, Trash2, CheckCircle2, Circle, Pause, RotateCcw, Award, Lock, Share2,
 } from "lucide-react";
 import { useApp, Card, Button, Chip, SectionHeader, IconBadge, EmptyState } from "../ui/kit.jsx";
 import { CATEGORY_LIST } from "../App.jsx";
@@ -521,6 +521,11 @@ export function NurseToolkit({ go }) {
     ["logbook", NotebookPen, "Logbook", "Clinical procedures", "#1C93A8"],
     ["badges", Award, "Badges", "Levels & rewards", "#D9A21B"],
     ["focus", Timer, "Focus Timer", "25-min study sessions", "#9B3B8E"],
+    ["drugcalc", Calculator, "Drug Calc Quiz", "Doses & drip rates", "#C0392B"],
+    ["sbar", MessagesSquare, "SBAR Practice", "Handover cases", "#2F7D4F"],
+    ["past", ScrollText, "Past Questions", "By paper and year", "#5A6FD0"],
+    ["certificate", GraduationCap, "Certificate", "Unlock at 70% ready", "#B8660B"],
+    ["offline", WifiOff, "Use Offline", "Study without data", "#475569"],
   ];
   return (
     <div style={{ marginBottom: 24 }}>

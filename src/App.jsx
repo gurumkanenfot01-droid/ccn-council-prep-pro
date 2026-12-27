@@ -14,6 +14,7 @@ import NewQuestionsScreen from "./screens/NewQuestionsScreen.jsx";
 import SupportScreen, { WHATSAPP_NUMBER, WHATSAPP_DISPLAY, TELEGRAM_URL, TELEGRAM_HANDLE } from "./screens/SupportScreen.jsx";
 import UpsellModal from "./screens/UpsellModal.jsx";
 import StudyPlannerScreen, { TodayPlanCard } from "./screens/StudyPlannerScreen.jsx";
+import { DrugCalcScreen, SbarScreen, QotdScreen, QotdCard, PastQuestionsScreen, CertificateScreen, OfflineScreen } from "./screens/NurseTools2Screens.jsx";
 import { DrugGuideScreen, ReadinessScreen, CarePlanScreen, GlossaryScreen, LogbookScreen, AchievementsScreen, FocusTimerScreen, NurseToolkit } from "./screens/NurseToolsScreens.jsx";
 import SchoolPicker from "./ui/SchoolPicker.jsx";
 import { PROGRAMME, viewEnabled } from "./programmes.js";
@@ -28,7 +29,7 @@ import {
   Grid3x3, Hash, Timer as TimerIcon, TrendingDown, Medal, Crown, Lock,
   Stethoscope, Microscope, Info, Compass, ClipboardCheck, BadgePlus, LifeBuoy, CalendarCheck, Bell, BellOff, WifiOff, Download, Share,
   LayoutDashboard, Copy, Gift, Eye, Heart, Send,
-  Pill, FlaskConical, ClipboardPen, BookA, NotebookPen,
+  Pill, FlaskConical, ClipboardPen, BookA, NotebookPen, MessagesSquare, HelpCircle, ScrollText,
 } from "lucide-react";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line } from "recharts";
 // Bigger screens load only when first opened, so the first download is smaller
@@ -526,6 +527,7 @@ function HomeScreen({ go, startQuiz }) {
 
       <TodayPlanCard go={go} />
 
+      {PROGRAMME.features.nurseTools && <QotdCard go={go} />}
       {PROGRAMME.features.nurseTools && <NurseToolkit go={go} />}
 
       {/* Practise */}
@@ -1510,6 +1512,7 @@ function LeaderboardScreen() {
   const { t, profile } = useApp();
   const [entries, setEntries] = useState([]);
   const [range, setRange] = useState("week");
+  const [schoolOnly, setSchoolOnly] = useState(false);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -1518,7 +1521,8 @@ function LeaderboardScreen() {
 
   const now = Date.now();
   const rangeMs = range === "week" ? 7 * 86400000 : 30 * 86400000;
-  const filtered = entries.filter(e => now - new Date(e.date).getTime() < rangeMs);
+  const mySchool = (profile.school || "").trim().toLowerCase();
+  const filtered = entries.filter(e => now - new Date(e.date).getTime() < rangeMs && (!schoolOnly || (mySchool && (e.school || "").trim().toLowerCase() === mySchool)));
   const best = {};
   filtered.forEach(e => { if (!best[e.name] || e.pct > best[e.name].pct) best[e.name] = e; });
   const ranked = Object.values(best).sort((a, b) => b.pct - a.pct).slice(0, 20);
@@ -1534,7 +1538,9 @@ function LeaderboardScreen() {
       <div style={{ display: "flex", gap: 8, marginBottom: 18 }}>
         <Chip active={range === "week"} onClick={() => setRange("week")}>This Week</Chip>
         <Chip active={range === "month"} onClick={() => setRange("month")}>This Month</Chip>
+        {profile.school && <Chip active={schoolOnly} onClick={() => setSchoolOnly(v => !v)}>🏫 My school</Chip>}
       </div>
+      {schoolOnly && <div style={{ fontSize: 12.5, color: t.textMuted, margin: "-8px 0 14px" }}>Study group: students from <b>{profile.school}</b>. Scores submitted from now on carry your school.</div>}
       {loading ? (
         <EmptyState icon={Trophy} text="Loading..." />
       ) : ranked.length === 0 ? (
@@ -1546,7 +1552,7 @@ function LeaderboardScreen() {
               <div className="f-mono" style={{ width: 26, textAlign: "center", fontWeight: 800, color: i === 0 ? t.amber : i === 1 ? t.textMuted : i === 2 ? "#B87333" : t.textFaint, fontSize: i < 3 ? 18 : 14 }}>
                 {i === 0 ? <Crown size={18} color={t.amber} /> : `#${i + 1}`}
               </div>
-              <div style={{ flex: 1, fontSize: 14, fontWeight: 700, color: t.text }}>{e.name}{e.name === profile.name && <span style={{ color: t.navy, fontWeight: 600 }}> (you)</span>}</div>
+              <div style={{ flex: 1, minWidth: 0 }}><div style={{ fontSize: 14, fontWeight: 700, color: t.text }}>{e.name}{e.name === profile.name && <span style={{ color: t.navy, fontWeight: 600 }}> (you)</span>}</div>{e.school && <div style={{ fontSize: 11.5, color: t.textFaint }}>{e.school}</div>}</div>
               <div className="f-mono" style={{ fontWeight: 800, color: t.navy, fontSize: 15 }}>{e.pct}%</div>
             </Card>
           ))}
@@ -1795,6 +1801,12 @@ const NAV_MORE = [
   { id: "logbook", label: "Clinical Logbook", icon: NotebookPen },
   { id: "badges", label: "Badges & Level", icon: Award },
   { id: "focus", label: "Focus Timer", icon: TimerIcon },
+  { id: "drugcalc", label: "Drug Calculation Quiz", icon: Calculator },
+  { id: "sbar", label: "SBAR Handover Practice", icon: MessagesSquare },
+  { id: "qotd", label: "Question of the Day", icon: HelpCircle },
+  { id: "past", label: "Past Questions", icon: ScrollText },
+  { id: "certificate", label: "Readiness Certificate", icon: Medal },
+  { id: "offline", label: "Use Offline", icon: WifiOff },
   { id: "daily", label: "Daily Challenge", icon: Sparkles },
   { id: "random", label: "Random Question", icon: Shuffle },
   { id: "leaderboard", label: "Leaderboard", icon: Trophy },
@@ -1849,10 +1861,11 @@ export default function App() {
   // Links like ...app/#examroom or #subscribe open that page directly.
   const [view, setView] = useState(() => {
     const h = (window.location.hash || "").replace(/^#\/?/, "");
-    if (["examroom", "subscribe", "learning", "calculators", "readiness", "drugs", "labs", "careplan", "glossary", "logbook", "badges", "focus"].includes(h) && viewEnabled(h)) return h;
+    if (["examroom", "subscribe", "learning", "calculators", "readiness", "drugs", "labs", "careplan", "glossary", "logbook", "badges", "focus", "drugcalc", "sbar", "qotd", "past", "certificate", "offline", "daily"].includes(h) && viewEnabled(h)) return h;
+    if (/^qotd\/\d+$/.test(h) && viewEnabled("qotd")) return "qotd";
     return welcomeSeen() ? "home" : "welcome";
   });
-  const [viewParams, setViewParams] = useState({});
+  const [viewParams, setViewParams] = useState(() => { const m = (window.location.hash || "").match(/^#\/?qotd\/(\d+)$/); return m ? { id: Number(m[1]) } : {}; });
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [booted, setBooted] = useState(false);
   const [session, setSession] = useState(undefined); // undefined=checking, null=logged out, object=logged in
@@ -2201,7 +2214,7 @@ export default function App() {
     const correct = quiz.filter(q => answers[q.id] === q.ansIdx).length;
     const pct = Math.round((correct / total) * 1000) / 10;
     const entries = await loadJSON("leaderboard-entries", [], true);
-    entries.push({ name: profile.name, pct, correct, total, date: new Date().toISOString() });
+    entries.push({ name: profile.name, pct, correct, total, date: new Date().toISOString(), ...(profile.school ? { school: profile.school } : {}) });
     await saveJSON("leaderboard-entries", entries.slice(-500), true);
     setLeaderboardPrompt(false);
   }
@@ -2343,6 +2356,12 @@ export default function App() {
                 {view === "logbook" && <LogbookScreen />}
                 {view === "badges" && <AchievementsScreen />}
                 {view === "focus" && <FocusTimerScreen />}
+                {view === "drugcalc" && <DrugCalcScreen />}
+                {view === "sbar" && <SbarScreen />}
+                {view === "qotd" && <QotdScreen id={viewParams.id} />}
+                {view === "past" && <PastQuestionsScreen startQuiz={startQuiz} />}
+                {view === "certificate" && <CertificateScreen go={go} />}
+                {view === "offline" && <OfflineScreen />}
                 {view === "random" && <RandomQuestionScreen />}
                 {view === "wrongreview" && <WrongReviewScreen startQuiz={startQuiz} />}
                 {view === "search" && <SearchScreen />}
