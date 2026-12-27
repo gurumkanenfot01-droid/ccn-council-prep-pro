@@ -1,0 +1,107 @@
+// Specialty additions for the Nurse's Toolkit: each app gets its own drug group,
+// logbook procedures and SBAR cases on top of the shared general nursing content.
+// Doses are usual adult doses for revision only; always follow the prescription and protocol.
+const D = (name, cls, uses, dose, side, care) => ({ name, cls, uses, dose, side, care });
+const C = (id, title, notes, S, B, A, R) => ({ id, title, notes, model: { S, B, A, R } });
+
+export const SPECIALTY = {
+  ccn: {
+    drugs: { id: "icu", label: "Critical care", icon: "🫀", drugs: [
+      D("Noradrenaline (norepinephrine)", "Vasopressor (alpha agonist)", "Septic and vasodilatory shock", "0.05–0.5 micrograms/kg/min by infusion via a central line, titrated to MAP 65 mmHg or more", "Peripheral ischaemia, arrhythmias, tissue necrosis if it leaks", "Central line, dedicated lumen, never flush the line; arterial BP monitoring; double-pump changeover so the infusion never stops."),
+      D("Propofol", "IV sedative/anaesthetic", "Sedation of ventilated patients", "0.3–4 mg/kg/h infusion", "Hypotension, propofol infusion syndrome with high doses", "Assess sedation (RASS) and daily sedation hold; aseptic handling, change giving set every 12 h."),
+      D("Midazolam", "Benzodiazepine", "Sedation, status epilepticus", "Infusion 0.02–0.1 mg/kg/h; 10 mg IM/buccal for seizures", "Respiratory depression, delirium, accumulation", "Monitor RASS and breathing; flumazenil reverses it."),
+      D("Fentanyl", "Strong opioid", "Analgesia in ventilated patients", "Infusion 0.5–2 micrograms/kg/h", "Respiratory depression, chest wall rigidity, constipation", "Controlled drug checks; assess pain (CPOT/BPS) and bowels."),
+      D("Amiodarone", "Antiarrhythmic", "AF with fast rate, VT, shock-resistant VF in arrest", "300 mg IV over 20–60 min then 900 mg over 24 h; 300 mg IV bolus in arrest", "Hypotension, phlebitis, thyroid and lung toxicity", "Give via a central line if possible; ECG monitoring; glucose 5% as diluent."),
+      D("Potassium chloride (IV)", "Electrolyte", "Hypokalaemia", "Usually 10 mmol/h peripherally (max 20 mmol/h centrally with ECG monitoring)", "Arrhythmias and cardiac arrest if given fast, phlebitis", "Never give as a bolus; only pre-mixed bags on an infusion pump; check potassium regularly."),
+    ] },
+    logbook: { id: "icu", label: "Critical care", items: ["Ventilator observations and alarm check", "Closed endotracheal suctioning", "ETT cuff pressure check and tube security", "Arterial blood gas sampling", "Central line dressing and care", "Arterial line set-up and zeroing", "Sedation scoring (RASS) and sedation hold", "Prone positioning (assisting)", "Chest drain observations", "Hourly fluid balance and urine output", "Early warning score and escalation", "ICU admission checklist"] },
+    sbar: [
+      C("icu-tube", "Ventilated patient desaturating", "Mr K.O., 55, ICU Bed 3, ventilated for pneumonia. Suddenly SpO₂ falls to 82%, high-pressure alarm, absent breath sounds on the left, BP 84/50, trachea shifted to the right.",
+        "I am calling about Mr K.O. in ICU Bed 3. He is ventilated and suddenly desaturating to 82% with low BP.",
+        "He is 55, ventilated for pneumonia since yesterday.",
+        "High-pressure alarm, no air entry on the left, trachea deviated to the right, BP 84/50. I think he has a tension pneumothorax (DOPES: displacement, obstruction, pneumothorax, equipment, stacking).",
+        "Please come now. I have put him on 100% oxygen and am hand-bagging. Please prepare for needle decompression and a chest drain. Shall I call for a chest X-ray?"),
+      C("icu-aki", "Low urine output in sepsis", "Mrs L.A., 63, on noradrenaline 0.2 micrograms/kg/min for septic shock. Urine 15, 10 and 8 ml in the last 3 hours, potassium 6.2 mmol/L, MAP 62.",
+        "I am calling about Mrs L.A. Her urine output has been under 0.5 ml/kg/h for 3 hours and her potassium is 6.2.",
+        "She is 63, in septic shock on noradrenaline 0.2 micrograms/kg/min.",
+        "Urine 8–15 ml/h, MAP 62, potassium 6.2 mmol/L. I think she has acute kidney injury with hyperkalaemia.",
+        "Please review her now. Shall I do an ECG, give calcium gluconate and insulin-dextrose as per protocol, and do you want to increase the noradrenaline or consider renal replacement therapy?"),
+    ],
+  },
+  anaes: {
+    drugs: { id: "anaes", label: "Anaesthesia", icon: "💉", drugs: [
+      D("Propofol", "IV induction agent", "Induction and maintenance (TIVA), sedation", "1.5–2.5 mg/kg induction", "Hypotension, apnoea, pain on injection", "Aseptic technique; discard after 6 hours; have airway equipment ready."),
+      D("Ketamine", "Dissociative anaesthetic", "Induction in shock or asthma, analgesia", "1–2 mg/kg IV or 4–10 mg/kg IM", "Emergence hallucinations, salivation, raised BP", "Quiet recovery; benzodiazepine reduces emergence reactions."),
+      D("Suxamethonium", "Depolarising muscle relaxant", "Rapid sequence induction", "1–1.5 mg/kg IV", "Fasciculations, high potassium, malignant hyperthermia, prolonged apnoea", "Store in the fridge; avoid in burns after 24 h, hyperkalaemia and MH history."),
+      D("Rocuronium", "Non-depolarising relaxant", "Intubation, maintenance of relaxation", "0.6 mg/kg (1.2 mg/kg for RSI)", "Anaphylaxis, residual paralysis", "Nerve stimulator monitoring; sugammadex reverses it."),
+      D("Neostigmine + glycopyrrolate", "Anticholinesterase + anticholinergic", "Reversal of non-depolarising block", "Neostigmine 50 micrograms/kg (max 5 mg) with glycopyrrolate 10 micrograms/kg", "Bradycardia, secretions, nausea", "Give only when some recovery (train-of-four) is present."),
+      D("Dantrolene", "Muscle relaxant (ryanodine receptor blocker)", "Malignant hyperthermia", "2.5 mg/kg IV, repeat 1 mg/kg up to 10 mg/kg", "Muscle weakness, phlebitis", "Know where it is kept; each 20 mg vial needs 60 ml water; needs several people to mix quickly."),
+      D("Bupivacaine (heavy 0.5%)", "Local anaesthetic", "Spinal anaesthesia", "Usually 2–3 ml intrathecally", "Hypotension, high block, toxicity if given IV", "Max 2 mg/kg; monitor BP every 2–5 min after the block; lipid emulsion for toxicity."),
+    ] },
+    logbook: { id: "anaes", label: "Anaesthesia", items: ["Anaesthetic machine check", "Preparing the anaesthetic room and drugs", "Assisting with IV induction", "Assisting with rapid sequence induction (cricoid pressure)", "Assisting with intubation", "Inserting an oropharyngeal airway", "Laryngeal mask airway insertion (assisting)", "Spinal anaesthesia preparation and positioning", "Patient monitoring during anaesthesia", "Recovery room handover and discharge (Aldrete)", "Difficult airway trolley check", "Malignant hyperthermia kit check"] },
+    sbar: [
+      C("anaes-ana", "Anaphylaxis at induction", "Mr P.U., 38, for hernia repair. 2 minutes after IV co-amoxiclav and induction: BP 60/30, HR 140, wheeze, widespread rash. SpO₂ 88%.",
+        "I am calling for help in Theatre 2. Mr P.U. has suspected anaphylaxis after induction.",
+        "He is 38, ASA I, for elective hernia repair. He received co-amoxiclav and propofol 2 minutes ago.",
+        "BP 60/30, HR 140, wheeze, rash, SpO₂ 88%. I think this is drug-induced anaphylaxis.",
+        "Please come now. I have stopped the antibiotic, given 100% oxygen and the anaesthetist is giving adrenaline. Please bring the anaphylaxis box, start fast IV fluids, and send tryptase samples."),
+      C("anaes-pacu", "Drowsy patient in recovery", "Mrs Q.R., 70, in recovery after laparotomy. Morphine PCA. RR 7, SpO₂ 89% on 4 L, pinpoint pupils, rousable only to pain.",
+        "I am calling about Mrs Q.R. in recovery. She is over-sedated with a respiratory rate of 7.",
+        "She is 70, after a laparotomy, on a morphine PCA.",
+        "RR 7, SpO₂ 89% on 4 L, pinpoint pupils, responds only to pain. I think she has opioid toxicity.",
+        "Please review now. I have stopped the PCA, am supporting her airway with oxygen. May I give naloxone 100 micrograms IV and repeat as needed?"),
+    ],
+  },
+  periop: {
+    drugs: { id: "periop", label: "Theatre", icon: "🏥", drugs: [
+      D("Cefuroxime / cefazolin", "Cephalosporin", "Surgical antibiotic prophylaxis", "Cefuroxime 1.5 g IV or cefazolin 2 g IV within 60 min before incision", "Allergy", "Record time given on the WHO checklist; repeat in long surgery."),
+      D("Lidocaine with adrenaline", "Local anaesthetic + vasoconstrictor", "Wound infiltration, minor surgery", "Max 7 mg/kg (plain 3 mg/kg)", "Toxicity, ischaemia in end arteries", "Never in fingers, toes, penis, nose or ear lobes; aspirate before injecting."),
+      D("Heparinised saline", "Anticoagulant flush", "Flushing vascular catheters and arterial lines", "As per protocol", "Bleeding, heparin-induced thrombocytopenia", "Label clearly on the sterile field."),
+      D("Povidone-iodine / chlorhexidine-alcohol", "Skin antiseptic", "Surgical skin preparation", "Apply from incision site outwards; allow to dry", "Skin irritation, fire risk with alcohol", "Let alcohol preps dry fully before diathermy; avoid pooling under the patient."),
+      D("Tranexamic acid", "Antifibrinolytic", "Reduce bleeding in orthopaedic, obstetric and trauma surgery", "1 g IV over 10 min", "Nausea, clot risk", "Record on the anaesthetic chart."),
+      D("Ondansetron", "5-HT3 antagonist antiemetic", "Prevention of post-operative nausea and vomiting", "4 mg IV at end of surgery", "Headache, constipation, QT prolongation", "Give slowly IV."),
+    ] },
+    logbook: { id: "periop", label: "Theatre", items: ["Surgical hand scrub", "Gowning and closed gloving", "Setting up an instrument trolley", "Swab, instrument and needle count", "WHO surgical safety checklist (sign in, time out, sign out)", "Patient positioning (supine, lithotomy, lateral)", "Diathermy plate placement", "Handling and labelling specimens", "Surgical skin preparation and draping", "Passing instruments to the surgeon", "Wound dressing at the end of surgery", "Sterile pack and indicator checks"] },
+    sbar: [
+      C("periop-count", "Incorrect swab count", "Theatre 1, laparotomy for Mrs S.T., 47. At the closing count one abdominal swab is missing. The surgeon has started closing the peritoneum.",
+        "I am the scrub nurse in Theatre 1. The closing swab count is incorrect: one abdominal swab is missing.",
+        "Mrs S.T., 47, laparotomy. Counts were correct at the start and at the first closing count of cavity.",
+        "One large abdominal swab is unaccounted for. It may still be in the abdomen.",
+        "Please stop closing and search the wound. I will search the floor, bins and drapes with the circulating nurse. If not found, please request an intra-operative X-ray before the patient leaves theatre, and I will complete an incident report."),
+      C("periop-bleed", "Bleeding in recovery", "Mr U.V., 60, in recovery after thyroidectomy. Neck swelling increasing, noisy breathing, SpO₂ 92%, drain 120 ml in 30 min.",
+        "I am calling about Mr U.V. in recovery. He has increasing neck swelling and noisy breathing after thyroidectomy.",
+        "He is 60 and had a total thyroidectomy 1 hour ago.",
+        "The neck is swelling, he has stridor, SpO₂ 92%, and the drain has 120 ml in 30 minutes. I think he has a neck haematoma compressing the airway.",
+        "Please come immediately. I have sat him up and given oxygen. The stitch cutter is ready to open the wound (SCOOP) if instructed. Please call the anaesthetist and prepare theatre."),
+    ],
+  },
+  onc: {
+    drugs: { id: "onc", label: "Oncology", icon: "🎗️", drugs: [
+      D("Cyclophosphamide", "Alkylating agent", "Breast cancer, lymphoma, leukaemia", "As per protocol (mg/m²)", "Haemorrhagic cystitis, bone marrow suppression, nausea, alopecia", "Encourage 2–3 L fluids, empty bladder often; mesna with high doses."),
+      D("Doxorubicin", "Anthracycline", "Breast cancer, lymphoma, sarcoma", "As per protocol (mg/m²); lifetime dose limit", "Heart damage, red urine, vesicant, alopecia", "Check heart function (echo); extravasation kit ready; warn about red urine."),
+      D("Cisplatin", "Platinum agent", "Cervical, lung, head and neck, testicular cancer", "As per protocol with pre- and post-hydration", "Kidney damage, hearing loss, severe nausea, low magnesium", "Strict fluid balance; antiemetics before; check kidney function and electrolytes."),
+      D("Vincristine", "Vinca alkaloid", "Leukaemia, lymphoma", "As per protocol, max 2 mg per dose", "Neuropathy, constipation, vesicant", "IV only (fatal if intrathecal); minibag infusion; laxatives."),
+      D("Ondansetron + dexamethasone", "Antiemetic combination", "Chemotherapy-induced nausea and vomiting", "Ondansetron 8 mg + dexamethasone 8–12 mg before chemotherapy", "Constipation, headache, high glucose", "Give 30 min before chemotherapy; continue for 2–3 days for moderate–high risk regimens."),
+      D("Filgrastim (G-CSF)", "Growth factor", "Prevention of neutropenia", "5 micrograms/kg SC daily", "Bone pain, splenic enlargement", "Teach self-injection; give paracetamol for bone pain."),
+      D("Morphine (modified release)", "Strong opioid", "Cancer pain", "Regular 12-hourly dose with immediate-release for breakthrough (1/6 of daily dose)", "Constipation, drowsiness, nausea", "Always co-prescribe a laxative; assess pain regularly."),
+    ] },
+    logbook: { id: "onc", label: "Oncology", items: ["Checking a chemotherapy prescription", "Calculating body surface area", "Donning cytotoxic PPE", "Giving IV chemotherapy (supervised)", "Checking blood return before a vesicant", "Managing a cytotoxic spill", "Accessing an implanted port", "PICC line flush and dressing", "Oral mucositis assessment and mouth care", "Neutropenic sepsis first-hour care", "Pain assessment and opioid titration", "Breaking bad news (observed)"] },
+    sbar: [
+      C("onc-neut", "Neutropenic sepsis", "Ms W.X., 34, day 10 after chemotherapy for breast cancer. Temperature 38.6 °C, rigors, pulse 118, BP 98/60. Last neutrophil count 0.3.",
+        "I am calling about Ms W.X. I suspect neutropenic sepsis.",
+        "She is 34, 10 days after doxorubicin–cyclophosphamide chemotherapy for breast cancer. Her neutrophils were 0.3 yesterday.",
+        "Temperature 38.6 °C with rigors, pulse 118, BP 98/60.",
+        "Please see her now. I have taken blood cultures from the line and peripherally. Please prescribe IV piperacillin-tazobactam so it is given within 1 hour, and a fluid bolus. She is in a side room."),
+      C("onc-mscc", "Possible spinal cord compression", "Mr Y.Z., 68, prostate cancer with bone metastases. New severe back pain for 3 days, now legs feel weak and numb, has not passed urine since morning.",
+        "I am calling about Mr Y.Z. I think he has metastatic spinal cord compression.",
+        "He is 68 with prostate cancer and known bone metastases.",
+        "New back pain for 3 days, now weakness and numbness in both legs and possible urinary retention.",
+        "Please review urgently. I have laid him flat. May I give dexamethasone 16 mg as per protocol and catheterise him? Please request an urgent whole-spine MRI and inform oncology."),
+    ],
+  },
+  mid: {
+    drugs: null,
+    logbook: { id: "mid-extra", label: "Labour ward", items: ["Vaginal examination (supervised)", "Artificial rupture of membranes (assisting)", "Episiotomy and repair (assisting)", "Managing shoulder dystocia drill", "PPH drill", "Eclampsia drill and magnesium sulphate", "Neonatal resuscitation (bag and mask)", "Kangaroo mother care", "Postnatal check (BUBBLE-HE)", "Family planning counselling"] },
+    sbar: [],
+  },
+};

@@ -9,7 +9,7 @@ import { ONC_LEARNING_MODULES } from "../data/programmes/oncLessons.js";
 import { PROGRAMME } from "../programmes.js";
 
 // Each programme's Learning content. Only Critical Care has the big note library.
-const LEARNING_MODULES = { ccn: CCN_MODULES, anaes: ANAES_LEARNING_MODULES, periop: PERIOP_LEARNING_MODULES, gen: GEN_ALL_MODULES, mid: MID_ALL_MODULES, onc: ONC_LEARNING_MODULES }[PROGRAMME.id] || [];
+export const LEARNING_MODULES = { ccn: CCN_MODULES, anaes: ANAES_LEARNING_MODULES, periop: PERIOP_LEARNING_MODULES, gen: GEN_ALL_MODULES, mid: MID_ALL_MODULES, onc: ONC_LEARNING_MODULES }[PROGRAMME.id] || [];
 import { FIGURES } from "../data/learningFigures.jsx";
 
 // "Completed" ticks are kept on this device.

@@ -3,7 +3,10 @@ import { Calculator, CheckCircle2, XCircle, RefreshCw, MessagesSquare, ChevronLe
 import { useApp, Card, Button, Chip, SectionHeader, IconBadge, EmptyState } from "../ui/kit.jsx";
 import { QUESTION_BANK } from "../App.jsx";
 import { PROGRAMME, PROGRAMME_ID } from "../programmes.js";
-import { SBAR_CASES } from "../data/tools/sbar.js";
+import { SBAR_CASES as BASE_SBAR } from "../data/tools/sbar.js";
+import { SPECIALTY } from "../data/tools/specialty.js";
+
+const SBAR_CASES = [...((SPECIALTY[PROGRAMME_ID] || {}).sbar || []), ...BASE_SBAR];
 import { readinessOf } from "./NurseToolsScreens.jsx";
 
 const pick = arr => arr[Math.floor(Math.random() * arr.length)];
@@ -301,13 +304,11 @@ export function OfflineScreen() {
   async function run() {
     setState({ busy: true, done: 0, total: 0, msg: "Preparing lessons…" });
     try {
-      const mods = await Promise.all([
-        import("./LearningScreen.jsx"), import("./CalculatorsScreen.jsx"),
-        PROGRAMME_ID === "gen" || PROGRAMME_ID === "mid" ? import("../data/programmes/genMidLearning.js") : Promise.resolve({}),
+      const [learning, lib] = await Promise.all([
+        import("./LearningScreen.jsx"), PROGRAMME.isCcn ? import("../data/learningLibrary.js") : Promise.resolve({}), import("./CalculatorsScreen.jsx"),
       ]);
-      const lib = mods[2] || {};
-      const modules = [...(lib.GEN_ALL_MODULES || []), ...(lib.MID_ALL_MODULES || [])];
-      const urls = new Set(["/hero/gen-1.jpg", "/hero/gen-2.jpg"]);
+      const modules = [...(learning.LEARNING_MODULES || []), ...(lib.LIBRARY_MODULES || [])];
+      const urls = new Set((PROGRAMME.photos || []).map(p => p[0]));
       modules.forEach(m => (m.lessons || []).forEach(l => (l.blocks || []).forEach(b => {
         if (b.type === "image" && b.src) urls.add(b.src);
         (b.images || []).forEach(i => i && i.src && urls.add(i.src));

@@ -6,11 +6,19 @@ import {
 import { useApp, Card, Button, Chip, SectionHeader, IconBadge, EmptyState } from "../ui/kit.jsx";
 import { CATEGORY_LIST } from "../App.jsx";
 import { PROGRAMME_ID } from "../programmes.js";
-import { DRUG_GROUPS, ALL_DRUGS } from "../data/tools/drugs.js";
+import { DRUG_GROUPS as BASE_DRUG_GROUPS } from "../data/tools/drugs.js";
+import { SPECIALTY } from "../data/tools/specialty.js";
 import { LAB_GROUPS } from "../data/tools/labs.js";
 import { ABBREVIATIONS, TERMS } from "../data/tools/glossary.js";
 import { CARE_PLAN_TEMPLATES } from "../data/tools/carePlans.js";
-import { LOGBOOK } from "../data/tools/logbook.js";
+import { LOGBOOK as BASE_LOGBOOK } from "../data/tools/logbook.js";
+
+// Each app's own specialty content comes first, then the shared general nursing content.
+const SPEC = SPECIALTY[PROGRAMME_ID] || {};
+const DRUG_GROUPS = SPEC.drugs ? [SPEC.drugs, ...BASE_DRUG_GROUPS] : BASE_DRUG_GROUPS;
+const ALL_DRUGS = DRUG_GROUPS.flatMap(g => g.drugs.map(d => ({ ...d, group: g.id, groupLabel: g.label })));
+const BASE_FOR_APP = BASE_LOGBOOK.filter(g => g.id !== "midwifery" || ["gen", "mid"].includes(PROGRAMME_ID));
+const LOGBOOK = SPEC.logbook ? [SPEC.logbook, ...BASE_FOR_APP] : BASE_FOR_APP;
 
 // Nurse's Toolkit: offline reference and study tools for the General Nursing app.
 // Personal data (exam date, care plans, logbook, timer sessions) is kept on this
@@ -84,9 +92,9 @@ export function DrugGuideScreen({ initialTab = "drugs" }) {
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             {drugs.map(d => {
-              const isOpen = open === d.name;
+              const isOpen = open === d.group + d.name;
               return (
-                <Card key={d.name} hover onClick={() => setOpen(isOpen ? null : d.name)} style={{ padding: "13px 15px" }}>
+                <Card key={d.group + d.name} hover onClick={() => setOpen(isOpen ? null : d.group + d.name)} style={{ padding: "13px 15px" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ fontSize: 15.5, fontWeight: 800, color: t.text }}>{d.name}</div>
