@@ -345,9 +345,255 @@ function FetalCirculation() {
   );
 }
 
+// Fundal height at different weeks of pregnancy.
+function FundalHeight() {
+  const marks = [["36 wk", 70, "At the xiphisternum"], ["40 wk", 104, "Drops as head engages"], ["28 wk", 150, "Above the umbilicus"], ["20–24 wk", 196, "At the umbilicus"], ["16 wk", 252, "Halfway to umbilicus"], ["12 wk", 292, "Just above symphysis"]];
+  return (
+    <svg {...svgProps(340, "Height of the uterine fundus at different weeks of pregnancy")}>
+      <path d="M14 30 Q6 180 40 330 L160 330 Q194 180 186 30" fill={PINK} opacity="0.35" stroke="currentColor" strokeWidth="2" />
+      <path d="M88 50 L100 38 L112 50" stroke="currentColor" strokeWidth="2" fill="none" />
+      <T x={100} y={30} size={11} weight={600}>xiphisternum</T>
+      <circle cx={100} cy={200} r={5} fill="currentColor" />
+      <T x={100} y={218} size={11} weight={600}>umbilicus</T>
+      <line x1={60} y1={312} x2={140} y2={312} stroke="currentColor" strokeWidth="3" />
+      <T x={100} y={330} size={11} weight={600}>symphysis pubis</T>
+      {marks.map(([w, y, txt], i) => (
+        <g key={w}>
+          <path d={`M54 ${y + 8} Q100 ${y - 12} 146 ${y + 8}`} stroke={i === 1 ? GREEN : BLUE} strokeWidth="2.5" fill="none" strokeDasharray={i === 1 ? "5 4" : "0"} />
+          <line x1={148} y1={y + 2} x2={206} y2={y + 2} stroke="currentColor" strokeWidth="1" opacity="0.5" />
+          <T x={210} y={y} anchor="start" size={12.5} weight={800}>{w}</T>
+          <T x={210} y={y + 15} anchor="start" size={10.5} weight={500}>{txt}</T>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+// The four Leopold manoeuvres.
+function Leopold() {
+  const g = [
+    ["1 · Fundal grip", "Hands on the fundus: what is at the top? Soft and broad = breech; hard and round = head.", "Finds the LIE and what is in the fundus"],
+    ["2 · Lateral grip", "Hands on each side: smooth firm curve = back; knobbly small parts = limbs.", "Finds the POSITION (where the back is)"],
+    ["3 · Pawlik's grip", "One hand grasps the lower pole above the pubis.", "Finds the PRESENTATION and if it is free"],
+    ["4 · Pelvic grip", "Facing her feet, fingers slide down into the pelvis.", "Finds ENGAGEMENT (fifths palpable)"],
+  ];
+  const c = [BLUE, GREEN, ORANGE, PURPLE];
+  return (
+    <svg {...svgProps(4 * 82, "The four Leopold manoeuvres of abdominal palpation")}>
+      {g.map(([a, b, d], i) => {
+        const y = i * 82;
+        return (
+          <g key={a}>
+            <rect x={0} y={y} width={360} height={76} rx={10} fill={c[i]} opacity="0.14" stroke={c[i]} strokeWidth="2" />
+            <T x={12} y={y + 22} anchor="start" size={14} weight={900} fill={c[i]}>{a}</T>
+            <T x={12} y={y + 42} anchor="start" size={11.5} weight={500}>{b.length > 58 ? b.slice(0, b.lastIndexOf(" ", 58)) : b}</T>
+            <T x={12} y={y + 56} anchor="start" size={11.5} weight={500}>{b.length > 58 ? b.slice(b.lastIndexOf(" ", 58) + 1) : ""}</T>
+            <T x={12} y={y + 71} anchor="start" size={11.5} weight={800}>→ {d}</T>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+// Fifths of the head palpable above the brim.
+function Fifths() {
+  return (
+    <svg {...svgProps(248, "Fifths of the fetal head palpable above the pelvic brim")}>
+      <T x={356} y={134} anchor="end" size={11} weight={800}>brim</T>
+      {[5, 4, 3, 2, 1, 0].map((f, i) => {
+        const x = 8 + i * 58, cy = 142 - 44 * f / 5 + 22;
+        return (
+          <g key={f}>
+            <circle cx={x + 24} cy={cy} r={22} fill={f <= 2 ? GREEN : GOLD} opacity="0.9" />
+            <line x1={x - 4} y1={142} x2={x + 52} y2={142} stroke="currentColor" strokeWidth="3" />
+            <T x={x + 24} y={206} size={14} weight={900}>{f}/5</T>
+          </g>
+        );
+      })}
+      <circle cx={20} cy={232} r={8} fill={GOLD} /><T x={32} y={237} anchor="start" size={12} weight={700}>not engaged (5/5–3/5)</T>
+      <circle cx={196} cy={232} r={8} fill={GREEN} /><T x={208} y={237} anchor="start" size={12} weight={700}>engaged (≤ 2/5)</T>
+    </svg>
+  );
+}
+
+// Apgar score card.
+function ApgarCard() {
+  const rows = [
+    ["A", "Appearance", "Blue/pale all over", "Body pink, limbs blue", "Pink all over"],
+    ["P", "Pulse", "Absent", "< 100", "≥ 100"],
+    ["G", "Grimace", "No response", "Grimace", "Cry, cough, sneeze"],
+    ["A", "Activity", "Limp", "Some flexion", "Active movement"],
+    ["R", "Respiration", "Absent", "Slow, irregular", "Good cry"],
+  ];
+  const cx = [0, 118, 200, 282];
+  return (
+    <svg {...svgProps(258, "Apgar score: five signs scored 0, 1 or 2")}>
+      {["Sign", "0", "1", "2"].map((h, i) => (
+        <g key={h}><rect x={cx[i]} y={0} width={i ? 76 : 114} height={28} rx={6} fill={[GREY, RED, GOLD, GREEN][i]} /><T x={cx[i] + (i ? 38 : 57)} y={19} size={13} weight={900} fill="#fff">{h}</T></g>
+      ))}
+      {rows.map(([l, n, a, b, c], r) => {
+        const y = 34 + r * 44;
+        return (
+          <g key={n}>
+            <circle cx={16} cy={y + 20} r={14} fill={BLUE} /><T x={16} y={y + 25} size={14} weight={900} fill="#fff">{l}</T>
+            <T x={36} y={y + 25} anchor="start" size={12.5} weight={800}>{n}</T>
+            {[a, b, c].map((v, j) => {
+              const words = v.split(" "); const half = Math.ceil(words.length / 2);
+              const l1 = v.length > 12 ? words.slice(0, half).join(" ") : v, l2 = v.length > 12 ? words.slice(half).join(" ") : "";
+              return (<g key={j}><T x={cx[j + 1] + 38} y={y + (l2 ? 18 : 25)} size={10.5} weight={600}>{l1}</T>{l2 && <T x={cx[j + 1] + 38} y={y + 32} size={10.5} weight={600}>{l2}</T>}</g>);
+            })}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+// Newborn resuscitation: the Golden Minute.
+function GoldenMinute() {
+  const s = [
+    ["At birth", "Dry thoroughly, keep warm, assess breathing", GREEN],
+    ["Not breathing?", "Clear airway if needed, stimulate (rub back)", GOLD],
+    ["Still not breathing by 60 s", "Ventilate with bag and mask, 40–60 breaths/min", ORANGE],
+    ["Check heart rate", "HR < 100: improve ventilation; HR < 60 after 30 s good ventilation: compressions 3:1", RED],
+  ];
+  return (
+    <svg {...svgProps(4 * 70 + 10, "Newborn resuscitation steps within the golden minute")}>
+      <Arrow id="gm" />
+      {s.map(([a, b, c], i) => {
+        const y = i * 70;
+        const long = b.length > 52;
+        return (
+          <g key={a}>
+            <rect x={0} y={y} width={360} height={58} rx={10} fill={c} />
+            <T x={12} y={y + 22} anchor="start" size={14} weight={900} fill="#fff">{a}</T>
+            <T x={12} y={y + 40} anchor="start" size={11.5} weight={600} fill="#fff">{long ? b.slice(0, b.indexOf(";") + 1) : b}</T>
+            {long && <T x={12} y={y + 53} anchor="start" size={11.5} weight={600} fill="#fff">{b.slice(b.indexOf(";") + 2)}</T>}
+            {i < 3 && <line x1={180} y1={y + 58} x2={180} y2={y + 68} stroke="currentColor" strokeWidth="2" markerEnd="url(#gm)" />}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+// Jaundice spreading head to toe (Kramer zones).
+function JaundiceZones() {
+  const z = [["1", "Head and neck", "~100"], ["2", "Chest to umbilicus", "~150"], ["3", "Below umbilicus to knees", "~200"], ["4", "Arms and lower legs", "~250"], ["5", "Palms and soles", "> 250"]];
+  const shade = ["#F6E7A1", "#F1D873", "#E9C443", "#E0AE1C", "#C98F0B"];
+  return (
+    <svg {...svgProps(300, "Jaundice spreads from head to toe as bilirubin rises")}>
+      {/* simple baby outline with zones */}
+      <circle cx={70} cy={40} r={28} fill={shade[0]} stroke="currentColor" strokeWidth="1.5" />
+      <rect x={42} y={70} width={56} height={56} rx={12} fill={shade[1]} stroke="currentColor" strokeWidth="1.5" />
+      <rect x={42} y={126} width={56} height={70} rx={10} fill={shade[2]} stroke="currentColor" strokeWidth="1.5" />
+      <rect x={14} y={74} width={22} height={96} rx={10} fill={shade[3]} stroke="currentColor" strokeWidth="1.5" />
+      <rect x={104} y={74} width={22} height={96} rx={10} fill={shade[3]} stroke="currentColor" strokeWidth="1.5" />
+      <rect x={44} y={196} width={22} height={70} rx={10} fill={shade[3]} stroke="currentColor" strokeWidth="1.5" />
+      <rect x={74} y={196} width={22} height={70} rx={10} fill={shade[3]} stroke="currentColor" strokeWidth="1.5" />
+      <ellipse cx={25} cy={178} rx={12} ry={8} fill={shade[4]} stroke="currentColor" strokeWidth="1.5" />
+      <ellipse cx={115} cy={178} rx={12} ry={8} fill={shade[4]} stroke="currentColor" strokeWidth="1.5" />
+      <ellipse cx={55} cy={274} rx={13} ry={8} fill={shade[4]} stroke="currentColor" strokeWidth="1.5" />
+      <ellipse cx={85} cy={274} rx={13} ry={8} fill={shade[4]} stroke="currentColor" strokeWidth="1.5" />
+      <T x={156} y={20} anchor="start" size={12} weight={800}>Zone · where · approx. µmol/l</T>
+      {z.map(([n, w, v], i) => (
+        <g key={n}>
+          <rect x={156} y={34 + i * 44} width={22} height={22} rx={5} fill={shade[i]} stroke="currentColor" strokeWidth="1" />
+          <T x={167} y={50 + i * 44} size={12} weight={900} fill="#333">{n}</T>
+          <T x={186} y={46 + i * 44} anchor="start" size={12} weight={700}>{w}</T>
+          <T x={186} y={62 + i * 44} anchor="start" size={11} weight={500}>{v} µmol/l</T>
+        </g>
+      ))}
+      <T x={156} y={262} anchor="start" size={11.5} weight={700}>A rough guide only: always</T>
+      <T x={156} y={278} anchor="start" size={11.5} weight={700}>measure bilirubin if in doubt.</T>
+    </svg>
+  );
+}
+
+// Contraceptive effectiveness tiers.
+function ContraTiers() {
+  const t = [
+    ["Most effective", "< 1 pregnancy per 100 women a year", "Implant · IUD · sterilisation", GREEN],
+    ["Very effective (if used correctly)", "4–7 per 100 with typical use", "Injectable · pills · LAM", GOLD],
+    ["Less effective", "13–24 per 100 with typical use", "Condoms · fertility awareness · withdrawal", RED],
+  ];
+  return (
+    <svg {...svgProps(256, "Effectiveness of contraceptive methods in three tiers")}>
+      {t.map(([a, b, c, col], i) => {
+        const y = i * 86, w = 360 - i * 30;
+        return (
+          <g key={a}>
+            <rect x={i * 15} y={y} width={w} height={78} rx={12} fill={col} />
+            <T x={i * 15 + 12} y={y + 24} anchor="start" size={14} weight={900} fill="#fff">{a}</T>
+            <T x={i * 15 + 12} y={y + 44} anchor="start" size={11.5} weight={600} fill="#fff">{b}</T>
+            <T x={i * 15 + 12} y={y + 64} anchor="start" size={12} weight={800} fill="#fff">{c}</T>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+// Malaria in pregnancy: prevention and effects.
+function MalariaPregnancy() {
+  const eff = ["Maternal anaemia", "Severe malaria", "Miscarriage, stillbirth", "Preterm birth", "Low birth weight"];
+  return (
+    <svg {...svgProps(300, "Malaria in pregnancy: effects and prevention")}>
+      <rect x={0} y={0} width={170} height={176} rx={12} fill={RED} opacity="0.13" stroke={RED} strokeWidth="2" />
+      <T x={85} y={24} size={13.5} weight={900} fill={RED}>Parasites in the</T>
+      <T x={85} y={42} size={13.5} weight={900} fill={RED}>placenta cause</T>
+      {eff.map((e, i) => <T key={e} x={12} y={70 + i * 22} anchor="start" size={12} weight={600}>• {e}</T>)}
+      <rect x={180} y={0} width={180} height={176} rx={12} fill={GREEN} opacity="0.13" stroke={GREEN} strokeWidth="2" />
+      <T x={270} y={24} size={13.5} weight={900} fill={GREEN}>Prevent with</T>
+      <T x={192} y={52} anchor="start" size={12} weight={800}>1. ITN every night</T>
+      <T x={192} y={76} anchor="start" size={12} weight={800}>2. IPTp-SP from 13 wk</T>
+      <T x={204} y={92} anchor="start" size={11} weight={500}>monthly, at least 3 doses,</T>
+      <T x={204} y={106} anchor="start" size={11} weight={500}>swallowed in front of you</T>
+      <T x={192} y={130} anchor="start" size={12} weight={800}>3. Test any fever (RDT)</T>
+      <T x={192} y={154} anchor="start" size={12} weight={800}>4. Treat promptly (ACT)</T>
+      <T x={0} y={204} anchor="start" size={12.5} weight={800}>IPTp-SP timeline (weeks)</T>
+      <line x1={10} y1={240} x2={350} y2={240} stroke="currentColor" strokeWidth="2" opacity="0.5" />
+      {[[13, "1st"], [17, "2nd"], [21, "3rd"], [25, "4th"], [29, "5th"], [33, "6th"]].map(([w, d], i) => {
+        const x = 10 + (w - 10) * 12;
+        return (<g key={w}><circle cx={x} cy={240} r={9} fill={i < 3 ? GREEN : BLUE} /><T x={x} y={226} size={11} weight={800}>{d}</T><T x={x} y={266} size={11} weight={600}>{w}</T></g>);
+      })}
+      <T x={0} y={292} anchor="start" size={11} weight={600}>At least 4 weeks apart. Not with cotrimoxazole (HIV).</T>
+    </svg>
+  );
+}
+
+// The nursing process cycle (ADPIE).
+function NursingProcess() {
+  const st = [["A", "Assess", "collect data"], ["D", "Diagnose", "name the problem"], ["P", "Plan", "SMART goals"], ["I", "Implement", "give the care"], ["E", "Evaluate", "goal met?"]];
+  const cx = 180, cy = 168, r = 106;
+  return (
+    <svg {...svgProps(330, "The nursing process cycle: assess, diagnose, plan, implement, evaluate")}>
+      <Arrow id="np" />
+      <circle cx={cx} cy={cy} r={r} fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="6 6" opacity="0.5" />
+      <T x={cx} y={cy - 4} size={14} weight={900}>Patient-</T>
+      <T x={cx} y={cy + 14} size={14} weight={900}>centred</T>
+      {st.map(([l, a, b], i) => {
+        const ang = -Math.PI / 2 + i * 2 * Math.PI / 5;
+        const x = cx + r * Math.cos(ang), y = cy + r * Math.sin(ang);
+        return (
+          <g key={l}>
+            <circle cx={x} cy={y} r={32} fill={[BLUE, PURPLE, GOLD, GREEN, ORANGE][i]} />
+            <T x={x} y={y - 2} size={18} weight={900} fill="#fff">{l}</T>
+            <T x={x} y={y + 14} size={10} weight={700} fill="#fff">{a}</T>
+            <T x={x} y={y + (i === 0 ? -40 : 48)} size={11} weight={600}>{b}</T>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
 export const MID_FIGURES = {
   fetalSkull: FetalSkull, skullDiameters: SkullDiameters, pelvisDiameters: PelvisDiameters,
   labourStages: LabourStages, mechanism: Mechanism, cervicograph: Cervicograph,
   fourTs: FourTs, pphLadder: PphLadder, mgChecks: MgChecks, attachment: Attachment,
   immunTimeline: ImmunTimeline, fetalCirculation: FetalCirculation,
+  fundalHeight: FundalHeight, leopold: Leopold, fifths: Fifths, apgarCard: ApgarCard, goldenMinute: GoldenMinute,
+  jaundiceZones: JaundiceZones, contraTiers: ContraTiers, malariaPregnancy: MalariaPregnancy, nursingProcess: NursingProcess,
 };
