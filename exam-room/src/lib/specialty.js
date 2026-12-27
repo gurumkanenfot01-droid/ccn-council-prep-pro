@@ -6,6 +6,9 @@ export const SPECIALTIES = [
   { id: "periop", label: "Perioperative Nursing" },
   { id: "anaes", label: "Anaesthesia Nursing" },
   { id: "neph", label: "Nephrology Nursing" },
+  { id: "gen", label: "General Nursing & Midwifery" },
+  { id: "mid", label: "Midwifery" },
+  { id: "onc", label: "Oncology Nursing" },
   { id: "council", label: "Council Exams" },
 ];
 export const specialtyLabel = id => (SPECIALTIES.find(s => s.id === id) || SPECIALTIES[0]).label;
