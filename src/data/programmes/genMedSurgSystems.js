@@ -2,6 +2,8 @@
 // kidneys and urinary tract. Illustrated lessons explained point by point.
 // Figures are drawn in src/data/msFigures.jsx.
 
+import { MS_DIABETES_LESSON, MS_GI_LIVER_LESSON, MS_NEURO_LESSON, MS_BONES_LESSON, MS_CANCER_LESSON } from "./genMedSurg2.js";
+
 const K = "📖 KEY POINT";
 const E = (line, simple, nurse) => ({ type: "explain", label: K, line, simple, ...(nurse ? { nurse } : {}) });
 const L = (id, title, summary, minutes, blocks) => ({ id: "gen-ms-" + id, title, summary, minutes, blocks });
@@ -219,6 +221,6 @@ export const GEN_MEDSURG_SYSTEMS_MODULE = {
   title: "Medical-Surgical Nursing by Body System",
   icon: "🫀",
   featured: true,
-  description: "Heart and circulation, breathing, and kidneys and urinary tract, explained point by point with drawn diagrams: hypertension, heart failure, heart attack, pneumonia and TB, asthma and COPD, UTI, retention and catheter care, AKI, CKD and dialysis.",
-  lessons: [MS_HYPERTENSION_LESSON, MS_HEART_FAILURE_LESSON, MS_ACS_LESSON, MS_PNEUMONIA_TB_LESSON, MS_ASTHMA_COPD_LESSON, MS_URINARY_LESSON, MS_KIDNEY_LESSON],
+  description: "Body systems explained point by point with drawn diagrams: hypertension, heart failure, heart attack, pneumonia and TB, asthma and COPD, urinary tract and catheters, kidney disease, diabetes, peptic ulcer and liver disease, stroke, head injury and epilepsy, fractures and casts, and cancer and palliative care.",
+  lessons: [MS_HYPERTENSION_LESSON, MS_HEART_FAILURE_LESSON, MS_ACS_LESSON, MS_PNEUMONIA_TB_LESSON, MS_ASTHMA_COPD_LESSON, MS_URINARY_LESSON, MS_KIDNEY_LESSON, MS_DIABETES_LESSON, MS_GI_LIVER_LESSON, MS_NEURO_LESSON, MS_BONES_LESSON, MS_CANCER_LESSON],
 };
