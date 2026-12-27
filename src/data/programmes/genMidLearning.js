@@ -12,6 +12,7 @@ import { GEN_ILLUSTRATED_MODULE } from "./genIllustrated.js";
 import { GEN_MENTAL_HEALTH_MODULE } from "./genMentalHealth.js";
 import { GEN_MEDSURG_SYSTEMS_MODULE } from "./genMedSurgSystems.js";
 import { GEN_ANATOMY_MODULE } from "./genAnatomy.js";
+import { GEN_CHILD_HEALTH_MODULE } from "./genChildHealth.js";
 import { NURSING_THEORIES_LESSON, OBSTETRIC_EMERG_LESSON } from "../lessons/curriculumGaps2.js";
 import { BLS_LESSON } from "../lessons/blsExplained.js";
 import { SHOCK_LESSON } from "../lessons/shockExplained.js";
@@ -47,6 +48,7 @@ export const GEN_ALL_MODULES = [
   GEN_MENTAL_HEALTH_MODULE,
   GEN_MEDSURG_SYSTEMS_MODULE,
   GEN_ANATOMY_MODULE,
+  GEN_CHILD_HEALTH_MODULE,
   { ...MID_SECTION, title: "Midwifery Section", icon: "🤰", featured: true,
     description: "Reproductive anatomy, antenatal care, labour, puerperium and breastfeeding, the newborn, complications, obstetric emergencies, family planning, drugs, maternal nutrition, the Labour Care Guide and the midwife's role." },
   MID_RH_MODULE,
@@ -69,6 +71,7 @@ export const GEN_ALL_MODULES = [
 export const MID_ALL_MODULES = [
   ...MID_LEARNING_MODULES,
   { ...GEN_ILLUSTRATED_MODULE, id: "mid-illustrated" },
+  { ...GEN_CHILD_HEALTH_MODULE, id: "mid-child-health" },
   MID_RH_MODULE,
   { ...MID_POSTNATAL_NOTES_MODULE, featured: true },
   { ...MID_OSCE_PRACTICALS_MODULE, id: "mid-osce-practicals", featured: true },
