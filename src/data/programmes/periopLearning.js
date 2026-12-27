@@ -7,6 +7,7 @@ import { PERIOP_NOTES2_MODULE } from "./periopNotes2.js";
 import { PERIOP_NOTES3_MODULE } from "./periopNotes3.js";
 import { PERIOP_NOTES4_MODULE } from "./periopNotes4.js";
 import { PERIOP_ILLUSTRATED_MODULE } from "./periopIllustrated.js";
+import { PERIOP_ILLUSTRATED2_MODULE } from "./periopIllustrated2.js";
 import { ANAES_NOTES1_MODULE } from "./anaesNotes1.js";
 import { BEHAV_NOTES1_MODULE } from "./behaviourNotes1.js";
 import { PREOP_PREP_LESSON, THEATRE_MGMT_LESSON, INSTRUMENTS_DECON_LESSON, SUTURES_HAEMOSTASIS_LESSON, POSITIONING_LESSON, DIATHERMY_FIRE_LESSON } from "./periopDepth1.js";
@@ -51,6 +52,7 @@ export const PERIOP_LEARNING_MODULES = [
   { id: "periop-programme", featured: true, title: "Perioperative Nursing Programme", icon: "🏥",
     description: "Start here: every course in your programme and where to practise it.", lessons: [PERIOP_CURRICULUM_LESSON] },
   PERIOP_ILLUSTRATED_MODULE,
+  PERIOP_ILLUSTRATED2_MODULE,
   { id: "periop-courses-explained", featured: true, title: "Theatre Nursing Explained", icon: "🧑‍🏫",
     description: "Principles and practice, sterilisation, PACU, general surgery, orthopaedic/maxillofacial/eye/ENT, obstetric and gynaecological, specialty surgery, and occupational health — every point in simple words with exam questions.",
     lessons: PERIOP_COURSE_LESSONS },
