@@ -12,7 +12,7 @@ const CCN_FEATURES = { learning: true, osce: true, viva: true, examRoom: true, s
 const NEW_FEATURES = { learning: false, osce: false, viva: false, examRoom: false, studyNotes: false };
 const OWN_FEATURES = { learning: true, osce: true, viva: true, examRoom: true, studyNotes: true };
 // General Nursing & Midwifery: one app with its own Midwifery section.
-const GEN_FEATURES = { ...OWN_FEATURES, midwifery: true };
+const GEN_FEATURES = { ...OWN_FEATURES, midwifery: true, nurseTools: true };
 
 export const PROGRAMMES = {
   ccn: { name: "Critical Care Nursing", short: "CCN", icon: "🫀", color: "#0B3C5D", bright: "#1479B8", unit: "Critical Care Unit", photos: [["/hero/ccn-2.jpg", "center 40%"], ["/hero/ccn-3.jpg", "center 35%"]], features: CCN_FEATURES },
@@ -24,7 +24,7 @@ export const PROGRAMMES = {
   neph: { name: "Nephrology Nursing", short: "Nephrology", icon: "🩺", color: "#6E2350", bright: "#B0407F", unit: "Dialysis unit", features: { ...NEW_FEATURES, examRoom: true } },
   onc: { name: "Oncology Nursing", short: "Oncology", icon: "🎗️", color: "#4A2F8A", bright: "#7E5BD0", unit: "Chemotherapy suite", photos: [["/hero/onc-1.jpg", "center 40%"]], features: { ...NEW_FEATURES, learning: true, osce: true, viva: true, examRoom: true } },
   // General (Basic) Nursing and Midwifery in one app (Basic Nursing curriculum, GNS codes) with a Midwifery section.
-  gen: { name: "General Nursing & Midwifery", short: "Nursing & Midwifery", icon: "👩‍⚕️", color: "#8C2236", bright: "#D0455A", unit: "General ward", features: GEN_FEATURES },
+  gen: { name: "General Nursing & Midwifery", short: "Nursing & Midwifery", icon: "👩‍⚕️", color: "#8C2236", bright: "#D0455A", unit: "General ward", photos: [["/hero/gen-1.jpg", "center 30%"], ["/hero/gen-2.jpg", "center 25%"]], features: GEN_FEATURES },
   mid: { name: "Midwifery", short: "Midwifery", icon: "🤰", color: "#8E2A63", bright: "#D1508F", unit: "Labour ward", features: OWN_FEATURES },
   ae: { name: "Accident & Emergency Nursing", short: "A&E", icon: "🚑", color: "#9A2A0F", bright: "#E2582B", unit: "Emergency department", features: NEW_FEATURES },
   phn: { name: "Public Health Nursing", short: "Public Health", icon: "🏘️", color: "#2F5E1E", bright: "#5FA83A", unit: "Community outreach", features: NEW_FEATURES },
@@ -69,5 +69,5 @@ export const PROGRAMME = {
 };
 
 // Screens that need programme content stay hidden until that programme has it.
-const VIEW_FEATURE = { midwifery: "midwifery", learning: "learning", notes: "studyNotes", osce: "osce", viva: "viva", topics: "osce", examroom: "examRoom" };
+const VIEW_FEATURE = { midwifery: "midwifery", learning: "learning", notes: "studyNotes", osce: "osce", viva: "viva", topics: "osce", examroom: "examRoom", readiness: "nurseTools", drugs: "nurseTools", labs: "nurseTools", careplan: "nurseTools", glossary: "nurseTools", logbook: "nurseTools", badges: "nurseTools", focus: "nurseTools" };
 export const viewEnabled = id => !VIEW_FEATURE[id] || PROGRAMME.features[VIEW_FEATURE[id]];
