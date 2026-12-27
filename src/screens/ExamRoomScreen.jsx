@@ -16,6 +16,9 @@ const PROGRAMMES = [
   { id: "periop", label: "Perioperative Nursing", icon: "🏥" },
   { id: "anaes", label: "Anaesthesia Nursing", icon: "💉" },
   { id: "neph", label: "Nephrology Nursing", icon: "🩺" },
+  { id: "gen", label: "General Nursing & Midwifery", icon: "👩‍⚕️" },
+  { id: "mid", label: "Midwifery", icon: "🤰" },
+  { id: "onc", label: "Oncology Nursing", icon: "🎗️" },
 ];
 const programmeLabel = id => (PROGRAMMES.find(p => p.id === id) || {}).label || id;
 

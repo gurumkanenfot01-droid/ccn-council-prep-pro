@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ShieldCheck, Activity, ClipboardList, Users, BarChart3, LogOut, GraduationCap, Award, HeartPulse, Scissors, Syringe, Droplets, ChevronRight } from "lucide-react";
+import { ShieldCheck, Activity, ClipboardList, Users, BarChart3, LogOut, GraduationCap, Award, HeartPulse, Scissors, Syringe, Droplets, ChevronRight, Stethoscope, Baby, Ribbon } from "lucide-react";
 import { supabase } from "../lib/supabase.js";
 import { Spinner } from "../ui.jsx";
 import { SPECIALTIES, getSpecialty, setSpecialty } from "../lib/specialty.js";
@@ -9,9 +9,9 @@ import StudentsTab from "./StudentsTab.jsx";
 import ResultsTab from "./ResultsTab.jsx";
 import StudyTab from "./StudyTab.jsx";
 
-// Council Exams is the headline section; the four nursing mock sections sit
+// Council Exams is the headline section; the nursing mock sections sit
 // together in a smaller panel beside it.
-const MOCK_ICONS = { ccn: HeartPulse, periop: Scissors, anaes: Syringe, neph: Droplets };
+const MOCK_ICONS = { ccn: HeartPulse, periop: Scissors, anaes: Syringe, neph: Droplets, gen: Stethoscope, mid: Baby, onc: Ribbon };
 
 function SectionSwitcher({ specialty, onChoose }) {
   const councilOn = specialty === "council";
