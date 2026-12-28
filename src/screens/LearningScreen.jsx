@@ -11,6 +11,7 @@ import { PROGRAMME } from "../programmes.js";
 // Each programme's Learning content. Only Critical Care has the big note library.
 export const LEARNING_MODULES = { ccn: CCN_MODULES, anaes: ANAES_LEARNING_MODULES, periop: PERIOP_LEARNING_MODULES, gen: GEN_ALL_MODULES, mid: MID_ALL_MODULES, onc: ONC_LEARNING_MODULES }[PROGRAMME.id] || [];
 import { FIGURES } from "../data/learningFigures.jsx";
+import { ListenBar } from "./NurseTools3Screens.jsx";
 
 // "Completed" ticks are kept on this device.
 const DONE_KEY = "learning-done";
@@ -302,6 +303,7 @@ export default function LearningScreen({ go, initialModule }) {
               </div>
             </>
           ) : (<>
+          <ListenBar lesson={lesson} />
           {lesson.blocks.map((b, k) => <Block key={k} b={b} />)}
           <button onClick={() => toggleDone(lesson.id)} className="press"
             style={{ width: "100%", marginTop: 10, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, padding: "12px 14px", borderRadius: 12, cursor: "pointer", fontSize: 14, fontWeight: 700,

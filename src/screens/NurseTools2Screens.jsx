@@ -8,6 +8,7 @@ import { SPECIALTY } from "../data/tools/specialty.js";
 
 const SBAR_CASES = [...((SPECIALTY[PROGRAMME_ID] || {}).sbar || []), ...BASE_SBAR];
 import { readinessOf } from "./NurseToolsScreens.jsx";
+import { ExplainButtons } from "./NurseTools3Screens.jsx";
 
 const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 const r2 = n => Math.round(n * 100) / 100;
@@ -184,7 +185,7 @@ export function QotdScreen({ id }) {
           );
         })}
       </div>
-      {chosen !== null && <Card style={{ padding: 14 }}><div style={{ fontSize: 14, color: t.text, lineHeight: 1.55, whiteSpace: "pre-line" }}>{q.exp}</div></Card>}
+      {chosen !== null && <Card style={{ padding: 14 }}><div style={{ fontSize: 14, color: t.text, lineHeight: 1.55, whiteSpace: "pre-line" }}>{q.exp}</div><ExplainButtons q={q} /></Card>}
       <div style={{ fontSize: 12.5, color: t.textFaint, marginTop: 12, textAlign: "center" }}>A new question every day. Turn on notifications in your Profile to get it each morning.</div>
     </div>
   );
