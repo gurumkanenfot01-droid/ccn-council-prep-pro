@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   Pill, FlaskConical, Search, ChevronDown, ChevronUp, Target, CalendarClock, PlayCircle, ClipboardPen, BookA, Trophy,
-  NotebookPen, Timer, Calculator, MessagesSquare, ScrollText, GraduationCap, WifiOff, Plus, Trash2, CheckCircle2, Circle, Pause, RotateCcw, Award, Lock, Share2,
+  NotebookPen, Timer, Repeat, Image as ImageIcon, Calculator, MessagesSquare, ScrollText, GraduationCap, WifiOff, Plus, Trash2, CheckCircle2, Circle, Pause, RotateCcw, Award, Lock, Share2,
 } from "lucide-react";
 import { useApp, Card, Button, Chip, SectionHeader, IconBadge, EmptyState } from "../ui/kit.jsx";
 import { CATEGORY_LIST } from "../App.jsx";
@@ -534,6 +534,10 @@ export function NurseToolkit({ go }) {
     ["past", ScrollText, "Past Questions", "By paper and year", "#5A6FD0"],
     ["certificate", GraduationCap, "Certificate", "Unlock at 70% ready", "#B8660B"],
     ["offline", WifiOff, "Use Offline", "Study without data", "#475569"],
+    ["review", Repeat, "Smart Review", "Wrong answers, spaced", "#1479B8"],
+    ["weekly", Trophy, "Weekly Mock", "National ranking", "#D0455A"],
+    ["picquiz", ImageIcon, "Picture Quiz", "Name the equipment", "#2F7D4F"],
+    ["report", Share2, "Progress Report", "Share with parents", "#7E5BD0"],
   ];
   return (
     <div style={{ marginBottom: 24 }}>

@@ -22,6 +22,7 @@ const OWN_TAB = PROGRAMME.id === "periop" ? "Surgical instruments" : PROGRAMME.i
 // The photo booklet (57 instruments, photos, diagrams, 10-point answers) is
 // large, so it loads only when this screen opens.
 let bookletCache = null;
+export function loadVivaBooklet() { return loadBooklet(); }
 function loadBooklet() {
   if (!bookletCache) bookletCache = (IS_OWN
     ? OWN()

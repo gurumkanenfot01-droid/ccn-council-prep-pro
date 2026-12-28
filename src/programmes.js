@@ -69,5 +69,5 @@ export const PROGRAMME = {
 };
 
 // Screens that need programme content stay hidden until that programme has it.
-const VIEW_FEATURE = { midwifery: "midwifery", learning: "learning", notes: "studyNotes", osce: "osce", viva: "viva", topics: "osce", examroom: "examRoom", readiness: "nurseTools", drugs: "nurseTools", labs: "nurseTools", careplan: "nurseTools", glossary: "nurseTools", logbook: "nurseTools", badges: "nurseTools", focus: "nurseTools", drugcalc: "nurseTools", sbar: "nurseTools", qotd: "nurseTools", past: "nurseTools", certificate: "nurseTools", offline: "nurseTools" };
+const VIEW_FEATURE = { midwifery: "midwifery", learning: "learning", notes: "studyNotes", osce: "osce", viva: "viva", topics: "osce", examroom: "examRoom", readiness: "nurseTools", drugs: "nurseTools", labs: "nurseTools", careplan: "nurseTools", glossary: "nurseTools", logbook: "nurseTools", badges: "nurseTools", focus: "nurseTools", drugcalc: "nurseTools", sbar: "nurseTools", qotd: "nurseTools", past: "nurseTools", certificate: "nurseTools", offline: "nurseTools", review: "nurseTools", weekly: "nurseTools", picquiz: "nurseTools", report: "nurseTools" };
 export const viewEnabled = id => !VIEW_FEATURE[id] || PROGRAMME.features[VIEW_FEATURE[id]];

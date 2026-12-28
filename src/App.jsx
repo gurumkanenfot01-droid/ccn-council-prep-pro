@@ -14,6 +14,7 @@ import NewQuestionsScreen from "./screens/NewQuestionsScreen.jsx";
 import SupportScreen, { WHATSAPP_NUMBER, WHATSAPP_DISPLAY, TELEGRAM_URL, TELEGRAM_HANDLE } from "./screens/SupportScreen.jsx";
 import UpsellModal from "./screens/UpsellModal.jsx";
 import StudyPlannerScreen, { TodayPlanCard } from "./screens/StudyPlannerScreen.jsx";
+import { SpacedReviewScreen, ReviewDueCard, WeeklyMockScreen, PictureQuizScreen, ProgressReportScreen, SchoolDashboardScreen, ExplainButtons, ReferralRewardsNote, submitWeeklyResult } from "./screens/NurseTools3Screens.jsx";
 import { DrugCalcScreen, SbarScreen, QotdScreen, QotdCard, PastQuestionsScreen, CertificateScreen, OfflineScreen } from "./screens/NurseTools2Screens.jsx";
 import { DrugGuideScreen, ReadinessScreen, CarePlanScreen, GlossaryScreen, LogbookScreen, AchievementsScreen, FocusTimerScreen, NurseToolkit } from "./screens/NurseToolsScreens.jsx";
 import SchoolPicker from "./ui/SchoolPicker.jsx";
@@ -30,6 +31,7 @@ import {
   Stethoscope, Microscope, Info, Compass, ClipboardCheck, BadgePlus, LifeBuoy, CalendarCheck, Bell, BellOff, WifiOff, Download, Share,
   LayoutDashboard, Copy, Gift, Eye, Heart, Send,
   Pill, FlaskConical, ClipboardPen, BookA, NotebookPen, MessagesSquare, HelpCircle, ScrollText,
+  Repeat, Share2, Image as ImageIcon, Users,
 } from "lucide-react";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line } from "recharts";
 // Bigger screens load only when first opened, so the first download is smaller
@@ -527,6 +529,7 @@ function HomeScreen({ go, startQuiz }) {
 
       <TodayPlanCard go={go} />
 
+      {PROGRAMME.features.nurseTools && <ReviewDueCard go={go} />}
       {PROGRAMME.features.nurseTools && <QotdCard go={go} />}
       {PROGRAMME.features.nurseTools && <NurseToolkit go={go} />}
 
@@ -1148,6 +1151,7 @@ function ResultsScreen({ quiz, answers, flagged, elapsed, goHome, retakeWrong })
               <div style={{ fontSize: 14.5, lineHeight: 1.6, whiteSpace: "pre-line", color: t.text, background: t.bgAlt, padding: "10px 13px", borderRadius: 8 }}>
                 <span style={{ fontWeight: 700, color: t.navy }}>Why: </span>{q.exp}
               </div>
+              <ExplainButtons q={q} />
             </Card>
           );
         })}
@@ -1441,6 +1445,7 @@ function ProfileScreen() {
               <Copy size={13} /> {linkCopied ? "Copied!" : "Copy"}
             </button>
           </div>
+          <ReferralRewardsNote />
         </Card>
       )}
 
@@ -1693,6 +1698,7 @@ function RandomQuestionScreen() {
         {selected !== null && (
           <div style={{ fontSize: 15, lineHeight: 1.6, whiteSpace: "pre-line", color: t.text, background: t.bgAlt, padding: "12px 14px", borderRadius: 10, marginBottom: 16 }}>
             <span style={{ fontWeight: 700, color: t.navy }}>Why: </span>{q.exp}
+            <ExplainButtons q={q} />
           </div>
         )}
         <Button full variant="primary" icon={Shuffle} onClick={next}>{selected === null ? "Skip" : "Next Question"}</Button>
@@ -1722,6 +1728,7 @@ function WrongReviewScreen({ startQuiz }) {
               <div style={{ fontSize: 14, fontWeight: 600, color: t.text, marginBottom: 8 }}>{q.q}</div>
               <div style={{ fontSize: 12.5, color: t.emerald, fontWeight: 700, marginBottom: 6 }}>Correct: {LETTERS[q.ansIdx]}) {q.opts[q.ansIdx]}</div>
               <div style={{ fontSize: 14, color: t.text, lineHeight: 1.55, whiteSpace: "pre-line" }}>{q.exp}</div>
+              <ExplainButtons q={q} />
             </Card>
           ))}
         </div>
@@ -1807,6 +1814,10 @@ const NAV_MORE = [
   { id: "past", label: "Past Questions", icon: ScrollText },
   { id: "certificate", label: "Readiness Certificate", icon: Medal },
   { id: "offline", label: "Use Offline", icon: WifiOff },
+  { id: "review", label: "Smart Review", icon: Repeat },
+  { id: "weekly", label: "Weekly National Mock", icon: Trophy },
+  { id: "picquiz", label: "Picture Quiz", icon: ImageIcon },
+  { id: "report", label: "Progress Report", icon: Share2 },
   { id: "daily", label: "Daily Challenge", icon: Sparkles },
   { id: "random", label: "Random Question", icon: Shuffle },
   { id: "leaderboard", label: "Leaderboard", icon: Trophy },
@@ -1853,6 +1864,7 @@ const NAV_ADMIN = [
   { id: "admin-results", label: "All Users Results", icon: BarChart3 },
   { id: "admin-users", label: "Manage Users", icon: Lock },
   { id: "admin-notify", label: "Send Notification", icon: Bell },
+  { id: "admin-schools", label: "Schools Dashboard", icon: Users },
 ];
 
 export default function App() {
@@ -1861,7 +1873,7 @@ export default function App() {
   // Links like ...app/#examroom or #subscribe open that page directly.
   const [view, setView] = useState(() => {
     const h = (window.location.hash || "").replace(/^#\/?/, "");
-    if (["examroom", "subscribe", "learning", "calculators", "readiness", "drugs", "labs", "careplan", "glossary", "logbook", "badges", "focus", "drugcalc", "sbar", "qotd", "past", "certificate", "offline", "daily"].includes(h) && viewEnabled(h)) return h;
+    if (["examroom", "subscribe", "learning", "calculators", "readiness", "drugs", "labs", "careplan", "glossary", "logbook", "badges", "focus", "drugcalc", "sbar", "qotd", "past", "certificate", "offline", "daily", "review", "weekly", "picquiz", "report"].includes(h) && viewEnabled(h)) return h;
     if (/^qotd\/\d+$/.test(h) && viewEnabled("qotd")) return "qotd";
     return welcomeSeen() ? "home" : "welcome";
   });
@@ -2120,7 +2132,7 @@ export default function App() {
   const questionsAnsweredTotal = history.reduce((s, h) => s + h.total, 0);
   const freeTrialRemaining = Math.max(0, FREE_TRIAL_LIMIT - questionsAnsweredTotal);
 
-  function startQuiz({ count, category, idPool, seedOverride, dailyKey }) {
+  function startQuiz({ count, category, idPool, seedOverride, dailyKey, weekly }) {
     const isAdminAccount = profile.role === "admin";
     // The always-free quiz types (used below for early members' access).
     const poolIsFree = Array.isArray(idPool) && idPool.length > 0 &&
@@ -2128,7 +2140,8 @@ export default function App() {
     const isFreePreview = FREE_QUIZ_LABELS.includes(category) || FREE_CATEGORIES.includes(category) || poolIsFree;
     // Free trial: any topic, Pre-Council question or mock paper can be tried;
     // every question counts against the FREE_TRIAL_LIMIT allowance.
-    if (!isAdminAccount && !hasGrandfatheredAccess) {
+    // The weekly national mock is open to everyone (it grows the ranking).
+    if (!isAdminAccount && !hasGrandfatheredAccess && !weekly) {
       if (freeTrialRemaining <= 0) { go("subscribe"); return; }
       count = Math.min(count, freeTrialRemaining);
     }
@@ -2154,7 +2167,7 @@ export default function App() {
       return;
     }
     setQuiz(set); setAnswers({}); setFlagged({}); setIdx(0); setElapsed(0);
-    setLastQuizMeta({ category, dailyKey: dailyKey || null });
+    setLastQuizMeta({ category, dailyKey: dailyKey || null, weekly: weekly || null });
     go("quiz");
   }
 
@@ -2197,6 +2210,7 @@ export default function App() {
     saveJSON("exam-history", newHistory, false); saveJSON("wrong-bank", newWrong, false);
     saveJSON("in-progress", null, false); setInProgress(null);
     if (lastQuizMeta.dailyKey) saveJSON(lastQuizMeta.dailyKey, { pct, date: new Date().toISOString() }, false);
+    if (lastQuizMeta.weekly) submitWeeklyResult({ week: lastQuizMeta.weekly, pct, correct, total, timeSec: elapsed, name: profile.name, school: profile.school, userId: session.user.id });
     go("results");
     if (profile.name && pct >= 50) setLeaderboardPrompt(true);
   }
@@ -2362,6 +2376,11 @@ export default function App() {
                 {view === "past" && <PastQuestionsScreen startQuiz={startQuiz} />}
                 {view === "certificate" && <CertificateScreen go={go} />}
                 {view === "offline" && <OfflineScreen />}
+                {view === "review" && <SpacedReviewScreen />}
+                {view === "weekly" && <WeeklyMockScreen startQuiz={startQuiz} />}
+                {view === "picquiz" && <PictureQuizScreen />}
+                {view === "report" && <ProgressReportScreen />}
+                {view === "admin-schools" && isAdmin && <SchoolDashboardScreen />}
                 {view === "random" && <RandomQuestionScreen />}
                 {view === "wrongreview" && <WrongReviewScreen startQuiz={startQuiz} />}
                 {view === "search" && <SearchScreen />}
